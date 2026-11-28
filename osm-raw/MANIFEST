@@ -1,0 +1,37 @@
+OSM towns/villages — raw Overpass responses (place=city/town/village)
+License: Open Database License (ODbL) — https://opendatacommons.org/licenses/odbl/
+Attribution: (c) OpenStreetMap contributors
+Fetched: 2026-11-28
+Source: Overpass API (https://overpass-api.de/api/interpreter), query: nwr["place"="city"|"town"|"village"] per governorate bbox, out center
+Notes: raw JSON as returned by Overpass; elements keep OSM id/type, lat/lng (center for ways/relations) and all tags (name, name:ar, name:en, population, place). Governorate bboxes overlap at borders, so a settlement near a border may appear in two files — dedupe by OSM type+id when merging.
+
+file                     elements  city  town village other     bytes  sha256
+cairo.json                    127    16     8     103     0     59688  91e67a9c0ebeace56302afa58fc1d029b49c86f0a46c342d6de3a824cc71b46a
+giza.json                     224    18    15     191     0    176598  b96db00d6f384aa28348a4df59770cb4e49e4352b34f815ac426fdd9ee7b1825
+qalyubia.json                 129     9    15     105     0     65699  00d620358fc74ea7b9c03ad387dc841f041da9c6f804e98cae2eac1462052f40
+alexandria.json                67     3     6      58     0     31190  f2d2c0911a7149ebc61186401576fbd2f57e5929192d8bcfb0660905e3f36184
+beheira.json                  246    14    22     210     0    137105  9974bf151e92c215ab91ea7c1d2ca82f4824cf3337cb17e877a7fa24389aa75b
+kafr-el-sheikh.json           248     9    16     223     0    176270  1cd306dcb5a2d610a62e1ef815c148382cb1f3b0b8626e3f0f899e963c270316
+dakahlia.json                 249    14    22     213     0    192659  d28c029f8ebcd7aee85347889d945223a0b493010bdc19e1c11faff96c11d44c
+damietta.json                  29     3     6      20     0     15185  e862a6814b50557ca09b12a282043ea6799f47ab9d20dfb45e451c06e3da68a8
+port-said.json                  5     2     2       1     0      5958  0679273d0869237c181963d59c15278b7f0a6b41b45c377f3b4d9a844a05fa10
+ismailia.json                  15     5     1       9     0      6796  80cad2f48f1db92b361e6a6f6bdcd7b1ded4a77aa0d9739a37a81ec7d6b4aa15
+suez.json                      37     3     4      30     0     18493  430e912d85a486292cb410f837d48efef4310ebe2559deb94fb6f338b7f988ee
+sharqia.json                  306    24    29     253     0    253389  a735050f6f214dabe2174e1c69e9cf725c8fff11854cf0f3e29a4d655d466c4d
+gharbia.json                  240    10    22     208     0    229767  d05731ea391f367f2fc2a7de500c2133d78072dfae8e87eb7b1799d8513ad0ed
+monufia.json                  154     4    25     125     0    142447  80eb3c85be0ed3fab0063da699aec01d44e55010cde2cabc80919c6075080455
+faiyum.json                   223     4    18     201     0    218112  9d1e9002304adec81d7a8655b31c336b49cffbbe22885c2631ee21c5ae76358e
+beni-suef.json                188     4    15     169     0    191099  13166fc222c6136837ec73b50d43e94a9b6e897cf7429f0c1f34dee71fec0252
+minya.json                    156     5    17     134     0     83055  871e35aa9b450293aa0607d89ef7df7e773d07829c6f5b9d0dda11d2e45b11d4
+asyut.json                    131     6    22     103     0     95852  400d63bcfb0228d1147be74a4447c2c2c5deb38052754f0cb53f0b0088f71535
+sohag.json                    168     8    17     143     0    110905  439996b750dc56de1af5c7f303301208eabfc1a86703d64d760ace1591acd2e5
+qena.json                      58     3    10      45     0     27216  c782a11556efdb35b8a82a19ecbc49a89aca17e427c77e43f813c08a314893bb
+luxor.json                     52     2     5      45     0     47392  0dd3b3dcf16a20689351713ce047396268bdf2631eef49649ab9e2b0e4f63bbe
+aswan.json                     87     1    27      59     0     85545  d5b3e2040cfd204768981ebb447120e35f4db0396a37c2e97a6d96514dab1e5d
+red-sea.json                  269    23    48     198     0    244172  8d73e85c49d8610672235d9b57888aaffbb4727001be994beb946a8894487bbd
+new-valley.json               423    21    60     342     0    265509  5fdb98b86c779c03e5ebe2ae63eae1868cb3f56bf09c0fbd3e7ddfdb164a6045
+matrouh.json                  240    10     9     221     0    111282  720119404866191f0d10bf706746a04d2b1455f0cdabae21c3c2d07e6b8906f5
+north-sinai.json               46     1     6      39     0     27103  7ed55c004cc9e9418cb6115ebd7fec6c66a8d1e9dd0e49d97e747c00bb52337f
+south-sinai.json               37     6     4      27     0     14686  9634a2195a71ec744b8bb1b71e17f39fd385ea9b62555f77ccaddf7b9cc2ea23
+
+TOTAL: 27 files, 4154 elements — city 228, town 451, village 3475, other 0
