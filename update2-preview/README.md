@@ -29,7 +29,11 @@ All paths inside are relative, so it works under any subpath. No build step, no 
 - `index.html`, `app.js`, `styles.css` — the app (Preview 1)
 - `data-v2.js`, `i18n-v2.js`, `nearby-services.js` — bundled place/service/language data
 - `get-there.js`, `restaurants.js`, `towns.js` — Update 2 datasets, lazy-loaded by relative path
-- `icons/` — app icons
+- `icons/icon.svg` — app icon (SVG). Note: the live site's PNG icons
+  could not be pushed here — the available GitHub tools only accept
+  UTF-8 text, so binary PNGs cannot be uploaded through them. This
+  SVG is the same pyramid logo, and the icon links in `index.html`
+  point to it.
 
 ## What it cannot do
 
