@@ -1,0 +1,422 @@
+{
+  "owner41": {
+    "n": 41,
+    "correct": 31,
+    "acc": 0.7561,
+    "in_domain_n": 37,
+    "in_domain_acc": 0.7568,
+    "other_n": 4,
+    "other_acc": 0.75,
+    "per_intent": {
+      "activities": {
+        "n": 4,
+        "ok": 1,
+        "acc": 0.25
+      },
+      "booking": {
+        "n": 4,
+        "ok": 3,
+        "acc": 0.75
+      },
+      "compare": {
+        "n": 4,
+        "ok": 2,
+        "acc": 0.5
+      },
+      "discover": {
+        "n": 7,
+        "ok": 6,
+        "acc": 0.857
+      },
+      "get_there": {
+        "n": 4,
+        "ok": 4,
+        "acc": 1
+      },
+      "greet_help": {
+        "n": 3,
+        "ok": 3,
+        "acc": 1
+      },
+      "other": {
+        "n": 4,
+        "ok": 3,
+        "acc": 0.75
+      },
+      "place_info": {
+        "n": 4,
+        "ok": 3,
+        "acc": 0.75
+      },
+      "plan_trip": {
+        "n": 3,
+        "ok": 3,
+        "acc": 1
+      },
+      "weather": {
+        "n": 4,
+        "ok": 3,
+        "acc": 0.75
+      }
+    },
+    "errors": [
+      {
+        "text": "فين ممكن أروح أغير جو؟",
+        "gold": "discover",
+        "pred": "get_there",
+        "raw": "get_there",
+        "p": 0.774,
+        "gate": null
+      },
+      {
+        "text": "هو فيه باركينج عند المكان؟",
+        "gold": "place_info",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.499,
+        "gate": null
+      },
+      {
+        "text": "احجزلي طاولة في مطعم بكرة",
+        "gold": "booking",
+        "pred": "other",
+        "raw": "other",
+        "p": 0.58,
+        "gate": null
+      },
+      {
+        "text": "فيه غطس في شرم الشيخ؟",
+        "gold": "activities",
+        "pred": "weather",
+        "raw": "weather",
+        "p": 0.428,
+        "gate": null
+      },
+      {
+        "text": "إيه اللي ممكن أعمله في الأقصر؟",
+        "gold": "activities",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.747,
+        "gate": null
+      },
+      {
+        "text": "فيه أماكن للتسلق؟",
+        "gold": "activities",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.958,
+        "gate": null
+      },
+      {
+        "text": "أختار ده ولا المكان التاني؟",
+        "gold": "compare",
+        "pred": "edit_plan",
+        "raw": "edit_plan",
+        "p": 0.601,
+        "gate": null
+      },
+      {
+        "text": "أروح أنهي واحد لو معايا أطفال؟",
+        "gold": "compare",
+        "pred": "get_there",
+        "raw": "get_there",
+        "p": 0.702,
+        "gate": null
+      },
+      {
+        "text": "هتمطر النهارده ولا لأ؟",
+        "gold": "weather",
+        "pred": "other",
+        "raw": "other",
+        "p": 0.444,
+        "gate": null
+      },
+      {
+        "text": "هو إنت مين؟",
+        "gold": "other",
+        "pred": "greet_help",
+        "raw": "greet_help",
+        "p": 0.964,
+        "gate": null
+      }
+    ]
+  },
+  "instinct102": {
+    "n": 102,
+    "correct": 90,
+    "acc": 0.8824,
+    "in_domain_n": 93,
+    "in_domain_acc": 0.9032,
+    "other_n": 9,
+    "other_acc": 0.6667,
+    "per_intent": {
+      "budget": {
+        "n": 6,
+        "ok": 6,
+        "acc": 1
+      },
+      "compare": {
+        "n": 7,
+        "ok": 7,
+        "acc": 1
+      },
+      "discover": {
+        "n": 13,
+        "ok": 11,
+        "acc": 0.846
+      },
+      "edit_plan": {
+        "n": 8,
+        "ok": 8,
+        "acc": 1
+      },
+      "food": {
+        "n": 8,
+        "ok": 6,
+        "acc": 0.75
+      },
+      "get_there": {
+        "n": 12,
+        "ok": 11,
+        "acc": 0.917
+      },
+      "greet_help": {
+        "n": 6,
+        "ok": 5,
+        "acc": 0.833
+      },
+      "nearby_help": {
+        "n": 5,
+        "ok": 4,
+        "acc": 0.8
+      },
+      "other": {
+        "n": 9,
+        "ok": 6,
+        "acc": 0.667
+      },
+      "place_info": {
+        "n": 8,
+        "ok": 6,
+        "acc": 0.75
+      },
+      "plan_trip": {
+        "n": 16,
+        "ok": 16,
+        "acc": 1
+      },
+      "weather": {
+        "n": 4,
+        "ok": 4,
+        "acc": 1
+      }
+    },
+    "errors": [
+      {
+        "text": "وريني حاجات مجانية اعملها في اسوان",
+        "gold": "discover",
+        "pred": "activities",
+        "raw": "activities",
+        "p": 0.924,
+        "gate": null
+      },
+      {
+        "text": "فين اركن عربيتي جنب المتحف المصري",
+        "gold": "get_there",
+        "pred": "food",
+        "raw": "food",
+        "p": 0.551,
+        "gate": null
+      },
+      {
+        "text": "any good seafood restaurants in Alexandria",
+        "gold": "food",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.827,
+        "gate": null
+      },
+      {
+        "text": "مطاعم كويسة في الاقصر",
+        "gold": "food",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.905,
+        "gate": null
+      },
+      {
+        "text": "ايه اللي يتشاف في دير سانت كاترين",
+        "gold": "place_info",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.708,
+        "gate": null
+      },
+      {
+        "text": "how long does the pyramids visit take",
+        "gold": "place_info",
+        "pred": "other",
+        "raw": "place_info",
+        "p": 0.327,
+        "gate": null
+      },
+      {
+        "text": "محتاج دكتور جنب المتحف المصري",
+        "gold": "nearby_help",
+        "pred": "food",
+        "raw": "food",
+        "p": 0.492,
+        "gate": null
+      },
+      {
+        "text": "what can you help me with",
+        "gold": "greet_help",
+        "pred": "other",
+        "raw": "other",
+        "p": 0.944,
+        "gate": null
+      },
+      {
+        "text": "who is the best football player",
+        "gold": "other",
+        "pred": "place_info",
+        "raw": "place_info",
+        "p": 0.387,
+        "gate": null
+      },
+      {
+        "text": "احجزلي فندق في الغردقة وادفع",
+        "gold": "other",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.351,
+        "gate": null
+      },
+      {
+        "text": "ازاي اعمل كشري في البيت",
+        "gold": "other",
+        "pred": "food",
+        "raw": "food",
+        "p": 0.702,
+        "gate": null
+      },
+      {
+        "text": "ya3ni a3mel eh fi aswan",
+        "gold": "discover",
+        "pred": "weather",
+        "raw": "weather",
+        "p": 0.548,
+        "gate": null
+      }
+    ]
+  },
+  "synthetic3000": {
+    "n": 3000,
+    "correct": 2995,
+    "acc": 0.9983,
+    "in_domain_n": 2750,
+    "in_domain_acc": 0.9996,
+    "other_n": 250,
+    "other_acc": 0.984,
+    "per_intent": {
+      "activities": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "booking": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "compare": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "discover": {
+        "n": 500,
+        "ok": 500,
+        "acc": 1
+      },
+      "edit_plan": {
+        "n": 250,
+        "ok": 249,
+        "acc": 0.996
+      },
+      "get_there": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "greet_help": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "other": {
+        "n": 250,
+        "ok": 246,
+        "acc": 0.984
+      },
+      "place_info": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "plan_trip": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      },
+      "weather": {
+        "n": 250,
+        "ok": 250,
+        "acc": 1
+      }
+    },
+    "errors": [
+      {
+        "text": "Create a workout plan",
+        "gold": "other",
+        "pred": "plan_trip",
+        "raw": "plan_trip",
+        "p": 0.649,
+        "gate": null
+      },
+      {
+        "text": "What's the price of gold?",
+        "gold": "other",
+        "pred": "place_info",
+        "raw": "place_info",
+        "p": 0.447,
+        "gate": null
+      },
+      {
+        "text": "والأماكن الهادية؟",
+        "gold": "edit_plan",
+        "pred": "discover",
+        "raw": "discover",
+        "p": 0.937,
+        "gate": null
+      },
+      {
+        "text": "إيه معنى كلمة opportunity؟",
+        "gold": "other",
+        "pred": "place_info",
+        "raw": "place_info",
+        "p": 0.5,
+        "gate": null
+      },
+      {
+        "text": "Help me prepare for an exam",
+        "gold": "other",
+        "pred": "greet_help",
+        "raw": "greet_help",
+        "p": 0.757,
+        "gate": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "owner41": {
+    "in_domain_n": 37,
+    "in_domain_gate_mean": 0.064,
+    "in_domain_gate_ge06": 1,
+    "in_domain_gate_grey": 0,
+    "other_n": 4,
+    "other_gate_mean": 0.641,
+    "other_gate_ge06": 2,
+    "other_gate_grey": 1
+  },
+  "instinct102": {
+    "in_domain_n": 93,
+    "in_domain_gate_mean": 0.217,
+    "in_domain_gate_ge06": 16,
+    "in_domain_gate_grey": 6,
+    "other_n": 9,
+    "other_gate_mean": 0.831,
+    "other_gate_ge06": 8,
+    "other_gate_grey": 0
+  },
+  "synthetic3000": {
+    "in_domain_n": 2750,
+    "in_domain_gate_mean": 0.002,
+    "in_domain_gate_ge06": 0,
+    "in_domain_gate_grey": 0,
+    "other_n": 250,
+    "other_gate_mean": 0.358,
+    "other_gate_ge06": 71,
+    "other_gate_grey": 41
+  }
+}

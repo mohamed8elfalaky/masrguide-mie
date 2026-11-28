@@ -1,0 +1,1005 @@
+{
+  "generated": "2026-11-28T16:15:06.993Z",
+  "method": "norm() from prototype/mie.js (required, not re-implemented); exact normalised-text equality vs all heldout + all train/ texts",
+  "total_in": 271599,
+  "dropped": 97,
+  "kept": 271502,
+  "by_reason": {
+    "train-label-conflict": 94,
+    "heldout-leak": 3
+  },
+  "by_normalised_phrase": {
+    "ازيك عامل ايه": 23,
+    "tell me a joke": 8,
+    "احكيلي نكته": 12,
+    "يا ازيك عامل ايه": 21,
+    "عايز وصفه كيك": 11,
+    "عايز وصفه مكرونه": 19,
+    "سعر الدولار انهارده كام": 3
+  },
+  "kept_labels": {
+    "out_of_scope": 220009,
+    "unsure": 51493
+  },
+  "kept_dialects": {
+    "en": 59554,
+    "egy": 117927,
+    "maghreb": 14777,
+    "levant": 24842,
+    "sudanese": 11967,
+    "iraqi": 13658,
+    "gulf": 28777
+  },
+  "drops": [
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 158,
+      "text": "ازيك عامل ايه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 178,
+      "text": "tell me a joke?",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 299,
+      "text": "احكيلي نكتة",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 393,
+      "text": "tell me a joke؟",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 1092,
+      "text": "إزيك عامل إيه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 1492,
+      "text": "tell me a joke",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 1841,
+      "text": "يا إزيك عامل إيه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 1874,
+      "text": "إزيك عامل إيه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 2025,
+      "text": "tell me a joke ؟",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 2390,
+      "text": "إزيك عامل إيه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 2762,
+      "text": "احكيلي نكته ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 3506,
+      "text": "إزيك عامل إيه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 4087,
+      "text": "احكيلي نكتة ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 4307,
+      "text": "عايز وصفة كيك?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 4703,
+      "text": "احكيلي نكتة؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 4952,
+      "text": "ازيك عامل ايه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 5900,
+      "text": "احكيلي نكته",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 6152,
+      "text": "احكيلي نكتة?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 6261,
+      "text": "يا إزيك عامل إيه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 6272,
+      "text": "tell me a joke ??",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 7184,
+      "text": "عايز وصفه مكرونة",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 7205,
+      "text": "عايز وصفة كيك ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 7701,
+      "text": "يا ازيك عامل ايه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 9817,
+      "text": "احكيلي نكته ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 11168,
+      "text": "يا إزيك عامل إيه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 12123,
+      "text": "إزيك عامل إيه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 12386,
+      "text": "عايز وصفة مكرونة ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 13596,
+      "text": "احكيلي نكتة ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 14065,
+      "text": "ازيك عامل إيه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 14345,
+      "text": "ازيك عامل ايه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 15324,
+      "text": "إزيك عامل ايه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 15776,
+      "text": "ازيك عامل إيه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 16533,
+      "text": "إزيك عامل ايه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 17742,
+      "text": "يا ازيك عامل إيه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 18110,
+      "text": "عايز وصفة كيك",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 18758,
+      "text": "ازيك عامل ايه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 19008,
+      "text": "إزيك عامل ايه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 21248,
+      "text": "ازيك عامل إيه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 21524,
+      "text": "عايز وصفة كيك ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 21594,
+      "text": "إزيك عامل ايه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 22360,
+      "text": "عايز وصفة مكرونة ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 23012,
+      "text": "يا إزيك عامل ايه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 23220,
+      "text": "يا إزيك عامل إيه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 25689,
+      "text": "احكيلي نكته؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 25800,
+      "text": "يا ازيك عامل ايه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 26119,
+      "text": "عايز وصفة مكرونة",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 26743,
+      "text": "يا إزيك عامل ايه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 29608,
+      "text": "يا ازيك عامل ايه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 30331,
+      "text": "عايز وصفه مكرونه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 31431,
+      "text": "ازيك عامل ايه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 34103,
+      "text": "عايز وصفه كيك ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 34330,
+      "text": "ازيك عامل إيه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 37415,
+      "text": "يا إزيك عامل إيه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 38001,
+      "text": "احكيلي نكته?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 38742,
+      "text": "ازيك عامل إيه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 41239,
+      "text": "عايز وصفه مكرونة ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 42860,
+      "text": "يا إزيك عامل ايه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 42988,
+      "text": "عايز وصفة كيك؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 50444,
+      "text": "عايز وصفة مكرونه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 50519,
+      "text": "عايز وصفة مكرونة?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 55157,
+      "text": "إزيك عامل ايه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 56495,
+      "text": "عايز وصفة مكرونه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 58714,
+      "text": "يا ازيك عامل إيه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 63614,
+      "text": "احكيلي نكتة ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 68705,
+      "text": "يا ازيك عامل إيه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 69073,
+      "text": "عايز وصفه مكرونه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 71415,
+      "text": "عايز وصفه كيك ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 75809,
+      "text": "سعر الدولار انهاردة كام",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "سعر الدولار انهارده كام",
+      "reason": "heldout-leak",
+      "collides_with": "heldout row \"سعر الدولار انهاردة كام\" (instinct-handtest-102-HELDOUT.csv)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 76603,
+      "text": "عايز وصفه مكرونه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 77290,
+      "text": "عايز وصفه مكرونه",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 79797,
+      "text": "إزيك عامل إيه ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 81066,
+      "text": "tell me a joke ?",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 81922,
+      "text": "يا إزيك عامل ايه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 89773,
+      "text": "يا ازيك عامل إيه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part00-cef970b3.jsonl",
+      "line": 90938,
+      "text": "عايز وصفه كيك",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 3049,
+      "text": "عايز وصفة مكرونة؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 6127,
+      "text": "احكيلي نكتة? ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "احكيلي نكته",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"احكيلي نكتة\" (mohamed-handlabeled-train.csv, x2 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 6353,
+      "text": "يا ازيك عامل إيه?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 7857,
+      "text": "سعر الدولار انهاردة كام ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "سعر الدولار انهارده كام",
+      "reason": "heldout-leak",
+      "collides_with": "heldout row \"سعر الدولار انهاردة كام\" (instinct-handtest-102-HELDOUT.csv)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 19059,
+      "text": "عايز وصفه مكرونة?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 23102,
+      "text": "عايز وصفه كيك?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 34215,
+      "text": "عايز وصفه مكرونه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 43983,
+      "text": "عايز وصفه مكرونة؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 45201,
+      "text": "عايز وصفة كيك ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 54298,
+      "text": "tell me a joke? ?",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 58322,
+      "text": "عايز وصفه مكرونة ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 71814,
+      "text": "يا ازيك عامل ايه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 73051,
+      "text": "tell me a joke??",
+      "label": "out_of_scope",
+      "dialect": "en",
+      "normalised": "tell me a joke",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"Tell me a joke\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 88002,
+      "text": "عايز وصفة مكرونه ??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part01-70b39e16.jsonl",
+      "line": 88771,
+      "text": "إزيك عامل إيه??",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 403,
+      "text": "سعر الدولار انهاردة كام؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "سعر الدولار انهارده كام",
+      "reason": "heldout-leak",
+      "collides_with": "heldout row \"سعر الدولار انهاردة كام\" (instinct-handtest-102-HELDOUT.csv)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 3168,
+      "text": "يا إزيك عامل ايه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 29861,
+      "text": "إزيك عامل ايه ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"إزيك عامل إيه\" (mohamed-handlabeled-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 30176,
+      "text": "عايز وصفة مكرونه ؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه مكرونه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة مكرونة\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 41457,
+      "text": "يا إزيك عامل إيه ?",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 42980,
+      "text": "يا ازيك عامل ايه؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "يا ازيك عامل ايه",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"يا إزيك عامل إيه؟\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    },
+    {
+      "part": "big271k_part02-67ebd4be.jsonl",
+      "line": 81528,
+      "text": "عايز وصفه كيك؟",
+      "label": "out_of_scope",
+      "dialect": "egy",
+      "normalised": "عايز وصفه كيك",
+      "reason": "train-label-conflict",
+      "collides_with": "train/ row \"عايز وصفة كيك\" (synthetic_augmented-15600-train.csv, x1 in train/)"
+    }
+  ]
+}

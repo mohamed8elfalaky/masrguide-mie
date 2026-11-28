@@ -1,0 +1,107 @@
+{
+  "tagger": "heuristic: Arabic+EGY markers->egyptian, Arabic w/o markers->msa, Latin+Franco markers (3/7 digits, ya3ni/a3mel/3ayez...)->franco, Latin otherwise->english, both scripts->mixed",
+  "breakdown": {
+    "A_baseline_T035": {
+      "egyptian": {
+        "n": 38,
+        "ok": 32,
+        "other_n": 5,
+        "other_ok": 3,
+        "in_n": 33,
+        "in_ok": 29
+      },
+      "franco": {
+        "n": 10,
+        "ok": 8,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 10,
+        "in_ok": 8
+      },
+      "english": {
+        "n": 33,
+        "ok": 30,
+        "other_n": 4,
+        "other_ok": 3,
+        "in_n": 29,
+        "in_ok": 27
+      },
+      "msa": {
+        "n": 21,
+        "ok": 20,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 21,
+        "in_ok": 20
+      }
+    },
+    "B_plain_T070": {
+      "egyptian": {
+        "n": 38,
+        "ok": 32,
+        "other_n": 5,
+        "other_ok": 4,
+        "in_n": 33,
+        "in_ok": 28
+      },
+      "franco": {
+        "n": 10,
+        "ok": 8,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 10,
+        "in_ok": 8
+      },
+      "english": {
+        "n": 33,
+        "ok": 29,
+        "other_n": 4,
+        "other_ok": 4,
+        "in_n": 29,
+        "in_ok": 25
+      },
+      "msa": {
+        "n": 21,
+        "ok": 20,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 21,
+        "in_ok": 20
+      }
+    },
+    "C_gate": {
+      "egyptian": {
+        "n": 38,
+        "ok": 30,
+        "other_n": 5,
+        "other_ok": 4,
+        "in_n": 33,
+        "in_ok": 26
+      },
+      "franco": {
+        "n": 10,
+        "ok": 6,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 10,
+        "in_ok": 6
+      },
+      "english": {
+        "n": 33,
+        "ok": 23,
+        "other_n": 4,
+        "other_ok": 4,
+        "in_n": 29,
+        "in_ok": 19
+      },
+      "msa": {
+        "n": 21,
+        "ok": 18,
+        "other_n": 0,
+        "other_ok": 0,
+        "in_n": 21,
+        "in_ok": 18
+      }
+    }
+  }
+}
