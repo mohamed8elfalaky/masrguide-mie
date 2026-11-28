@@ -4265,7 +4265,7 @@ function builderResultHTML(res){
       const priceTxt = pr == null ? esc(t("bdUnknownPrice")) : (pr === 0 ? esc(t("free")) : fmt(pr) + " " + esc(t("egp")));
       const prev = j > 0 ? getPlace(list[j - 1]) : null;
       const leg = prev ? legInfo(prev, p) : null;
-      return '<div>• <a href="#/place/' + p.id + '">' + esc(placeText(p, "name")) + '</a> — ' + esc(L(p.city)) + ' • ' + esc(L(p.duration) || "") + ' • ' + priceTxt + (leg ? ' • <span class="muted small">' + esc(legLabel(leg)) + '</span>' : "") + '</div>';
+      return '<div>• <a href="#/place/' + p.id + '">' + esc(placeText(p, "name")) + '</a> — ' + esc(L(p.city)) + ' • ' + esc(L(p.duration) || "") + ' • ' + priceTxt + (leg ? ' • <span class="muted small">' + esc(legLabel(leg)) + '</span>' : "") + gtButtonHTML(p.id, false) + '</div>';
     }).join("");
     const rest = svc.restaurantId ? getService(svc.restaurantId) : null;
     const hotel = svc.hotelId ? getService(svc.hotelId) : null;
@@ -5027,6 +5027,20 @@ function renderTripMap(id, day){
   try{ window.scrollTo(0,0); }catch(e){}
   initTripMap(stops.concat(svcStops));
 }
+/* ---------- "How to get there" button (owner request, Preview 4) ----------
+   The same button as on each place page: 🗺️ + gtTitle, linking to OUR
+   getting-there flow (#/get-there/<placeId>), never Google Maps. On
+   EVERY place stop in the trip day view, the planner result, and the
+   saved-trip detail (which IS the day view — the trips list card shows
+   stop numbers only, no stop rows). A link only: it changes no plan
+   content, dayLists, or trip id. `stop` stops the click bubbling to a
+   parent card onclick (the day-view .tl-card navigates to the place
+   page); the meal rows keep their own Directions links untouched. */
+function gtButtonHTML(placeId, stop){
+  return ' <a class="btn btn-ghost btn-sm gt-btn" href="#/get-there/'+esc(placeId)+'"'
+    + (stop ? ' onclick="event.stopPropagation()"' : '')
+    + '>🗺️ '+esc(t("gtTitle"))+'</a>';
+}
 function renderTripDay(id, day){
   const tr = listTrips().find(x=>x.id===id);
   if(!tr){ location.hash = "#/trips"; return; }
@@ -5058,6 +5072,7 @@ function renderTripDay(id, day){
           + (desc? '<p>'+esc(desc.slice(0,90))+(desc.length>90?"…":"")+'</p>' : "")
           + '<div class="muted small">'+esc(priceLabel(p))+(p.hours? ' • '+esc(L(p.hours)) : "")+'</div>' 
           + (leg? '<div class="tl-leg">▲ '+esc(legLabel(leg))+'</div>' : "")
+          + '<div style="margin-top:8px">'+gtButtonHTML(p.id, true)+'</div>'
           + '</div>'+thumb+'</div></div>';
       }).join("")
     + '</div>'
