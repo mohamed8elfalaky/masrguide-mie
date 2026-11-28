@@ -1,0 +1,188 @@
+{
+  "best": {
+    "lr": 4,
+    "l2": 0.00001,
+    "epochs": 100,
+    "batch": 256,
+    "seed": 7,
+    "handW": 20,
+    "genN": 300
+  },
+  "cv": [
+    {
+      "handW": 20,
+      "genN": 300,
+      "epochs": 100,
+      "cvAcc": 0.736,
+      "cvMeanPT": 0.5899,
+      "cvLowConf": 15,
+      "folds": [
+        72,
+        80,
+        68,
+        68,
+        80
+      ]
+    },
+    {
+      "handW": 10,
+      "genN": 300,
+      "epochs": 100,
+      "cvAcc": 0.72,
+      "cvMeanPT": 0.5826,
+      "cvLowConf": 16,
+      "folds": [
+        68,
+        80,
+        64,
+        68,
+        80
+      ]
+    },
+    {
+      "handW": 5,
+      "genN": 300,
+      "epochs": 100,
+      "cvAcc": 0.704,
+      "cvMeanPT": 0.5714,
+      "cvLowConf": 17,
+      "folds": [
+        68,
+        76,
+        64,
+        64,
+        80
+      ]
+    },
+    {
+      "handW": 1,
+      "genN": 300,
+      "epochs": 100,
+      "cvAcc": 0.68,
+      "cvMeanPT": 0.5397,
+      "cvLowConf": 20,
+      "folds": [
+        64,
+        72,
+        68,
+        60,
+        76
+      ]
+    },
+    {
+      "handW": 20,
+      "genN": 900,
+      "epochs": 100,
+      "cvAcc": 0.728,
+      "cvMeanPT": 0.5854,
+      "cvLowConf": 15,
+      "folds": [
+        72,
+        80,
+        68,
+        68,
+        76
+      ]
+    }
+  ],
+  "results": [
+    {
+      "valAcc": 0.9956,
+      "valMacro": 0.9952,
+      "valMeanPT": 0.8871,
+      "valLowConf": 7,
+      "secs": 29.8,
+      "lr": 1,
+      "l2": 0.00001,
+      "epochs": 100,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9978,
+      "valMacro": 0.9976,
+      "valMeanPT": 0.9369,
+      "valLowConf": 3,
+      "secs": 33.6,
+      "lr": 2,
+      "l2": 0.00001,
+      "epochs": 100,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9983,
+      "valMacro": 0.9982,
+      "valMeanPT": 0.9612,
+      "valLowConf": 2,
+      "secs": 30.9,
+      "lr": 4,
+      "l2": 0.00001,
+      "epochs": 100,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9894,
+      "valMacro": 0.9888,
+      "valMeanPT": 0.793,
+      "valLowConf": 11,
+      "secs": 8,
+      "lr": 2,
+      "l2": 0.00001,
+      "epochs": 25,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9983,
+      "valMacro": 0.9982,
+      "valMeanPT": 0.9611,
+      "valLowConf": 2,
+      "secs": 64.7,
+      "lr": 2,
+      "l2": 0.00001,
+      "epochs": 200,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9972,
+      "valMacro": 0.997,
+      "valMeanPT": 0.8682,
+      "valLowConf": 5,
+      "secs": 36.7,
+      "lr": 2,
+      "l2": 0.0001,
+      "epochs": 100,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    },
+    {
+      "valAcc": 0.9983,
+      "valMacro": 0.9982,
+      "valMeanPT": 0.9432,
+      "valLowConf": 2,
+      "secs": 37,
+      "lr": 2,
+      "l2": 0.000001,
+      "epochs": 100,
+      "batch": 256,
+      "seed": 7,
+      "handW": 20,
+      "genN": 300
+    }
+  ]
+}
