@@ -112,6 +112,11 @@ const EXTRA_I18N = {
   gtRestart:{ar:'ابدأ من جديد',en:'Start over'},
   gtFuelBasis:{ar:'بنزين 92 بسعر 22.25 ج/لتر، استهلاك 8 لتر/100 كم، بدون رسوم',en:'92-octane fuel at 22.25 EGP/L, 8 L/100 km, tolls excluded'},
   gtLocalFaresNote:{ar:'أسعار الأوتوبيس والقطار والميكروباص داخل المحافظة غير مسجّلة في البيانات',en:'Bus, train and microbus fares inside the governorate are not in the data'},
+  gtTaxi:{ar:'تاكسي / أوبر / GT',en:'Taxi / Uber / GT'},
+  gtTaxiBasis:{ar:'تاكسي أبيض (القاهرة): 15 ج فتح عداد تشمل أول كم + 4 ج لكل كم إضافي، بدون انتظار (مصدر: قرار محافظة القاهرة، مارس 2026)',en:'White-taxi estimate (Cairo): 15 EGP flag-fall incl. first km + 4 EGP per extra km, excl. waiting (source: Cairo Governorate decision, Mar 2026)'},
+  gtTaxiNoTariff:{ar:'تاكسي: ؟ — لا توجد تعريفة تاكسي منشورة لهذه المحافظة (تعريفة القاهرة فقط)',en:'Taxi: ? — No published taxi tariff for this governorate (Cairo tariff only)'},
+  gtUberWhy:{ar:'أوبر: ؟ — سعر أوبر غير ثابت — يحدده التطبيق وقت الرحلة، ولا توجد تعريفة أساسية + سعر كم منشورة حاليًا',en:'Uber: ? — Uber price not fixed — set by the app per trip; no current published base fare + per-km tariff'},
+  gtGtWhy:{ar:'GT: ؟ — لا توجد خدمة «جراند تاكسي» في مصر — الخدمة المشتركة هنا الميكروباص بأجرة ثابتة حسب الخط، بلا تعريفة لكل كم',en:'GT: ? — No "Grand Taxi" service in Egypt — the shared equivalent is the microbus, fixed fare per route, with no per-km tariff'},
   mlTitle:{ar:"هتاكل هناك؟",en:"Eating there?"},
   mlNearPlace:{ar:"قرب {place}",en:"Near {place}"},
   mlBreakfast:{ar:"فطار",en:"Breakfast"},
@@ -2693,19 +2698,115 @@ function mealsRefreshCurrent(){
   }catch(e){}
   return false;
 }
+/* Name-quality tiers for a restaurant name (used to order candidates:
+   a real Arabic name beats a clear Latin proper name, which beats a
+   vague / descriptive label). Tiers:
+     0 — Arabic-script proper name, e.g. {ar:"مطعم النيل"}.
+     1 — clear proper name in Latin (or another non-Arabic script),
+         e.g. "Sea Gull", "Gad", "Buffalo Burger - Almaza Avenue".
+     2 — vague / descriptive / generic: a description of the food or
+         the price, not a name — e.g. "Very cheap local food (falafel)",
+         "Cheap Fish Restaurant" — or a bare type word, e.g.
+         "Restaurant", "Cafe", "Fish Restaurant", "مطعم".
+   The tier is the BEST (lowest) tier of the ar/en spellings, so the
+   order never depends on the UI language: same data -> same order.
+   Nothing is invented here: a restaurant with a null cuisine stays
+   null ("?" in the UI); only the ORDER of the dataset's own names
+   changes. */
+var MEAL_VAGUE_EN = /\b(cheap|cheapest|very|local food|street food|good food)\b/i;
+var MEAL_VAGUE_AR = /(رخيص|أكل محلي|طعام محلي)/;
+/* Words that only say what kind of place / food it is, never a name:
+   a name made of ONLY these words is a generic label (tier 2). */
+var MEAL_GENERIC_WORDS = { restaurant: 1, cafe: 1, "café": 1, coffee: 1, food: 1, grill: 1, kitchen: 1, shop: 1,
+  fish: 1, falafel: 1, meat: 1, chicken: 1, seafood: 1, pizza: 1, burger: 1, sandwich: 1, kebab: 1, barbecue: 1,
+  oriental: 1, egyptian: 1, arabic: 1, indian: 1, chinese: 1, italian: 1, vegetarian: 1, vegan: 1,
+  "مطعم": 1, "كافيه": 1, "قهوة": 1, "أسماك": 1, "مشويات": 1, "فلافل": 1, "طعمية": 1, "فول": 1, "كشري": 1,
+  "بيتزا": 1, "برجر": 1, "ساندويتش": 1, "فراخ": 1, "لحوم": 1, "دجاج": 1, "حلويات": 1, "عصير": 1, "مخبز": 1 };
+function mealNameTierOne(s){
+  s = String(s == null ? "" : s).trim();
+  if(!s) return 2;
+  var words = s.toLowerCase().split(/[\s\-–—()]+/).filter(Boolean);
+  var generic = words.length > 0 && words.every(function(w){ return !!MEAL_GENERIC_WORDS[w]; });
+  if(generic) return 2;
+  if(/[\u0600-\u06FF]/.test(s)) return MEAL_VAGUE_AR.test(s) ? 2 : 0;
+  return MEAL_VAGUE_EN.test(s) ? 2 : 1;
+}
+function mealNameTier(name){
+  if(!name) return 2;
+  var tAr = mealNameTierOne(name.ar), tEn = mealNameTierOne(name.en);
+  return tAr < tEn ? tAr : tEn;
+}
+/* Key identifying one restaurant across a trip: osmId when present,
+   else the (language-independent) name — a record without an osmId
+   can still repeat. */
+function mealRestKey(r){
+  if(!r) return null;
+  if(r.osmId) return "osm:" + r.osmId;
+  var n = r.name || {};
+  return "name:" + (n.ar || "") + "|" + (n.en || "");
+}
+function mealRestIsUsed(used, r){
+  if(!used || !r) return false;
+  return !!used[mealRestKey(r)];
+}
+function mealRestMarkUsed(used, r){
+  if(used && r) used[mealRestKey(r)] = true;
+}
+/* Variety-aware pick for one meal: the best restaurant for the place
+   (+ cuisine filter) that has NOT been used yet in this trip/outing.
+   `used` is a plain-object set (mealRestKey -> true) shared across the
+   meals of one trip/outing, in meal order. Order of preference:
+     1. first unused cuisine match (quality tier, then distance);
+     2. first unused restaurant overall — variety beats repeating, and
+        the row shows that restaurant's real cuisine (a cuisine
+        fallback, not a cuisine match);
+     3. the overall best — a repeat is allowed only when every
+        restaurant at the place is already used.
+   Returns {loaded, best, fellBack, varied} mirroring mealRestaurants:
+   fellBack is true only when NO restaurant at the place has the
+   cuisine at all; varied is true when step 2 skipped unused cuisine
+   matches that were all already used. Pure function of (placeId,
+   cuisineId, used, dataset): no randomness, no clock. */
+function mealPickVaried(placeId, cuisineId, used){
+  var pick = mealRestaurants(placeId, cuisineId);
+  if(!pick.best) return { loaded: pick.loaded, best: null, fellBack: false, varied: false };
+  var want = cuisineId && cuisineId !== "any";
+  var matched = want
+    ? pick.list.filter(function(r){ return Array.isArray(r.cuisine) && r.cuisine.indexOf(cuisineId) >= 0; })
+    : pick.list;
+  var i;
+  for(i = 0; i < matched.length; i++)
+    if(!mealRestIsUsed(used, matched[i])) return { loaded: true, best: matched[i], fellBack: false, varied: false };
+  for(i = 0; i < pick.list.length; i++)
+    if(!mealRestIsUsed(used, pick.list[i]))
+      return { loaded: true, best: pick.list[i], fellBack: pick.fellBack, varied: matched.length > 0 };
+  return { loaded: true, best: pick.best, fellBack: pick.fellBack, varied: false };
+}
+/* Pick for one meal and mark it used (for a sequential pass over a
+   trip/outing's meals, in order). Returns the mealPickVaried result. */
+function mealPickVariedUsed(placeId, cuisineId, used){
+  var p = mealPickVaried(placeId, cuisineId, used);
+  if(p.best) mealRestMarkUsed(used, p.best);
+  return p;
+}
 /* Nearest restaurants for a place, optionally filtered by cuisine.
-   Returns {loaded, placeId, list (nearest first), best, matched,
-   fellBack}. `cuisine` in the dataset is a LIST (or null); a restaurant
-   matches only when its list contains the picked cuisine id. When no
-   restaurant has that cuisine, best is the nearest overall + fellBack. */
+   Returns {loaded, placeId, list (name-quality tier, then distance),
+   best, matched, fellBack}. `cuisine` in the dataset is a LIST (or
+   null); a restaurant matches only when its list contains the picked
+   cuisine id. When no restaurant has that cuisine, best is the best
+   overall + fellBack. */
 function mealRestaurants(placeId, cuisineId){
   var data = restaurantsData();
   if(!data) return { loaded: false, placeId: placeId, list: [], best: null, matched: false, fellBack: false };
   var entry = null;
   (data.restaurantsByPlace || []).forEach(function(e){ if(e.placeId === placeId) entry = e; });
   var list = (entry && entry.restaurants ? entry.restaurants.slice() : []).sort(function(a, b){
+    var ta = mealNameTier(a.name), tb = mealNameTier(b.name);
+    if(ta !== tb) return ta - tb;
     var da = a.distanceM == null ? 1e9 : a.distanceM, db = b.distanceM == null ? 1e9 : b.distanceM;
-    return da - db;
+    if(da !== db) return da - db;
+    var oa = String(a.osmId || ""), ob = String(b.osmId || "");
+    return oa < ob ? -1 : oa > ob ? 1 : 0;
   });
   var want = cuisineId && cuisineId !== "any";
   var matched = want ? list.filter(function(r){ return Array.isArray(r.cuisine) && r.cuisine.indexOf(cuisineId) >= 0; }) : list;
@@ -2713,7 +2814,9 @@ function mealRestaurants(placeId, cuisineId){
   return { loaded: true, placeId: placeId, list: list, best: best,
     matched: !!best && (!want || matched.length > 0), fellBack: !!best && want && !matched.length };
 }
-/* Seam: nearest restaurant record for a place (+ cuisine filter), or null. */
+/* Seam: best restaurant record for a place (+ cuisine filter), or null
+   (best = name-quality tier, then distance; nearest overall + note
+   when no cuisine match). */
 function mealsForPlace(placeId, cuisineId){
   var pick = mealRestaurants(placeId, cuisineId);
   return pick.best;
@@ -2794,9 +2897,13 @@ function outingMealsHTML(res, source){
       }
     });
   }
+  /* One shared used-set across the card's meal rows (breakfast, lunch,
+     dinner in order): two rows never show the same restaurant when an
+     alternative exists at the place. */
+  var used = {};
   var rows = MEAL_ORDER.map(function(m){
     var s = sel[m];
-    var pick = mealRestaurants(place.id, s.cuisine);
+    var pick = mealPickVariedUsed(place.id, s.cuisine, used);
     var restLine;
     if(!pick.loaded && !_mealsGaveUp) restLine = '<div class="ml-rest"><span class="muted small">⏳ ' + esc(t("mlLoading")) + '</span></div>';
     else if(!pick.best) restLine = '<div class="ml-rest"><span class="muted small">' + esc(t("mlNoRestaurant")) + '</span></div>';
@@ -2831,8 +2938,10 @@ function mealCuisine(source, meal, val){
 function buildOutingMeals(ans, placeId){
   var sel = outingMealSel(ans || {});
   var data = restaurantsData();
+  var used = {}; /* restaurants already served by an earlier meal of this outing */
   return MEAL_ORDER.filter(function(m){ return sel[m].on; }).map(function(m){
-    var rec = placeId ? mealsForPlace(placeId, sel[m].cuisine) : null;
+    var p = placeId ? mealPickVariedUsed(placeId, sel[m].cuisine, used) : null;
+    var rec = p && p.best ? p.best : null;
     return { meal: m, placeId: placeId, cuisine: sel[m].cuisine,
       restaurant: rec ? mealRestaurantRec(rec) : null, loading: !data };
   });
@@ -2859,11 +2968,15 @@ function builderDayMealAnchors(dayList){
 function buildBuilderMeals(res){
   var data = restaurantsData();
   var slots = builderMealSlots(res.days);
+  var used = {}; /* restaurants already served anywhere in this trip:
+    day 1 breakfast, lunch, dinner, day 2 breakfast, ... — no repeat
+    while an alternative exists at the anchor's place. */
   return (res.dayLists || []).map(function(list){
     var anchors = builderDayMealAnchors(list);
     return slots.map(function(meal){
       var pid = anchors[meal] || null;
-      var rec = pid ? mealsForPlace(pid, res.cuisinePref || "any") : null;
+      var p = pid ? mealPickVariedUsed(pid, res.cuisinePref || "any", used) : null;
+      var rec = p && p.best ? p.best : null;
       return { meal: meal, placeId: pid, cuisine: res.cuisinePref || "any",
         restaurant: rec ? mealRestaurantRec(rec) : null, loading: !data };
     });
@@ -2913,9 +3026,11 @@ function deriveDayMeals(tr, dayNum){
   var slots = builderMealSlots(tr.days.length);
   var anchors = builderDayMealAnchors(ids);
   var data = restaurantsData();
+  var used = {}; /* no repeat across this day's meals while an alternative exists */
   return slots.map(function(meal){
     var pid = anchors[meal] || null;
-    var rec = pid ? mealsForPlace(pid, tr.cuisinePref || "any") : null;
+    var p = pid ? mealPickVariedUsed(pid, tr.cuisinePref || "any", used) : null;
+    var rec = p && p.best ? p.best : null;
     return { meal: meal, placeId: pid, cuisine: tr.cuisinePref || "any",
       restaurant: rec ? mealRestaurantRec(rec) : null, loading: !data };
   });
@@ -2935,10 +3050,12 @@ function refreshDayMeals(tr, dayNum){
   var d = tr.days && tr.days[dayNum - 1];
   if(!d || !d.meals || !d.meals.some(function(m){ return m.loading; })) return false;
   var data = restaurantsData();
+  var used = {}; /* restaurants the day's settled meals already use */
+  d.meals.forEach(function(mr){ if(!mr.loading && mr.restaurant) mealRestMarkUsed(used, mr.restaurant); });
   d.meals.forEach(function(mr){
     if(!mr.loading) return;
-    var rec = mr.placeId ? mealsForPlace(mr.placeId, mr.cuisine || "any") : null;
-    mr.restaurant = rec ? mealRestaurantRec(rec) : null;
+    var p = mr.placeId ? mealPickVariedUsed(mr.placeId, mr.cuisine || "any", used) : null;
+    mr.restaurant = p && p.best ? mealRestaurantRec(p.best) : null;
     mr.loading = !data;
   });
   persistTripMeals(tr);
@@ -2970,9 +3087,13 @@ function setMealCuisine(tripId, dayNum, meal, cuisineId){
   var mr = null;
   d.meals.forEach(function(x){ if(x.meal === meal) mr = x; });
   if(!mr) return false;
-  var rec = mr.placeId ? mealsForPlace(mr.placeId, cuisineId || "any") : null;
+  /* Skip restaurants the day's OTHER meals already use (a repeat only
+     when no alternative exists at this meal's place). */
+  var used = {};
+  d.meals.forEach(function(x){ if(x.meal !== meal && x.restaurant) mealRestMarkUsed(used, x.restaurant); });
+  var p = mr.placeId ? mealPickVaried(mr.placeId, cuisineId || "any", used) : null;
   mr.cuisine = cuisineId || "any";
-  mr.restaurant = rec ? mealRestaurantRec(rec) : null;
+  mr.restaurant = p && p.best ? mealRestaurantRec(p.best) : null;
   mr.loading = !restaurantsData();
   saveTrips(trips);
   renderTripDay(tripId, dayNum);
@@ -5012,26 +5133,43 @@ function gtAnswerHTML(placeId, govId, town){
   function range(c){ return fmt(c.lowEgp) + '–' + fmt(c.highEgp) + ' ' + t("egp"); }
   h += '<h4>' + esc(t("gtCosts")) + '</h4>';
   var sameGov = !!(placeGovId && govId === placeGovId);
+  /* Taxi / Uber / GT: white-taxi estimate from the published Cairo tariff
+     (15 EGP flag-fall incl. first km + 4 EGP per extra km, waiting
+     excluded; Cairo Governorate decision, Mar 2026), using the distance
+     already shown (leg.distanceKm). The tariff is Cairo-only, so the
+     estimate shows only when the trip involves Cairo; otherwise "?".
+     Uber has no current published base + per-km tariff (dynamic pricing),
+     and there is no Grand Taxi service in Egypt — both are "?" with the
+     reason in the note below. Never invent a number. */
+  var taxiApplies = !!(leg && leg.distanceKm != null && (govId === "cairo" || placeGovId === "cairo"));
+  var taxiFare = taxiApplies ? Math.round(15 + 4 * Math.max(0, leg.distanceKm - 1)) : null;
+  function gtTaxiValue(){
+    if(taxiFare == null) return '?';
+    return '≈ ' + fmt(taxiFare) + ' ' + t("egp") + approx(t("gtTaxiBasis"));
+  }
   if(sameGov){
     var fuel = leg ? Math.round(leg.distanceKm*8/100*22.25) : null;
     h += costRow(t("gtCarFuel"), fuel!=null ? fmt(fuel) + ' ' + t("egp") + approx(t("gtFuelBasis")) : '?');
     h += costRow(t("gtBus"), '?');
     h += costRow(t("gtMicrobus"), '?');
     h += costRow(t("gtTrain"), '?');
+    h += costRow(t("gtTaxi"), gtTaxiValue());
     h += '<p class="muted small">' + esc(t("gtLocalFaresNote")) + '</p>';
   } else {
     var pair = null;
     (d.interGovernorate||[]).forEach(function(x){ if(x.from===govId && x.to===placeGovId) pair = x; });
     if(!pair){
-      h += costRow(t("gtCarFuel"), '?') + costRow(t("gtBus"), '?') + costRow(t("gtMicrobus"), '?') + costRow(t("gtTrain"), '?');
+      h += costRow(t("gtCarFuel"), '?') + costRow(t("gtBus"), '?') + costRow(t("gtMicrobus"), '?') + costRow(t("gtTrain"), '?') + costRow(t("gtTaxi"), gtTaxiValue());
     } else {
       var c = pair.cost;
       h += costRow(t("gtCarFuel"), fmt(c.car.fuelEgp) + ' ' + t("egp") + approx(c.car.basis));
       h += costRow(t("gtBus"), range(c.intercityBus) + approx(c.intercityBus.basis));
       h += costRow(t("gtMicrobus"), range(c.microbus) + approx(c.microbus.basis));
       h += costRow(t("gtTrain"), c.train ? range(c.train) + approx(c.train.basis) : '?');
+      h += costRow(t("gtTaxi"), gtTaxiValue());
     }
   }
+  h += '<p class="muted small">' + (taxiFare == null ? esc(t("gtTaxiNoTariff")) + '<br>' : '') + esc(t("gtUberWhy")) + '<br>' + esc(t("gtGtWhy")) + '</p>';
   /* (d) nearest parking + transport text */
   var pa = null;
   (d.placeAccess||[]).forEach(function(x){ if(x.placeId===placeId) pa = x; });
@@ -6003,6 +6141,7 @@ return {
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
+  _mealPickVaried: mealPickVaried, _mealNameTier: mealNameTier, _mealRestKey: mealRestKey,
   _mealDefaultsFor: mealDefaultsFor, _buildOutingMeals: buildOutingMeals, _buildBuilderMeals: buildBuilderMeals,
   _dayMealsFor: dayMealsFor, _mealsEnsure: mealsEnsure, _mealsAfterLoad: mealsAfterLoad,
   _mealsRefreshCurrent: mealsRefreshCurrent, _setMealsLoadTimeout: setMealsLoadTimeout, _refreshDayMeals: refreshDayMeals,
