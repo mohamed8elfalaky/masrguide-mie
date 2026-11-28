@@ -140,14 +140,16 @@ const EXTRA_I18N = {
   srcTitle:{ar:"مصادر البيانات",en:"Data sources"},
   srcNote:{ar:"الأماكن والخدمات من بيانات MasrGuide المجمّعة محليًا؛ المدن والقرى والمحطات والمطاعم من OpenStreetMap (رخصة ODbL)؛ تقدير التاكسي من قرار محافظة القاهرة (مارس 2026) ويُعرض مع مصدره في كل إجابة؛ الأسعار والمواعيد غير المؤكدة تظهر «؟» ولا تُخترع.",en:"Places and services come from MasrGuide’s locally bundled data; towns, villages, stations and restaurants come from OpenStreetMap (ODbL licence); the taxi estimate comes from the Cairo Governorate decision (Mar 2026) and is shown with its source in every answer; unconfirmed prices and hours show “?” and are never invented."},
   planNotAvailable:{ar:'هذه الخطة غير متاحة للشراء حالياً.',en:'This plan is not available for purchase right now.'},
-  /* [Variety — owner steering 2026-11-29] "Create again" is a REAL new
-     plan again: the per-user build counter advances, so the plan differs
-     from the one just shown (checked against the user's history). The
-     button below uses bdAnotherPlan, which exists ONLY here (like
-     bdEditInputs): the shipped i18n-v2.js still carries the old
-     bdCreateAgain label, and t() checks it first, so that key cannot
-     be reused for this button. */
-  bdAnotherPlan:{ar:'🔀 أنشئ مرة أخرى',en:'🔀 Create again'},
+  /* [Variety — owner steering 2026-11-29, Regenerate restored 2026-11-29]
+     The button is "إعادة الإنشاء / Regenerate": a REAL new plan — the
+     per-user build counter advances, so the plan differs from the one
+     just shown (checked against the user's history). bdRegenerate exists
+     ONLY here (like bdEditInputs): the shipped i18n-v2.js still carries
+     the old bdCreateAgain label, and t() checks it first, so that key
+     cannot be reused for this button. History: the live site still has
+     this button ("Create again", MG.buildAutoTrip(true), commit
+     433864b); Preview 1 renamed it to "edit inputs" in commit 31a4b61b. */
+  bdRegenerate:{ar:'🔄 إعادة الإنشاء',en:'🔄 Regenerate'},
   bdEditInputs:{ar:'عدّل المدخلات',en:'Edit inputs'},
   /* [Update 2 item A] saved-trip share link (local data only). */
   shTripShare:{ar:'🔗 مشاركة الرحلة',en:'🔗 Share trip'},
@@ -4095,6 +4097,14 @@ function tripFromBuilder(res){
     startDate: res.startDate, endDate: end.toISOString().slice(0, 10),
     days, dayServices: res.dayServices, cuisinePref: res.cuisinePref || "any",
     seed: res.seed || "",
+    /* Builder inputs, stored so the saved trip can be REGENERATED
+       (owner 2026-11-29): a new plan from the same inputs. days here is
+       the REQUESTED days (the form value), so the history key of a
+       regenerated build matches the original build's key. */
+    inputs: { type: res.type, companions: res.companions, people: res.people,
+      days: res.requestedDays, visitor: res.visitor, budgetCap: res.budgetCap,
+      govAr: res.gov.ar, startDate: res.startDate,
+      cuisinePref: res.cuisinePref || "any" },
     createdAt: Date.now(), sample: false, source: "builder", v: 1
   };
   attachTripMeals(tr, res);
@@ -4249,6 +4259,45 @@ function builderFallbackExclude(uid, key, govAr, cats, needed, seedIds){
   return pool.slice(keep).map(function(p){ return p.id; });
 }
 function builderClearState(){ LS.set(BUILDER_STATE_KEY, { users: {} }); }
+/* Places used in the last n plans for an input set (most recent n
+   history entries for that key), minus explicit seed picks (seeds are
+   never excluded — the user chose them). */
+function builderRecentPlaces(uid, key, n, seedIds){
+  const u = builderUserState(uid);
+  const hist = u.history.filter(function(h){ return h.k === key; });
+  const seeds = new Set(seedIds || []);
+  const used = new Set();
+  for(let i = Math.max(0, hist.length - n); i < hist.length; i++){
+    (hist[i].d || []).forEach(function(day){
+      (day || []).forEach(function(id){ if(!seeds.has(id)) used.add(id); });
+    });
+  }
+  return Array.from(used);
+}
+/* ROTATION (owner 2026-11-29): for a new create, exclude the places used
+   in the last N plans for this input set, with N AS LARGE AS the pool
+   allows — the largest N such that the pool minus those places still
+   holds needed+3 places (slack for the budget filter). N is computed
+   from the pool size and the places-per-day, never hardcoded: with a
+   44-place pool and 9 places per plan, N=3 (44-27=17 left); a bigger
+   pool excludes more history, a smaller pool fewer. Returns
+   {exclude, n}; n=0 means the pool cannot exclude even the last plan —
+   the caller then uses the least-recently-shown fallback instead. */
+function builderRotationExclude(uid, key, govAr, cats, needed, seedIds){
+  const seeds = new Set(seedIds || []);
+  const poolSet = new Set(builderPool(govAr, cats)
+    .filter(function(p){ return !seeds.has(p.id); }).map(function(p){ return p.id; }));
+  const keep = needed + 3;
+  const u = builderUserState(uid);
+  const histLen = u.history.filter(function(h){ return h.k === key; }).length;
+  for(let n = histLen; n >= 1; n--){
+    const used = builderRecentPlaces(uid, key, n, seedIds);
+    let inPool = 0;
+    used.forEach(function(id){ if(poolSet.has(id)) inPool++; });
+    if(poolSet.size - inPool >= keep) return { exclude: used, n: n };
+  }
+  return { exclude: [], n: 0 };
+}
 function builderCompanionsChanged(){
   if(window._bdTravTouched) return;
   const c = ($("#bd-comp") || {}).value || "solo";
@@ -4263,10 +4312,15 @@ function builderPickGov(govAr){
 /* UI handler for the big Create button — and for "Create again". Seeded
    variety (owner steering 2026-11-29): EVERY new create advances the
    per-user build counter, so the seed differs and the plan differs from
-   the ones this user has already seen for the same inputs. The history
-   is the check: if a seeded build reproduces a previous plan for the
-   same input set, re-seed and rebuild (bounded: 10 attempts). If the
-   pool is exhausted (every attempt reproduces), fall back to the
+   the ones this user has already seen for the same inputs. ROTATION
+   (owner 2026-11-29): the seed alone only perturbs the shuffle — the
+   greedy chain still walks the same cluster — so a new create ALSO
+   excludes the places used in the last N plans for these inputs, with
+   N as large as the pool allows (builderRotationExclude). Every day's
+   set is fresh, not a reorder. The history is the backstop check: if a
+   seeded build still reproduces a previous plan for the same input
+   set, re-seed and rebuild (bounded: 10 attempts). If the pool is
+   exhausted (no fresh set can be filled), fall back to the
    least-recently shown places with the honest bdShortPool note.
    A new build ALWAYS renders the FRESH build result from its inputs +
    seed. It must never show stored content: an earlier build of the same
@@ -4293,27 +4347,81 @@ function buildAutoTrip(){
   const baseSeed = uid + "#" + builderNextCounter(uid);
   const opts = { type, companions, people, days, visitor, budgetCap,
     gov, startDate, cuisinePref, seedIds };
-  let res = null, fallback = false;
-  for(let attempt = 0; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
-    const r = buildTrip(Object.assign({}, opts,
-      { seed: attempt === 0 ? baseSeed : baseSeed + ":a" + attempt }));
-    if(!r.ok){ res = r; break; }
-    if(!builderHistoryHas(uid, builderHistoryKey(r), r.dayLists)){ res = r; break; }
-    res = r; /* reproduced a previous plan for this user — re-seed */
+  /* First build (no exclusion): resolves the governorate and gives the
+     input key. If it refuses, render the refusal — rotation cannot fix
+     a refusal (no places, no services, budget too low for the pool). */
+  const first = buildTrip(Object.assign({}, opts, { seed: baseSeed }));
+  if(!first.ok){
+    window._lastBuilder = first;
+    tripSelKeepForBuild = false;
+    buildAutoTripRender(first);
+    return;
   }
-  if(res && res.ok){
-    const key = builderHistoryKey(res);
-    if(builderHistoryHas(uid, key, res.dayLists)){
-      /* Pool exhausted for this input set: rebuild once from the
-         least-recently shown places (unseen first), with the honest
-         'fewer places' note. Bounded — one fallback build, then accept. */
-      const needed = res.requestedDays * BUILDER_PER_DAY;
-      const exclude = builderFallbackExclude(uid, key, res.gov.ar,
-        BUILDER_TYPES[res.type].cats, needed, seedIds);
+  const key = builderHistoryKey(first);
+  const needed = first.days * BUILDER_PER_DAY;
+  const rot = builderRotationExclude(uid, key, first.gov.ar,
+    BUILDER_TYPES[first.type].cats, needed, seedIds);
+  let res = null, fallback = false;
+  if(rot.n >= 1){
+    /* Rotation: the new plan is built from the pool MINUS the last N
+       plans' places, so every day's set is fresh — not a reorder, not
+       a meal change. Re-seed (same exclusion) until the plan differs
+       from EVERY recorded plan for these inputs (it can still equal an
+       older plan outside the last N). If a rotation build refuses
+       (budget filter after exclusion), shrink N and retry. */
+    let n = rot.n, exclude = rot.exclude;
+    for(let attempt = 0; attempt < BUILDER_MAX_ATTEMPTS && n >= 1; attempt++){
+      const r = buildTrip(Object.assign({}, opts,
+        { seed: attempt === 0 ? baseSeed : baseSeed + ":a" + attempt, excludeIds: exclude }));
+      if(!r.ok){
+        if(r.reason === "budgetTooLow" && n > 1){
+          n--;
+          exclude = builderRecentPlaces(uid, key, n, seedIds);
+          continue;
+        }
+        res = r; break;
+      }
+      if(!builderHistoryHas(uid, key, r.dayLists)){ res = r; break; }
+      res = r; /* reproduced an older plan outside the last N — re-seed */
+    }
+    if(res && res.ok && builderHistoryHas(uid, key, res.dayLists)){
+      /* 10 re-seeds still reproduce an old plan: rebuild once from the
+         least-recently shown places, with the honest 'fewer places'
+         note. Bounded — one fallback build, then accept. */
+      const exclude2 = builderFallbackExclude(uid, key, first.gov.ar,
+        BUILDER_TYPES[first.type].cats, needed, seedIds);
+      const r2 = buildTrip(Object.assign({}, opts,
+        { seed: baseSeed + ":fb", excludeIds: exclude2, reusedPool: true }));
+      if(r2.ok){ res = r2; fallback = true; }
+    }
+    if(res && !res.ok && res.reason === "budgetTooLow"){
+      /* Rotation refused at every N: the no-exclusion build (`first`)
+         was OK, so fall through to the plain path below. */
+      res = null;
+    }
+  }
+  if(!res){
+    /* No rotation (pool too small to exclude even the last plan) or the
+       rotation refused: re-seed the plain build until it differs from
+       every recorded plan, then the least-recently-shown fallback.
+       `first` is attempt 0. */
+    res = first;
+    for(let attempt = 1; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
+      if(!builderHistoryHas(uid, key, res.dayLists)) break;
+      const r = buildTrip(Object.assign({}, opts,
+        { seed: baseSeed + ":a" + attempt }));
+      if(!r.ok){ res = r; break; }
+      res = r;
+    }
+    if(res && res.ok && builderHistoryHas(uid, key, res.dayLists)){
+      const exclude = builderFallbackExclude(uid, key, first.gov.ar,
+        BUILDER_TYPES[first.type].cats, needed, seedIds);
       const r2 = buildTrip(Object.assign({}, opts,
         { seed: baseSeed + ":fb", excludeIds: exclude, reusedPool: true }));
       if(r2.ok){ res = r2; fallback = true; }
     }
+  }
+  if(res && res.ok){
     builderHistoryRecord(uid, builderHistoryKey(res), res.dayLists);
     res.fallback = fallback;
   }
@@ -4327,10 +4435,48 @@ function buildAutoTrip(){
   }
   buildAutoTripRender(res);
 }
-/* "Create again": a NEW plan with the same inputs — the per-user counter
-   advances (inside buildAutoTrip), so the plan differs from the one just
-   shown. Edit-inputs stays for changing the inputs instead. */
-function buildAnotherPlan(){ buildAutoTrip(); }
+/* "Regenerate" (planner result): a NEW plan with the same inputs — the
+   per-user counter advances (inside buildAutoTrip) and the history check
+   guarantees it differs from the ones this user has already seen for
+   these inputs. Edit-inputs stays for changing the inputs instead.
+   Restored 2026-11-29 (owner): the live site still has this button
+   ("Create again", MG.buildAutoTrip(true), commit 433864b); the Preview 1
+   work renamed it to "edit inputs" in commit 31a4b61b ("[FIX determinism]
+   ... the builder is deterministic, so there is no re-roll"). With
+   seeded variety the re-roll is back — under the owner's label
+   "إعادة الإنشاء / Regenerate". */
+function regeneratePlan(){ buildAutoTrip(); }
+/* "Regenerate" (saved-trip day view): rebuild a NEW plan from the trip's
+   stored inputs. The shown plan is recorded in this user's history
+   FIRST, under its own input key, so the new build's history check
+   guarantees a different plan — this also covers shared/imported trips,
+   whose plan is not in this user's history yet. Then the planner form
+   is filled with the trip's inputs and a new build runs (same pattern
+   as the bot handoff: navigate, then build after a tick). The saved
+   trip itself is never modified. Trips saved before inputs were stored
+   have no Regenerate button. */
+function regenerateFromTrip(tripId){
+  const tr = listTrips().find(function(x){ return x.id === tripId; });
+  if(!tr || !tr.inputs) return;
+  const inp = tr.inputs;
+  const uid = builderUserId();
+  builderHistoryRecord(uid, builderHistoryKey({ type: inp.type, companions: inp.companions,
+    people: inp.people, requestedDays: inp.days, visitor: inp.visitor,
+    cuisinePref: inp.cuisinePref, budgetCap: inp.budgetCap, gov: { ar: inp.govAr } }),
+    (tr.days || []).map(function(d){ return (d.stops || []).map(function(s){ return s.placeId; }); }));
+  window._regenInputs = inp;
+  location.hash = "#/planner";
+  setTimeout(function(){
+    const p = window._regenInputs; window._regenInputs = null;
+    if(!p) return;
+    const set = function(id, v){ const el = document.getElementById(id); if(el && v !== null && v !== undefined && v !== "") el.value = v; };
+    set("bd-type", p.type); set("bd-comp", p.companions);
+    set("pl-trav", p.people); set("pl-days", p.days); set("pl-vis", p.visitor);
+    set("bd-budget", p.budgetCap); set("bd-gov", p.govAr);
+    set("bd-start", p.startDate); set("bd-cuisine", p.cuisinePref);
+    try{ buildAutoTrip(); }catch(e){}
+  }, 150);
+}
 /* [FIX determinism — owner report, Preview 4] builderResFromStored was
    REMOVED with the stored-trip substitution: it had no caller outside
    buildAutoTrip, and no test referenced it. Stored trips are shown only
@@ -4437,7 +4583,7 @@ function builderResultHTML(res){
     + daysHTML + packHTML
     + '<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
     + '<button class="btn btn-ghost" type="button" onclick="MG.builderEditInputs()">✏️ ' + esc(t("bdEditInputs")) + '</button>'
-    + '<button class="btn btn-teal" type="button" onclick="MG.buildAnotherPlan()">🔀 ' + esc(t("bdAnotherPlan")) + '</button>'
+    + '<button class="btn btn-teal" type="button" onclick="MG.regeneratePlan()">🔄 ' + esc(t("bdRegenerate")) + '</button>'
     + saveBtn
     + '<button class="btn btn-ghost" type="button" onclick="window.print()">🖨 ' + esc(t("printPlan")) + '</button></div></div>';
 }
@@ -4535,6 +4681,7 @@ function tripSharePayload(tr){
       meals: d.meals || [] }; }),
     dayServices: tr.dayServices || null, cuisinePref: tr.cuisinePref || "any",
     seed: tr.seed || "",
+    inputs: tr.inputs || null,
     source: tr.source || "planner", v: 1 };
 }
 function tripB64Encode(str){
@@ -4614,6 +4761,7 @@ function importSharedTrip(payload){
     coverPlaceId: payload.coverPlaceId || "", startDate: payload.startDate, endDate: payload.endDate,
     days: payload.days, dayServices: payload.dayServices || null,
     cuisinePref: payload.cuisinePref || "any", seed: payload.seed || "",
+    inputs: payload.inputs || null,
     createdAt: Date.now(), sample: false, source: payload.source || "shared", sharedVia: "link", v: 1 };
   trips.push(tr); saveTrips(trips);
   return tr;
@@ -5233,6 +5381,7 @@ function renderTripDay(id, day){
     + '<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-teal" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/map/'+day+'\'">🗺 '+t("viewMap")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/edit\'">✏️ '+t("svEditTrip")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="MG.shareTrip(\''+tr.id+'\')">🔗 '+t("shTripShare")+'</button>'
+    + (tr.inputs ? '<button class="btn btn-teal" type="button" onclick="MG.regenerateFromTrip(\''+tr.id+'\')">🔄 '+t("bdRegenerate")+'</button>' : "")
     + '<button class="btn btn-ghost" type="button" onclick="MG.exportTrip(\''+tr.id+'\')">'+t("exExportJSON")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="MG.printTrip()">'+t("exPrint")+'</button>'
     + '<span id="trip-share-msg" class="muted small" style="align-self:center"></span>'
@@ -6605,7 +6754,7 @@ window.MG_t = k => t(k);
 return {
   boot, setLang, showLangScreen, showNotifications, authSignOut: authPreviewSignOut, toggleFav, toggleTripSel: toggleTrip,
   openCat, searchHome, searchHomeKey, normAr, getSuggestions, setRate, submitRating, bookTicket, submitBookingRequest, setBookingTarget, savePlan, delPlan,
-  buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs, buildAnotherPlan,
+  buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs, regeneratePlan, regenerateFromTrip,
   todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayGenerate,
   friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
   delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip, exportTrip, printTrip,
@@ -6636,7 +6785,8 @@ return {
   _builderUserId: builderUserId, _builderNextCounter: builderNextCounter,
   _builderHistoryKey: builderHistoryKey, _builderHistoryHas: builderHistoryHas,
   _builderHistoryRecord: builderHistoryRecord, _builderLastShownRank: builderLastShownRank,
-  _builderFallbackExclude: builderFallbackExclude, _builderState: builderState,
+  _builderFallbackExclude: builderFallbackExclude, _builderRotationExclude: builderRotationExclude,
+  _builderRecentPlaces: builderRecentPlaces, _builderState: builderState,
   _builderClearState: builderClearState,
   _builderSave: saveBuilderTrip, _builderSavedId: builderSavedId,
   _builderMapStops: builderMapStops, _initBuilderMap: (stops)=>initTripMap(stops, "builder-map-shell"),
