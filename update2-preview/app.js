@@ -148,6 +148,23 @@ const EXTRA_I18N = {
   apTripsNote:{ar:"الإدارة ترى قائمة الرحلات المحفوظة فقط — إنشاء الرحلات لا يحتاج موافقة.",en:"Admin sees only the list of saved trips — creating a trip needs no approval."},
   apNoTrips:{ar:"لا توجد رحلات محفوظة بعد.",en:"No saved trips yet."},
   apAccountRow:{ar:"معاينة الإدارة",en:"Admin preview"},
+  /* [Update 2 item D] export + local analytics + data sources (code-only). */
+  exExportJSON:{ar:"⬇ تصدير JSON",en:"⬇ Export JSON"},
+  exPrint:{ar:"🖨 طباعة",en:"🖨 Print"},
+  exExported:{ar:"تم تصدير الرحلة",en:"Trip exported"},
+  exImportBad:{ar:"ملف تصدير غير صالح",en:"Invalid export file"},
+  anTitle:{ar:"التحليلات المحلية",en:"Local analytics"},
+  anNote:{ar:"عدّادات محلية فقط على هذا الجهاز — لا يُرسل شيء إلى أي مكان.",en:"Local counts only, on this device — nothing is sent anywhere."},
+  anTotal:{ar:"إجمالي الأحداث",en:"Total events"},
+  anEmpty:{ar:"لا أحداث بعد.",en:"No events yet."},
+  anEvPageview:{ar:"مشاهدات الصفحات",en:"Page views"},
+  anEvTripCreated:{ar:"رحلات أُنشئت",en:"Trips created"},
+  anEvTripShared:{ar:"روابط مشاركة",en:"Share links"},
+  anEvTripExported:{ar:"عمليات تصدير",en:"Exports"},
+  anEvOutingSaved:{ar:"خروجات محفوظة",en:"Outings saved"},
+  anEvAdminViewed:{ar:"مشاهدات الإدارة",en:"Admin views"},
+  srcTitle:{ar:"مصادر البيانات",en:"Data sources"},
+  srcNote:{ar:"الأماكن والخدمات من بيانات MasrGuide المجمّعة محليًا؛ المدن والقرى والمحطات والمطاعم من OpenStreetMap (رخصة ODbL)؛ تقدير التاكسي من قرار محافظة القاهرة (مارس 2026) ويُعرض مع مصدره في كل إجابة؛ الأسعار والمواعيد غير المؤكدة تظهر «؟» ولا تُخترع.",en:"Places and services come from MasrGuide’s locally bundled data; towns, villages, stations and restaurants come from OpenStreetMap (ODbL licence); the taxi estimate comes from the Cairo Governorate decision (Mar 2026) and is shown with its source in every answer; unconfirmed prices and hours show “?” and are never invented."},
   planNotAvailable:{ar:'هذه الخطة غير متاحة للشراء حالياً.',en:'This plan is not available for purchase right now.'},
   /* [FIX determinism] "Create again" is now "edit inputs": the builder is
      deterministic, so there is no re-roll. bdCreateAgain here documents the
@@ -1815,6 +1832,7 @@ function route(){
   });
   document.body.classList.toggle("route-home", h==="#/home" || h==="" || h==="#");
   const parts = h.replace(/^#\//,"").split("/");
+  logEvent("pageview", { route: parts[0] || "home" });
   if(parts[0]==="p") return renderCustomPage(parts[1]);
   if(parts[0]==="planner" && !featureEnabled("planner")){ $("#view").innerHTML = featureOffHTML("planner"); return; }
   if(parts[0]==="trips" && !featureEnabled("trips")){ $("#view").innerHTML = featureOffHTML("trips"); return; }
@@ -2542,7 +2560,8 @@ function renderCredits(){
     rows.push({ label: L(c.name), ph });
   });
   let html = '<div class="wrap"><section class="section"><p><a href="#/home">← '+t("home")+'</a></p>'
-    + '<h2>📷 '+t("creditsTitle")+'</h2><p class="muted">'+t("creditsIntro")+'</p>';
+    + '<h2>📷 '+t("creditsTitle")+'</h2><p class="muted">'+t("creditsIntro")+'</p>'
+    + '<h3>'+esc(t("srcTitle"))+'</h3><p class="muted small">'+esc(t("srcNote"))+'</p>';
   if(!rows.length){
     html += '<p class="muted">'+t("creditsNone")+'</p>';
   } else {
@@ -4093,6 +4112,7 @@ function saveBuilderTrip(){
   const trips = getTrips();
   trips.push(tr); saveTrips(trips);
   fillSavedTripMeals(tr, res);
+  logEvent("trip_created", { id: tr.id });
   toast(t("svSaved"));
   buildAutoTripRender(res);
   return tr;
@@ -4384,11 +4404,53 @@ function encodeTripPayload(tr){
 function decodeTripPayload(b64url){
   try{
     var o = JSON.parse(tripB64Decode(b64url));
-    if(!o || typeof o.id !== "string" || !o.id || !Array.isArray(o.days)) return null;
-    if(!o.days.every(function(d){ return d && Array.isArray(d.stops)
-      && d.stops.every(function(s){ return s && typeof s.placeId === "string"; }); })) return null;
-    return o;
+    return isValidTripPayload(o) ? o : null;
   }catch(e){ return null; }
+}
+/* Shared payload validator (share link + JSON export): object, string
+   id, days array of stops with string placeIds. */
+function isValidTripPayload(o){
+  if(!o || typeof o.id !== "string" || !o.id || !Array.isArray(o.days)) return false;
+  return o.days.every(function(d){ return d && Array.isArray(d.stops)
+    && d.stops.every(function(s){ return s && typeof s.placeId === "string"; }); });
+}
+/* ---------- trip export: JSON file + printable view (Update 2, item D) ----------
+   The export is the SAME payload the share link carries (tripSharePayload),
+   wrapped with app/version/exportedAt — so an exported file re-imports to
+   the identical trip (importTripJSON). The download is a local Blob;
+   nothing is uploaded anywhere. The printable view is the day view
+   itself (window.print; the preview badge is hidden in print CSS). */
+function tripExportJSON(tr){
+  return JSON.stringify({ app: "MasrGuide", preview: "update2", version: 1,
+    exportedAt: new Date().toISOString(), trip: tripSharePayload(tr) }, null, 2);
+}
+function importTripJSON(text){
+  try{
+    var o = JSON.parse(text);
+    var payload = (o && o.trip) ? o.trip : o;
+    if(!isValidTripPayload(payload)) return null;
+    return importSharedTrip(payload);
+  }catch(e){ return null; }
+}
+function exportTrip(id){
+  var tr = null;
+  getTrips().forEach(function(x){ if(x.id === id) tr = x; });
+  if(!tr) return false;
+  var json = tripExportJSON(tr);
+  logEvent("trip_exported", { id: tr.id });
+  toast(t("exExported"));
+  try{
+    var blob = new Blob([json], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = tr.id + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){} a.remove(); }, 500);
+    return true;
+  }catch(e){ return false; }
+}
+function printTrip(){
+  try{ window.print(); return true; }catch(e){ return false; }
 }
 function tripShareURL(tr){
   var enc = encodeTripPayload(tr);
@@ -4423,7 +4485,7 @@ function shareTrip(id){
   var url = tripShareURL(tr);
   if(!url) return Promise.resolve(false);
   var msg = document.getElementById("trip-share-msg");
-  function showCopied(){ if(msg) msg.textContent = t("shTripCopied"); toast(t("shTripCopied")); }
+  function showCopied(){ if(msg) msg.textContent = t("shTripCopied"); toast(t("shTripCopied")); logEvent("trip_shared", { id: tr.id }); }
   function showManual(){ if(msg) msg.textContent = t("shTripCopyManual") + " " + url; toast(t("shTripCopyManual")); }
   function legacyCopy(){
     try{
@@ -4449,7 +4511,7 @@ function shareTrip(id){
   if(navigator.share){
     return navigator.share({ title: typeof tr.title === "string" ? tr.title : L(tr.title),
       text: (typeof tr.title === "string" ? tr.title : L(tr.title)) + " — " + tr.startDate + " → " + tr.endDate,
-      url: url }).then(function(){ return true; }, function(err){
+      url: url }).then(function(){ logEvent("trip_shared", { id: tr.id }); return true; }, function(err){
       if(err && err.name === "AbortError") return false;
       return copyFallback();
     });
@@ -4504,6 +4566,7 @@ function saveOuting(ids, source, meals){
   const tr = tripFromOuting(clean, source, meals);
   const trips = getTrips();
   trips.push(tr); saveTrips(trips);
+  logEvent("outing_saved", { source: source });
   toast(t("svSaved"));
   return tr;
 }
@@ -5007,6 +5070,8 @@ function renderTripDay(id, day){
     + '<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-teal" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/map/'+day+'\'">🗺 '+t("viewMap")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/edit\'">✏️ '+t("svEditTrip")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="MG.shareTrip(\''+tr.id+'\')">🔗 '+t("shTripShare")+'</button>'
+    + '<button class="btn btn-ghost" type="button" onclick="MG.exportTrip(\''+tr.id+'\')">'+t("exExportJSON")+'</button>'
+    + '<button class="btn btn-ghost" type="button" onclick="MG.printTrip()">'+t("exPrint")+'</button>'
     + '<span id="trip-share-msg" class="muted small" style="align-self:center"></span>'
     + '<button class="btn btn-ghost" type="button" onclick="MG.delTrip(\''+tr.id+'\')">'+t("deleteTrip")+'</button></div>'
     + '</section></div>';
@@ -5040,6 +5105,40 @@ function renderAccount(){
    trip creation needs NO admin approval; this page never gates trips).
    Nothing here reads or writes Firebase, and it never touches the real
    admin site. */
+/* ---------- local analytics (Update 2, item D) ----------
+   Code-only, LOCAL only: a capped event log in localStorage
+   (mg_analytics_v1, last 200 events: type + time + small detail).
+   Counts only, nothing is sent anywhere — there is no network call
+   here at all. Viewable in the admin preview page. */
+const ANALYTICS_KEY = "analytics_v1";
+function logEvent(type, detail){
+  try{
+    var cur = LS.get(ANALYTICS_KEY, null) || { events: [] };
+    var evs = Array.isArray(cur.events) ? cur.events : [];
+    evs.push({ t: type, at: Date.now(), d: detail || {} });
+    if(evs.length > 200) evs = evs.slice(-200);
+    LS.set(ANALYTICS_KEY, { events: evs });
+  }catch(e){}
+}
+function analyticsCounts(){
+  var cur = null;
+  try{ cur = LS.get(ANALYTICS_KEY, null); }catch(e){}
+  var counts = {}, total = 0;
+  ((cur && cur.events) || []).forEach(function(e){ counts[e.t] = (counts[e.t] || 0) + 1; total++; });
+  return { counts: counts, total: total };
+}
+function analyticsHTML(){
+  var a = analyticsCounts();
+  var labels = { pageview: t("anEvPageview"), trip_created: t("anEvTripCreated"),
+    trip_shared: t("anEvTripShared"), trip_exported: t("anEvTripExported"),
+    outing_saved: t("anEvOutingSaved"), admin_viewed: t("anEvAdminViewed") };
+  var rows = Object.keys(labels).filter(function(k){ return (a.counts[k] || 0) > 0; }).map(function(k){
+    return '<div class="acct-row"><span class="acct-ic">📊</span><b>'+esc(labels[k])+'</b><span class="muted">'+fmt(a.counts[k])+'</span></div>';
+  }).join("");
+  return '<h3 style="margin-top:20px">'+t("anTitle")+'</h3><p class="muted small">'+esc(t("anNote"))+'</p>'
+    + '<div class="acct-row"><span class="acct-ic">📊</span><b>'+esc(t("anTotal"))+'</b><span class="muted">'+fmt(a.total)+'</span></div>'
+    + (rows || '<p class="muted">'+esc(t("anEmpty"))+'</p>');
+}
 const ADMIN_PREVIEW_ACCOUNTS = [
   { id: "mock-1", name: "أحمد محمد", email: "ahmed@example.com", role: "user", blocked: false },
   { id: "mock-2", name: "سارة علي", email: "sara@example.com", role: "user", blocked: false },
@@ -5092,8 +5191,10 @@ function renderAdminPreview(){
           + '<div class="muted small">'+esc(fmtDate(tr.startDate))+' — '+esc(fmtDate(tr.endDate))
           + ' • '+(tr.days || []).length+' '+esc(t("days"))+' • '+stops+' '+esc(t("places"))+'</div></div></div>';
       }).join("") + '</div>' : '<p class="muted">'+esc(t("apNoTrips"))+'</p>')
+    + analyticsHTML()
     + '</section></div>';
   $("#view").innerHTML = html;
+  logEvent("admin_viewed", {});
   try{ window.scrollTo(0,0); }catch(e){}
 }
 
@@ -6416,7 +6517,7 @@ return {
   buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs,
   todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayGenerate,
   friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
-  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip, adminPreviewToggleBlock,
+  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip, adminPreviewToggleBlock, exportTrip, printTrip,
   mealToggle, mealCuisine, setMealCuisine,
   tripRemoveStopUI, tripMoveStopUI, tripAddStopUI, tripAddDayUI, tripRemoveDayUI, tripSetStartUI, tripAddFilter,
   optimizeDay, subscribePlan, submitCheckout, checkoutMethodChanged, toggleAdVideo, botToggle, botStart, botAddToPlanner, planMenuGo,
@@ -6429,6 +6530,8 @@ return {
   _tripShareURL: tripShareURL, _encodeTripPayload: encodeTripPayload, _decodeTripPayload: decodeTripPayload,
   _importSharedTrip: importSharedTrip, _renderSharedTrip: renderSharedTrip, _tripSharePayload: tripSharePayload,
   _adminPreviewAccounts: adminPreviewAccounts, _adminPreviewToggleBlock: adminPreviewToggleBlock, _renderAdminPreview: renderAdminPreview,
+  _tripExportJSON: tripExportJSON, _importTripJSON: importTripJSON, _isValidTripPayload: isValidTripPayload,
+  _logEvent: logEvent, _analyticsCounts: analyticsCounts, _analyticsHTML: analyticsHTML,
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
