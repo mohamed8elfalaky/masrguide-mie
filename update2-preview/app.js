@@ -116,7 +116,7 @@ const EXTRA_I18N = {
   gtTaxiBasis:{ar:'تاكسي أبيض (القاهرة): 15 ج فتح عداد تشمل أول كم + 4 ج لكل كم إضافي، بدون انتظار (مصدر: قرار محافظة القاهرة، مارس 2026)',en:'White-taxi estimate (Cairo): 15 EGP flag-fall incl. first km + 4 EGP per extra km, excl. waiting (source: Cairo Governorate decision, Mar 2026)'},
   gtTaxiNoTariff:{ar:'تاكسي: ؟ — لا توجد تعريفة تاكسي منشورة لهذه المحافظة (تعريفة القاهرة فقط)',en:'Taxi: ? — No published taxi tariff for this governorate (Cairo tariff only)'},
   gtUberWhy:{ar:'أوبر: ؟ — سعر أوبر غير ثابت — يحدده التطبيق وقت الرحلة، ولا توجد تعريفة أساسية + سعر كم منشورة حاليًا',en:'Uber: ? — Uber price not fixed — set by the app per trip; no current published base fare + per-km tariff'},
-  gtGtWhy:{ar:'GT: ؟ — لا توجد خدمة «جراند تاكسي» في مصر — الخدمة المشتركة هنا الميكروباص بأجرة ثابتة حسب الخط، بلا تعريفة لكل كم',en:'GT: ? — No "Grand Taxi" service in Egypt — the shared equivalent is the microbus, fixed fare per route, with no per-km tariff'},
+  gtGtWhy:{ar:'GT: ؟ — لا توجد تعرفة منشورة',en:'GT: ? — No published GT tariff found'},
   mlTitle:{ar:"هتاكل هناك؟",en:"Eating there?"},
   mlNearPlace:{ar:"قرب {place}",en:"Near {place}"},
   mlBreakfast:{ar:"فطار",en:"Breakfast"},
@@ -2736,11 +2736,61 @@ function mealNameTier(name){
   var tAr = mealNameTierOne(name.ar), tEn = mealNameTierOne(name.en);
   return tAr < tEn ? tAr : tEn;
 }
-/* Key identifying one restaurant across a trip: osmId when present,
-   else the (language-independent) name — a record without an osmId
-   can still repeat. */
+/* Normalized brand key for one restaurant name spelling: case-folded,
+   diacritics/punctuation/whitespace stripped, branch/location suffixes
+   removed (after an em/en dash or " - ", a trailing parenthesised
+   location, or a "فرع"/"branch" suffix), Arabic letters unified
+   (أإآ→ا, ة→ه, ى→ي, ؤ→و, ئ→ي, tatweel/diacritics dropped). So
+   "Pizza Hut — Zamalek" and "Pizza Hut — Maadi" normalize to the same
+   key, as do "Buffalo Burger - Almaza Avenue" and "Buffalo Burger". */
+function mealNormBrandOne(s){
+  s = String(s == null ? "" : s);
+  if(!s) return "";
+  s = s.split(/[\u2014\u2013]/)[0];
+  s = s.replace(/\s+-\s+.*$/, "");
+  s = s.replace(/\s*\(.*\)\s*$/, "");
+  s = s.replace(/\s+(?:\u0641\u0631\u0639|branch)\s+.*$/i, "");
+  s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  s = s.replace(/[\u064b-\u0652\u0670\u0640]/g, "");
+  s = s.replace(/[\u0623\u0625\u0622]/g, "\u0627").replace(/\u0629/g, "\u0647").replace(/\u0649/g, "\u064a").replace(/\u0624/g, "\u0648").replace(/\u0626/g, "\u064a");
+  s = s.toLowerCase().replace(/&/g, " and ");
+  s = s.replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim().replace(/\s+/g, " ");
+  return s;
+}
+/* True when a name spelling is only generic type words ("Restaurant",
+   "مطعم", "Fish Restaurant") — no brand in it, so it must NOT dedupe
+   against other generic-named restaurants. */
+function mealIsGenericSpelling(s){
+  var words = mealNormBrandOne(s).split(" ").filter(Boolean);
+  return words.length > 0 && words.every(function(w){ return !!MEAL_GENERIC_WORDS[w]; });
+}
+/* Canonical brand key for a restaurant record, or null when the name
+   carries no brand (generic-only or missing). The Latin spelling wins
+   when it is a real brand name, else the Arabic spelling — one script's
+   normalization only, no cross-script alias list: in the live data every
+   branch of a chain shares the same Latin spelling (e.g. every
+   "Pizza Hut" record has en "Pizza Hut", whether ar is "بيزا هت" or
+   "Pizza Hut"), so one script is enough to collapse the branches.
+   A brand key identifies the BRAND across a trip, not the branch. */
+function mealBrandKey(r){
+  if(!r || !r.name) return null;
+  var en = mealNormBrandOne(r.name.en), ar = mealNormBrandOne(r.name.ar);
+  var pick = "";
+  if(en && !mealIsGenericSpelling(r.name.en)) pick = en;
+  else if(ar && !mealIsGenericSpelling(r.name.ar)) pick = ar;
+  if(!pick) return null;
+  return pick.replace(/\s+/g, "");
+}
+/* Key identifying one restaurant across a trip: the normalized BRAND
+   when the name carries one — two branches of the same chain (two
+   Pizza Hut records with different osmIds) are one restaurant for
+   variety purposes — else the osmId when present, else the
+   (language-independent) name, so a record without an osmId can still
+   repeat only with itself. */
 function mealRestKey(r){
   if(!r) return null;
+  var b = mealBrandKey(r);
+  if(b) return "brand:" + b;
   if(r.osmId) return "osm:" + r.osmId;
   var n = r.name || {};
   return "name:" + (n.ar || "") + "|" + (n.en || "");
@@ -5139,7 +5189,7 @@ function gtAnswerHTML(placeId, govId, town){
      already shown (leg.distanceKm). The tariff is Cairo-only, so the
      estimate shows only when the trip involves Cairo; otherwise "?".
      Uber has no current published base + per-km tariff (dynamic pricing),
-     and there is no Grand Taxi service in Egypt — both are "?" with the
+     and no published GT tariff was found — both are "?" with the
      reason in the note below. Never invent a number. */
   var taxiApplies = !!(leg && leg.distanceKm != null && (govId === "cairo" || placeGovId === "cairo"));
   var taxiFare = taxiApplies ? Math.round(15 + 4 * Math.max(0, leg.distanceKm - 1)) : null;
@@ -6141,7 +6191,7 @@ return {
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
-  _mealPickVaried: mealPickVaried, _mealNameTier: mealNameTier, _mealRestKey: mealRestKey,
+  _mealPickVaried: mealPickVaried, _mealPickVariedUsed: mealPickVariedUsed, _mealNameTier: mealNameTier, _mealRestKey: mealRestKey, _mealBrandKey: mealBrandKey,
   _mealDefaultsFor: mealDefaultsFor, _buildOutingMeals: buildOutingMeals, _buildBuilderMeals: buildBuilderMeals,
   _dayMealsFor: dayMealsFor, _mealsEnsure: mealsEnsure, _mealsAfterLoad: mealsAfterLoad,
   _mealsRefreshCurrent: mealsRefreshCurrent, _setMealsLoadTimeout: setMealsLoadTimeout, _refreshDayMeals: refreshDayMeals,
