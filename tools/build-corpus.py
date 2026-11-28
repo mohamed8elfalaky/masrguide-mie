@@ -39,26 +39,41 @@ def load_core():
 
 
 def load_fetchers():
-    """Load every fetcher's output in corpus/sources/<source>/records.json.
+    """Load every fetcher's output in corpus/sources/<source>/.
 
-    Each fetcher writes MIE-schema records (verified:false unless
-    cross-checked). Sources are added one at a time, each with its
-    robots.txt + terms check recorded in corpus/sources.yaml.
-    A missing records.json means the fetcher has not run yet — skipped
-    with a warning, never an error."""
+    Each source dir holds records.json (the fetcher's full output) and/or
+    records-part<N>.json (a push-time split — see corpus/sources/osm/README.md).
+    When part files exist for a source, ONLY the parts are loaded, so the
+    unsplit records.json is never double-counted. A missing records file
+    means the fetcher has not run yet — skipped with a warning, never an error.
+
+    Sources are added one at a time, each with its robots.txt + terms check
+    recorded in corpus/sources.yaml."""
+    import glob
     records = []
     src_dir = os.path.join(ROOT, "corpus", "sources")
     if not os.path.isdir(src_dir):
         return records
     for name in sorted(os.listdir(src_dir)):
-        path = os.path.join(src_dir, name, "records.json")
-        if not os.path.isfile(path):
-            print(f"WARN: no records.json for source '{name}' — fetcher has not run", file=sys.stderr)
+        sdir = os.path.join(src_dir, name)
+        if not os.path.isdir(sdir):
             continue
-        with open(path, encoding="utf-8") as f:
-            batch = json.load(f)
-        print(f"fetcher '{name}': {len(batch)} records")
-        records.extend(batch)
+        parts = sorted(glob.glob(os.path.join(sdir, "records-part*.json")))
+        if parts:
+            files = parts
+        else:
+            whole = os.path.join(sdir, "records.json")
+            files = [whole] if os.path.isfile(whole) else []
+        if not files:
+            print(f"WARN: no records file for source '{name}' — fetcher has not run", file=sys.stderr)
+            continue
+        n = 0
+        for path in files:
+            with open(path, encoding="utf-8") as f:
+                batch = json.load(f)
+            n += len(batch)
+            records.extend(batch)
+        print(f"fetcher '{name}': {n} records ({len(files)} file(s))")
     return records
 
 
