@@ -131,6 +131,7 @@ const EXTRA_I18N = {
   mlBotFoodQ:{ar:"اختار المكان:",en:"Choose the place:"},
   mlBotFoodTop:{ar:"أقرب ٣ مطاعم:",en:"3 nearest restaurants:"},
   mlBotFoodNone:{ar:"لا يوجد مطعم مسجّل قريب من هذا المكان.",en:"No restaurant recorded near this place."},
+  mlBotFoodPlan:{ar:"نفس مطعم رحلتك المحفوظة",en:"Same as your saved trip"},
   planNotAvailable:{ar:'هذه الخطة غير متاحة للشراء حالياً.',en:'This plan is not available for purchase right now.'},
   /* [FIX determinism] "Create again" is now "edit inputs": the builder is
      deterministic, so there is no re-roll. bdCreateAgain here documents the
@@ -5823,6 +5824,28 @@ function botAskFoodPlace(){
       }).join("")
     + '</select><button type="button" class="btn btn-teal btn-block" data-bot-act="food-go">✓ ' + esc(botText("botContinue")) + '</button>');
 }
+/* The bot's food pick for a place: the SAVED TRIP's meal wins. If a
+   saved trip has a settled meal restaurant at this place, the bot
+   suggests THAT restaurant first — the bot and the plan never disagree
+   about where to eat. Otherwise the same mealPickVaried logic the plan
+   uses (best overall with an empty used-set). Returns
+   {restaurant (meal record shape), cuisine, fromTrip}. */
+function botFoodPickForPlace(pid){
+  var found = null;
+  try{
+    getTrips().forEach(function(tr){
+      (tr.days || []).forEach(function(d){
+        (d.meals || []).forEach(function(mr){
+          if(!found && mr && mr.placeId === pid && mr.restaurant) found = mr;
+        });
+      });
+    });
+  }catch(e){}
+  if(found) return { restaurant: found.restaurant, cuisine: found.cuisine || "any", fromTrip: true };
+  var pick = mealPickVaried(pid, "any", {});
+  if(!pick.best) return { restaurant: null, cuisine: "any", fromTrip: false };
+  return { restaurant: mealRestaurantRec(pick.best), cuisine: "any", fromTrip: false };
+}
 function botFoodGo(){
   var selEl = document.getElementById("bot-food-place");
   var pid = selEl ? selEl.value : "";
@@ -5834,12 +5857,17 @@ function botFoodGo(){
     var pick = mealRestaurants(pid, "any");
     if(!pick.loaded){ botSay(esc(t("mlLoading"))); return; }
     if(!pick.best){ botSay(esc(botText("mlBotFoodNone"))); return; }
-    var top = pick.list.slice(0, 3);
+    var plan = botFoodPickForPlace(pid);
+    var top = plan.restaurant || mealRestaurantRec(pick.best);
+    var rest = pick.list.filter(function(r){ return mealRestKey(r) !== mealRestKey(top); });
+    var top3 = [top].concat(rest.slice(0, 2).map(mealRestaurantRec));
     var h = '<div class="bot-food"><b>🍽️ ' + esc(botText("mlBotFoodTop")) + '</b><ul>'
-      + top.map(function(r){
+      + top3.map(function(r, i){
           return '<li><b>' + esc(mealRestName(r)) + '</b> — ' + esc(mealCuisineText(r))
             + (r.distanceM != null ? ' • ' + esc(mealDistText(r)) : '')
-            + ' ' + mealDirectionsHTML(r, p) + '</li>';
+            + ' ' + mealDirectionsHTML(r, p)
+            + (i === 0 && plan.fromTrip ? ' <span class="muted small">★ ' + esc(t("mlBotFoodPlan")) + '</span>' : '')
+            + '</li>';
         }).join("") + '</ul></div>';
     botSay(h);
     botSetInput('<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart">↺ ' + esc(botText("botStartOver")) + '</button>');
@@ -6324,6 +6352,7 @@ return {
   _mealsRefreshCurrent: mealsRefreshCurrent, _setMealsLoadTimeout: setMealsLoadTimeout, _refreshDayMeals: refreshDayMeals,
   _outingMealsHTML: outingMealsHTML, _dayMealsHTML: dayMealsHTML, _mealCuisineOptionsHTML: mealCuisineOptionsHTML,
   _attachTripMeals: attachTripMeals, _mealToggle: mealToggle, _mealCuisine: mealCuisine,
+  _botFoodPickForPlace: botFoodPickForPlace,
   _builderHash: builderHash, _builderDataVersion: builderDataVersion,
   _builderSave: saveBuilderTrip, _builderSavedId: builderSavedId,
   _builderMapStops: builderMapStops, _initBuilderMap: (stops)=>initTripMap(stops, "builder-map-shell"),
