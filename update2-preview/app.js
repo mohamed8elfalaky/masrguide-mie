@@ -132,6 +132,22 @@ const EXTRA_I18N = {
   mlBotFoodTop:{ar:"أقرب ٣ مطاعم:",en:"3 nearest restaurants:"},
   mlBotFoodNone:{ar:"لا يوجد مطعم مسجّل قريب من هذا المكان.",en:"No restaurant recorded near this place."},
   mlBotFoodPlan:{ar:"نفس مطعم رحلتك المحفوظة",en:"Same as your saved trip"},
+  /* [Update 2 item C] admin preview page (local mock data only). */
+  apTitle:{ar:"معاينة الإدارة",en:"Admin preview"},
+  apSub:{ar:"صفحة تجريبية — بيانات محلية فقط، لا اتصال بـ Firebase ولا تغيير حقيقي.",en:"Preview page — local mock data only, no Firebase connection and no real change."},
+  apAccounts:{ar:"الحسابات",en:"Accounts"},
+  apMockNote:{ar:"حسابات تجريبية محلية — ليست حسابات حقيقية، والحظر هنا لا يؤثر على أي حساب فعلي.",en:"Local mock accounts — not real accounts, and blocking here affects no real account."},
+  apBlock:{ar:"حظر",en:"Block"},
+  apAllow:{ar:"إلغاء الحظر",en:"Allow"},
+  apBlocked:{ar:"محظور",en:"Blocked"},
+  apActive:{ar:"نشط",en:"Active"},
+  apRoleUser:{ar:"مستخدم",en:"User"},
+  apRoleCompany:{ar:"شركة",en:"Company"},
+  apRoleAdmin:{ar:"إداري",en:"Admin"},
+  apTrips:{ar:"الرحلات المحفوظة",en:"Saved trips"},
+  apTripsNote:{ar:"الإدارة ترى قائمة الرحلات المحفوظة فقط — إنشاء الرحلات لا يحتاج موافقة.",en:"Admin sees only the list of saved trips — creating a trip needs no approval."},
+  apNoTrips:{ar:"لا توجد رحلات محفوظة بعد.",en:"No saved trips yet."},
+  apAccountRow:{ar:"معاينة الإدارة",en:"Admin preview"},
   planNotAvailable:{ar:'هذه الخطة غير متاحة للشراء حالياً.',en:'This plan is not available for purchase right now.'},
   /* [FIX determinism] "Create again" is now "edit inputs": the builder is
      deterministic, so there is no re-roll. bdCreateAgain here documents the
@@ -1816,6 +1832,7 @@ function route(){
   if(parts[0]==="trip") return renderTripDay(parts[1], 1);
   if(parts[0]==="favorites") return renderFavorites();
   if(parts[0]==="account") return renderAccount();
+  if(parts[0]==="admin-preview") return renderAdminPreview();
   if(parts[0]==="credits") return renderCredits();
   if(parts[0]==="checkout") return renderCheckout(parts[1]);
   if(parts[0]==="services") return renderServices();
@@ -5005,8 +5022,76 @@ function renderAccount(){
     + '<div class="acct-row"><span class="acct-ic">♥</span><b>'+t("favTitle")+'</b><span class="muted">'+fmt(favs.size)+' '+t("places")+'</span><a class="btn btn-sm btn-ghost" href="#/favorites">'+t("details")+'</a></div>'
     + '<div class="acct-row"><span class="acct-ic">✈</span><b>'+t("trips")+'</b><span class="muted">'+fmt(trips.length)+'</span><a class="btn btn-sm btn-ghost" href="#/trips">'+t("details")+'</a></div>'
     + '<div class="acct-row"><span class="acct-ic">📷</span><b>'+t("photoCredits")+'</b><a class="btn btn-sm btn-ghost" href="#/credits">'+t("details")+'</a></div>'
+    + '<div class="acct-row"><span class="acct-ic">🛡</span><b>'+t("apAccountRow")+'</b><span class="muted">Preview • معاينة</span><a class="btn btn-sm btn-ghost" href="#/admin-preview">'+t("details")+'</a></div>'
     + '<div class="acct-row"><span class="acct-ic">ℹ️</span><b>'+t("aboutApp")+'</b><span class="muted">MasrGuide v2.1 • '+fmt(meta.totalPlaces||places.length)+' '+t("places")+'</span></div>'
     + (authPreviewEnabled() ? '<div class="acct-row"><span class="acct-ic">🔓</span><b>'+t("auAccountRow")+'</b><span class="muted">'+esc((authPreviewSession()||{}).email||'')+'</span><button class="btn btn-sm btn-ghost" type="button" onclick="MG.authSignOut()">'+t("auSignOutBtn")+'</button></div>' : '')
+    + '</section></div>';
+  $("#view").innerHTML = html;
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+/* ---------- admin preview page (Update 2, item C) ----------
+   A SEPARATE path (#/admin-preview) inside the preview, behind the stub
+   sign-in (the whole preview is gated). LOCAL MOCK DATA ONLY: a handful
+   of mock accounts (name/email/role/status — roles are code-only labels,
+   the stub enforces nothing), block/allow toggles kept in localStorage
+   (mg_admin_preview_v1) and nowhere else, and the SAVED TRIPS LIST
+   (titles + dates + stop counts — the list, not the trip content, and
+   trip creation needs NO admin approval; this page never gates trips).
+   Nothing here reads or writes Firebase, and it never touches the real
+   admin site. */
+const ADMIN_PREVIEW_ACCOUNTS = [
+  { id: "mock-1", name: "أحمد محمد", email: "ahmed@example.com", role: "user", blocked: false },
+  { id: "mock-2", name: "سارة علي", email: "sara@example.com", role: "user", blocked: false },
+  { id: "mock-3", name: "شركة النيل للسياحة", email: "nile-tours@example.com", role: "company", blocked: false },
+  { id: "mock-4", name: "محمد حسن", email: "hassan@example.com", role: "admin", blocked: false },
+  { id: "mock-5", name: "عمر خالد", email: "omar@example.com", role: "user", blocked: true }
+];
+const ADMIN_PREVIEW_KEY = "admin_preview_v1";
+function adminPreviewOverrides(){
+  return LS.get(ADMIN_PREVIEW_KEY, {}) || {};
+}
+function adminPreviewAccounts(){
+  var ov = adminPreviewOverrides();
+  return ADMIN_PREVIEW_ACCOUNTS.map(function(a){
+    return { id: a.id, name: a.name, email: a.email, role: a.role,
+      blocked: (a.id in ov) ? !!ov[a.id] : !!a.blocked };
+  });
+}
+function adminPreviewToggleBlock(id){
+  var ov = adminPreviewOverrides();
+  var cur = adminPreviewAccounts().find(function(a){ return a.id === id; });
+  if(!cur) return false;
+  ov[id] = !cur.blocked;
+  LS.set(ADMIN_PREVIEW_KEY, ov);
+  renderAdminPreview();
+  return true;
+}
+function adminPreviewRoleLabel(role){
+  return role === "company" ? t("apRoleCompany") : role === "admin" ? t("apRoleAdmin") : t("apRoleUser");
+}
+function renderAdminPreview(){
+  var accounts = adminPreviewAccounts();
+  var trips = listTrips().filter(function(x){ return !x.sample; });
+  var html = '<div class="wrap"><section class="section"><p><a href="#/account">← '+t("account")+'</a></p>'
+    + '<h2>🛡 '+t("apTitle")+'</h2><p class="muted">'+esc(t("apSub"))+'</p>'
+    + '<h3>'+t("apAccounts")+' ('+accounts.length+')</h3><p class="muted small">'+esc(t("apMockNote"))+'</p>'
+    + '<div class="ap-accounts">' + accounts.map(function(a){
+        return '<div class="acct-row"><span class="acct-ic">'+(a.role === "company" ? "🏢" : a.role === "admin" ? "🛡" : "👤")+'</span>'
+          + '<div><b>'+esc(a.name)+'</b><div class="muted small">'+esc(a.email)+'</div></div>'
+          + '<span class="ap-role">'+esc(adminPreviewRoleLabel(a.role))+'</span>'
+          + '<span class="muted small">'+(a.blocked ? '⛔ '+esc(t("apBlocked")) : '✓ '+esc(t("apActive")))+'</span>'
+          + '<button class="btn btn-sm '+(a.blocked ? "btn-teal" : "btn-ghost")+'" type="button" onclick="MG.adminPreviewToggleBlock(\''+a.id+'\')">'
+          + esc(a.blocked ? t("apAllow") : t("apBlock")) + '</button></div>';
+      }).join("") + '</div>'
+    + '<h3 style="margin-top:20px">'+t("apTrips")+' ('+trips.length+')</h3><p class="muted small">'+esc(t("apTripsNote"))+'</p>'
+    + (trips.length ? '<div class="ap-trips">' + trips.map(function(tr){
+        var stops = (tr.days || []).reduce(function(n, d){ return n + ((d.stops || []).length); }, 0);
+        var title = typeof tr.title === "string" ? tr.title : L(tr.title);
+        return '<div class="acct-row"><span class="acct-ic">✈</span><div><b>'+esc(title)+'</b>'
+          + '<div class="muted small">'+esc(fmtDate(tr.startDate))+' — '+esc(fmtDate(tr.endDate))
+          + ' • '+(tr.days || []).length+' '+esc(t("days"))+' • '+stops+' '+esc(t("places"))+'</div></div></div>';
+      }).join("") + '</div>' : '<p class="muted">'+esc(t("apNoTrips"))+'</p>')
     + '</section></div>';
   $("#view").innerHTML = html;
   try{ window.scrollTo(0,0); }catch(e){}
@@ -6331,7 +6416,7 @@ return {
   buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs,
   todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayGenerate,
   friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
-  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip,
+  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip, adminPreviewToggleBlock,
   mealToggle, mealCuisine, setMealCuisine,
   tripRemoveStopUI, tripMoveStopUI, tripAddStopUI, tripAddDayUI, tripRemoveDayUI, tripSetStartUI, tripAddFilter,
   optimizeDay, subscribePlan, submitCheckout, checkoutMethodChanged, toggleAdVideo, botToggle, botStart, botAddToPlanner, planMenuGo,
@@ -6343,6 +6428,7 @@ return {
   _saveOuting: saveOuting, _tripFromOuting: tripFromOuting, _outingSavedId: outingSavedId, _findTrip: findTrip, _tripsKey: TRIPS_KEY,
   _tripShareURL: tripShareURL, _encodeTripPayload: encodeTripPayload, _decodeTripPayload: decodeTripPayload,
   _importSharedTrip: importSharedTrip, _renderSharedTrip: renderSharedTrip, _tripSharePayload: tripSharePayload,
+  _adminPreviewAccounts: adminPreviewAccounts, _adminPreviewToggleBlock: adminPreviewToggleBlock, _renderAdminPreview: renderAdminPreview,
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
