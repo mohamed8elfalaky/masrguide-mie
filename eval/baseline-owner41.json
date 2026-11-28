@@ -1,0 +1,624 @@
+{
+  "model": "n",
+  "modelClasses": [
+    "plan_trip",
+    "edit_plan",
+    "discover",
+    "compare",
+    "get_there",
+    "food",
+    "budget",
+    "place_info",
+    "nearby_help",
+    "weather",
+    "greet_help",
+    "other",
+    "booking",
+    "activities"
+  ],
+  "csv": "mohamed-handlabeled-HELDOUT.csv",
+  "goldSchema": "owner",
+  "threshold": 0.35,
+  "method": "fresh state per row; E.extract(text) -> E.classify(masked); p<0.35 -> other",
+  "overall": {
+    "correct": 31,
+    "total": 41,
+    "accuracy": 0.7560975609756098
+  },
+  "mappableOnly": null,
+  "perIntent": {
+    "activities": {
+      "support": 4,
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    "booking": {
+      "support": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "compare": {
+      "support": 4,
+      "tp": 2,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    "discover": {
+      "support": 7,
+      "tp": 6,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.6666666666666666,
+      "recall": 0.8571428571428571,
+      "f1": 0.75
+    },
+    "edit_plan": {
+      "support": 0,
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0,
+      "recall": null,
+      "f1": null
+    },
+    "get_there": {
+      "support": 4,
+      "tp": 4,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.6666666666666666,
+      "recall": 1,
+      "f1": 0.8
+    },
+    "greet_help": {
+      "support": 3,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1,
+      "f1": 0.8571428571428571
+    },
+    "other": {
+      "support": 4,
+      "tp": 3,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.6666666666666665
+    },
+    "place_info": {
+      "support": 4,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "plan_trip": {
+      "support": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "weather": {
+      "support": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    }
+  },
+  "confusion": {
+    "discover": {
+      "discover": 6,
+      "get_there": 1
+    },
+    "place_info": {
+      "place_info": 3,
+      "discover": 1
+    },
+    "get_there": {
+      "get_there": 4
+    },
+    "booking": {
+      "other": 1,
+      "booking": 3
+    },
+    "plan_trip": {
+      "plan_trip": 3
+    },
+    "activities": {
+      "activities": 1,
+      "weather": 1,
+      "discover": 2
+    },
+    "compare": {
+      "compare": 2,
+      "edit_plan": 1,
+      "get_there": 1
+    },
+    "weather": {
+      "weather": 3,
+      "other": 1
+    },
+    "greet_help": {
+      "greet_help": 3
+    },
+    "other": {
+      "greet_help": 1,
+      "other": 3
+    }
+  },
+  "rows": [
+    {
+      "row": 2,
+      "text": "إيه أحلى أماكن للخروجات في إسكندرية؟",
+      "gold": "discover",
+      "rawGold": "recommend_places",
+      "masked": "ايه احلي اماكن خروجات في <gov>",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.9863478424621239,
+      "correct": true
+    },
+    {
+      "row": 3,
+      "text": "فين ممكن أروح أغير جو؟",
+      "gold": "discover",
+      "rawGold": "recommend_places",
+      "masked": "فين ممكن اروح اغير جو",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.7735242051709333,
+      "correct": false
+    },
+    {
+      "row": 4,
+      "text": "عايز أفسح خطيبتي في مكان حلو",
+      "gold": "discover",
+      "rawGold": "recommend_places",
+      "masked": "عايز افسح خطيبتي في مكان حلو",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.9746871121675382,
+      "correct": true
+    },
+    {
+      "row": 5,
+      "text": "رشحلي كافيه حلو في القاهرة",
+      "gold": "discover",
+      "rawGold": "recommend_places",
+      "masked": "رشحلي <cuisine> حلو في <gov>",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.9795736144945248,
+      "correct": true
+    },
+    {
+      "row": 6,
+      "text": "هاتلي أماكن سياحية في أسوان",
+      "gold": "discover",
+      "rawGold": "search_places",
+      "masked": "هاتلي اماكن سياحيه في <gov>",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.9999723731032741,
+      "correct": true
+    },
+    {
+      "row": 7,
+      "text": "شوفلي شواطئ في الساحل الشمالي",
+      "gold": "discover",
+      "rawGold": "search_places",
+      "masked": "شوفلي شواطي في <gov> <place>",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.6557659983261193,
+      "correct": true
+    },
+    {
+      "row": 8,
+      "text": "عايز ألاقي مولات في التجمع",
+      "gold": "discover",
+      "rawGold": "search_places",
+      "masked": "عايز اقي مولات في تجمع",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.6135177268381274,
+      "correct": true
+    },
+    {
+      "row": 9,
+      "text": "هو برج القاهرة موجود فين؟",
+      "gold": "place_info",
+      "rawGold": "place_info",
+      "masked": "هو برج <gov> موجود فين",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9928478161237718,
+      "correct": true
+    },
+    {
+      "row": 10,
+      "text": "هو فيه باركينج عند المكان؟",
+      "gold": "place_info",
+      "rawGold": "place_info",
+      "masked": "هو فيه باركينج عند مكان",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.4991967700873425,
+      "correct": false
+    },
+    {
+      "row": 11,
+      "text": "قولي تفاصيل عن مكتبة إسكندرية",
+      "gold": "place_info",
+      "rawGold": "place_info",
+      "masked": "قولي تفاصيل عن مكتبه <gov> <place>",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9895098466571857,
+      "correct": true
+    },
+    {
+      "row": 12,
+      "text": "المكان مناسب لكرسي متحرك؟",
+      "gold": "place_info",
+      "rawGold": "place_info",
+      "masked": "مكان مناسب لكرسي متحرك",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.5147541190635544,
+      "correct": true
+    },
+    {
+      "row": 13,
+      "text": "أوصل للمعادي من وسط البلد إزاي؟",
+      "gold": "get_there",
+      "rawGold": "directions",
+      "masked": "اوصل <origin> من وسط بلد ازاي",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9994406977501485,
+      "correct": true
+    },
+    {
+      "row": 14,
+      "text": "أروح برج القاهرة من التحرير إزاي؟",
+      "gold": "get_there",
+      "rawGold": "directions",
+      "masked": "اروح برج <gov> من تحرير ازاي",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9983541068665761,
+      "correct": true
+    },
+    {
+      "row": 15,
+      "text": "المسافة بين القاهرة والعين السخنة قد إيه؟",
+      "gold": "get_there",
+      "rawGold": "directions",
+      "masked": "مسافه بين <gov> <gov> قد ايه <place>",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.964566340519907,
+      "correct": true
+    },
+    {
+      "row": 16,
+      "text": "أقرب محطة مترو للمتحف إيه؟",
+      "gold": "get_there",
+      "rawGold": "directions",
+      "masked": "اقرب محطه مترو متحف ايه",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.4668531058392732,
+      "correct": true
+    },
+    {
+      "row": 17,
+      "text": "احجزلي طاولة في مطعم بكرة",
+      "gold": "booking",
+      "rawGold": "booking",
+      "masked": "احجزلي طاوله في مطعم بكره",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.5795367144745694,
+      "correct": false
+    },
+    {
+      "row": 18,
+      "text": "عايز أحجز تذاكر دخول للمتحف",
+      "gold": "booking",
+      "rawGold": "booking",
+      "masked": "عايز احجز تذاكر دخول متحف",
+      "predicted": "booking",
+      "rawIntent": "booking",
+      "p": 0.9899229521436289,
+      "correct": true
+    },
+    {
+      "row": 19,
+      "text": "عايز ألغي الحجز اللي عملته",
+      "gold": "booking",
+      "rawGold": "booking",
+      "masked": "عايز غي حجز لي عملته",
+      "predicted": "booking",
+      "rawIntent": "booking",
+      "p": 0.9856138300557074,
+      "correct": true
+    },
+    {
+      "row": 20,
+      "text": "الحجز بيكون من الموقع ولا من هناك؟",
+      "gold": "booking",
+      "rawGold": "booking",
+      "masked": "حجز بيكون من موقع ولا من هناك",
+      "predicted": "booking",
+      "rawIntent": "booking",
+      "p": 0.5270031528949938,
+      "correct": true
+    },
+    {
+      "row": 21,
+      "text": "هنقضي يوم في الفيوم نروح فين بالترتيب؟",
+      "gold": "plan_trip",
+      "rawGold": "trip_planning",
+      "masked": "هنقضي <days> في <gov> نروح فين ترتيب",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.7485742049900342,
+      "correct": true
+    },
+    {
+      "row": 22,
+      "text": "أنا مسافر أسوان ٤ أيام أعمل إيه؟",
+      "gold": "plan_trip",
+      "rawGold": "trip_planning",
+      "masked": "انا مسافر <gov> <days> اعمل ايه",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9833239095363586,
+      "correct": true
+    },
+    {
+      "row": 23,
+      "text": "عايز أفسح الأطفال يوم كامل",
+      "gold": "plan_trip",
+      "rawGold": "trip_planning",
+      "masked": "عايز افسح اطفال <days> كامل",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.5545197608512225,
+      "correct": true
+    },
+    {
+      "row": 24,
+      "text": "إيه الأنشطة اللي ممكن نعملها في دهب؟",
+      "gold": "activities",
+      "rawGold": "activities",
+      "masked": "ايه انشطه لي ممكن نعملها في <gov>",
+      "predicted": "activities",
+      "rawIntent": "activities",
+      "p": 0.9985051273973325,
+      "correct": true
+    },
+    {
+      "row": 25,
+      "text": "فيه غطس في شرم الشيخ؟",
+      "gold": "activities",
+      "rawGold": "activities",
+      "masked": "فيه غطس في <gov> <place>",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.42804019867440174,
+      "correct": false
+    },
+    {
+      "row": 26,
+      "text": "إيه اللي ممكن أعمله في الأقصر؟",
+      "gold": "activities",
+      "rawGold": "activities",
+      "masked": "ايه لي ممكن اعمله في <gov>",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.7468129663443168,
+      "correct": false
+    },
+    {
+      "row": 27,
+      "text": "فيه أماكن للتسلق؟",
+      "gold": "activities",
+      "rawGold": "activities",
+      "masked": "فيه اماكن تسلق",
+      "predicted": "discover",
+      "rawIntent": "discover",
+      "p": 0.9582968216278082,
+      "correct": false
+    },
+    {
+      "row": 28,
+      "text": "قارنلي بين الفندقين دول",
+      "gold": "compare",
+      "rawGold": "compare_places",
+      "masked": "قارنلي بين فندقين دول",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9989188464890553,
+      "correct": true
+    },
+    {
+      "row": 29,
+      "text": "أختار ده ولا المكان التاني؟",
+      "gold": "compare",
+      "rawGold": "compare_places",
+      "masked": "اختار ده ولا مكان تاني",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.6008914982987893,
+      "correct": false
+    },
+    {
+      "row": 30,
+      "text": "إيه الأفضل لرحلة يوم واحد الفيوم ولا العين السخنة؟",
+      "gold": "compare",
+      "rawGold": "compare_places",
+      "masked": "ايه افضل رحله <days> <gov> ولا <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9735575886175741,
+      "correct": true
+    },
+    {
+      "row": 31,
+      "text": "أروح أنهي واحد لو معايا أطفال؟",
+      "gold": "compare",
+      "rawGold": "compare_places",
+      "masked": "اروح انهي واحد لو معايا اطفال",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.7023948977888024,
+      "correct": false
+    },
+    {
+      "row": 32,
+      "text": "فيه احتمال مطر في القاهرة بكرة؟",
+      "gold": "weather",
+      "rawGold": "weather",
+      "masked": "فيه احتمال مطر في <gov> بكره",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.9961749043211946,
+      "correct": true
+    },
+    {
+      "row": 33,
+      "text": "ألبس تقيل لو رايح سانت كاترين؟",
+      "gold": "weather",
+      "rawGold": "weather",
+      "masked": "بس تقيل لو رايح <gov>",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.9775097167046897,
+      "correct": true
+    },
+    {
+      "row": 34,
+      "text": "هتمطر النهارده ولا لأ؟",
+      "gold": "weather",
+      "rawGold": "weather",
+      "masked": "هتمطر نهارده ولا لا",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.4439313564226816,
+      "correct": false
+    },
+    {
+      "row": 35,
+      "text": "فيه رياح جامدة على البحر؟",
+      "gold": "weather",
+      "rawGold": "weather",
+      "masked": "فيه رياح جامده علي بحر",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.835585887340603,
+      "correct": true
+    },
+    {
+      "row": 36,
+      "text": "مساء الخير يا كبير",
+      "gold": "greet_help",
+      "rawGold": "greeting",
+      "masked": "مساء خير يا كبير",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9994644336954194,
+      "correct": true
+    },
+    {
+      "row": 37,
+      "text": "السلام عليكم",
+      "gold": "greet_help",
+      "rawGold": "greeting",
+      "masked": "سلام عليكم",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9988984349684016,
+      "correct": true
+    },
+    {
+      "row": 38,
+      "text": "صباح الخير",
+      "gold": "greet_help",
+      "rawGold": "greeting",
+      "masked": "صباح خير",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9989504514001385,
+      "correct": true
+    },
+    {
+      "row": 39,
+      "text": "هو إنت مين؟",
+      "gold": "other",
+      "rawGold": "out_of_scope",
+      "masked": "هو انت مين",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9643471903651873,
+      "correct": false
+    },
+    {
+      "row": 40,
+      "text": "حللي المعادلة دي",
+      "gold": "other",
+      "rawGold": "out_of_scope",
+      "masked": "حللي معادله دي",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.5319801857248118,
+      "correct": true
+    },
+    {
+      "row": 41,
+      "text": "اعمللي أكلة سهلة",
+      "gold": "other",
+      "rawGold": "out_of_scope",
+      "masked": "اعمللي اكله سهله",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.9665817396788327,
+      "correct": true
+    },
+    {
+      "row": 42,
+      "text": "عايز أشتغل من البيت",
+      "gold": "other",
+      "rawGold": "out_of_scope",
+      "masked": "عايز اشتغل من بيت",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.7911713716715836,
+      "correct": true
+    }
+  ]
+}

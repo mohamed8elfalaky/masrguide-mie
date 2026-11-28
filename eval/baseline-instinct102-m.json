@@ -1,0 +1,1209 @@
+{
+  "model": "m-repaired.json",
+  "modelClasses": [
+    "plan_trip",
+    "edit_plan",
+    "discover",
+    "compare",
+    "get_there",
+    "food",
+    "budget",
+    "place_info",
+    "nearby_help",
+    "weather",
+    "greet_help",
+    "other"
+  ],
+  "csv": "instinct-handtest-102-HELDOUT.csv",
+  "goldSchema": "mie",
+  "threshold": 0.35,
+  "method": "fresh state per row; E.extract(text) -> E.classify(masked); p<0.35 -> other",
+  "overall": {
+    "correct": 26,
+    "total": 102,
+    "accuracy": 0.2549019607843137
+  },
+  "mappableOnly": null,
+  "perIntent": {
+    "budget": {
+      "support": 6,
+      "tp": 0,
+      "fp": 13,
+      "fn": 6,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "compare": {
+      "support": 7,
+      "tp": 0,
+      "fp": 8,
+      "fn": 7,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "discover": {
+      "support": 13,
+      "tp": 0,
+      "fp": 0,
+      "fn": 13,
+      "precision": null,
+      "recall": 0,
+      "f1": null
+    },
+    "edit_plan": {
+      "support": 8,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.875,
+      "f1": 0.9333333333333333
+    },
+    "food": {
+      "support": 8,
+      "tp": 0,
+      "fp": 11,
+      "fn": 8,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "get_there": {
+      "support": 12,
+      "tp": 0,
+      "fp": 7,
+      "fn": 12,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "greet_help": {
+      "support": 6,
+      "tp": 0,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "nearby_help": {
+      "support": 5,
+      "tp": 0,
+      "fp": 7,
+      "fn": 5,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "other": {
+      "support": 9,
+      "tp": 3,
+      "fp": 7,
+      "fn": 6,
+      "precision": 0.3,
+      "recall": 0.3333333333333333,
+      "f1": 0.3157894736842105
+    },
+    "place_info": {
+      "support": 8,
+      "tp": 0,
+      "fp": 10,
+      "fn": 8,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    },
+    "plan_trip": {
+      "support": 16,
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "weather": {
+      "support": 4,
+      "tp": 0,
+      "fp": 4,
+      "fn": 4,
+      "precision": 0,
+      "recall": 0,
+      "f1": null
+    }
+  },
+  "confusion": {
+    "plan_trip": {
+      "plan_trip": 16
+    },
+    "edit_plan": {
+      "edit_plan": 7,
+      "place_info": 1
+    },
+    "discover": {
+      "compare": 8,
+      "budget": 1,
+      "greet_help": 3,
+      "other": 1
+    },
+    "compare": {
+      "get_there": 7
+    },
+    "get_there": {
+      "food": 11,
+      "budget": 1
+    },
+    "food": {
+      "budget": 8
+    },
+    "budget": {
+      "place_info": 6
+    },
+    "place_info": {
+      "nearby_help": 6,
+      "budget": 1,
+      "greet_help": 1
+    },
+    "nearby_help": {
+      "weather": 4,
+      "budget": 1
+    },
+    "weather": {
+      "greet_help": 4
+    },
+    "greet_help": {
+      "other": 6
+    },
+    "other": {
+      "other": 3,
+      "place_info": 3,
+      "greet_help": 1,
+      "nearby_help": 1,
+      "budget": 1
+    }
+  },
+  "rows": [
+    {
+      "row": 2,
+      "text": "عندي 3000 جنيه ويومين، رتبلي خروجة انا واصحابي",
+      "gold": "plan_trip",
+      "masked": "عندي <money> <days> رتبلي خروجه انا اصحابي",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9777083312428765,
+      "correct": true
+    },
+    {
+      "row": 3,
+      "text": "I have 3000 EGP and two days. Plan a trip for me and my friends.",
+      "gold": "plan_trip",
+      "masked": "i have <money> and <days> plan a trip for me and my friend",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.990928497147252,
+      "correct": true
+    },
+    {
+      "row": 4,
+      "text": "عايز اقضي 3 ايام في اسوان مش عايز اصرف اكتر من 5000",
+      "gold": "plan_trip",
+      "masked": "عايز اقضي <days> في <gov> مش عايز اصرف اكتر من <money>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9833890283852036,
+      "correct": true
+    },
+    {
+      "row": 5,
+      "text": "نفسي اسافر الاقصر اسبوع ، ايه البرنامج؟",
+      "gold": "plan_trip",
+      "masked": "نفسي اسافر <gov> <days> ايه برنامج",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9778124062548437,
+      "correct": true
+    },
+    {
+      "row": 6,
+      "text": "help me organise a weekend in Siwa",
+      "gold": "plan_trip",
+      "masked": "help me organise a <days> in <gov>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.92956119316431,
+      "correct": true
+    },
+    {
+      "row": 7,
+      "text": "لو سمحت جهزلي برنامج لرحلة عائلية الى الغردقة لمدة اربعة ايام",
+      "gold": "plan_trip",
+      "masked": "لو سمحت جهزلي برنامج رحله عايليه الي <gov> لمده <days>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9989879684799952,
+      "correct": true
+    },
+    {
+      "row": 8,
+      "text": "خروجة يوم واحد في القاهرة الاسلامية",
+      "gold": "plan_trip",
+      "masked": "خروجه <days> في <gov> اسلاميه",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.8012597815657977,
+      "correct": true
+    },
+    {
+      "row": 9,
+      "text": "plan 2 days in alexandria 2500 egp",
+      "gold": "plan_trip",
+      "masked": "plan <days> in <gov> <money>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9939211115022428,
+      "correct": true
+    },
+    {
+      "row": 10,
+      "text": "محتاج خطة سفر لشرم الشيخ تلات ليالي",
+      "gold": "plan_trip",
+      "masked": "محتاج خطه سفر <gov> <days>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9981910792650822,
+      "correct": true
+    },
+    {
+      "row": 11,
+      "text": "i wanna go dahab for 5 days whats the itinerary",
+      "gold": "plan_trip",
+      "masked": "i wanna go <gov> for <days> what the itinerary",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.669771300442846,
+      "correct": true
+    },
+    {
+      "row": 12,
+      "text": "قسملي رحلة الفيوم على يومين وفيها اكل ومواصلات",
+      "gold": "plan_trip",
+      "masked": "قسملي رحله <gov> علي <days> وفيها اكل ومواصلات",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9818400703780836,
+      "correct": true
+    },
+    {
+      "row": 13,
+      "text": "سفرية لاسكندرية بميزانية 2000 جنيه ليومين",
+      "gold": "plan_trip",
+      "masked": "سفريه <gov> ميزانيه <money> <days>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.979926394233393,
+      "correct": true
+    },
+    {
+      "row": 14,
+      "text": "غير اليوم التاني وخليه ارخص",
+      "gold": "edit_plan",
+      "masked": "غير <days> تاني وخليه ارخص",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.9900721254813282,
+      "correct": true
+    },
+    {
+      "row": 15,
+      "text": "Change the second day and reduce the cost",
+      "gold": "edit_plan",
+      "masked": "change the second day and reduce the cost",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.9884922057966565,
+      "correct": true
+    },
+    {
+      "row": 16,
+      "text": "الخطة غالية عليا، قللها",
+      "gold": "edit_plan",
+      "masked": "خطه غاليه عليا قللها",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.939505025494944,
+      "correct": true
+    },
+    {
+      "row": 17,
+      "text": "replace day 1 with something cheaper",
+      "gold": "edit_plan",
+      "masked": "replace day 1 with something cheaper",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.9494507272073113,
+      "correct": true
+    },
+    {
+      "row": 18,
+      "text": "ممكن تبدل اليوم التالت",
+      "gold": "edit_plan",
+      "masked": "ممكن تبدل <days> تالت",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.8292040691770369,
+      "correct": true
+    },
+    {
+      "row": 19,
+      "text": "make the trip more affordable please",
+      "gold": "edit_plan",
+      "masked": "make the trip more affordable please",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.6834421642365324,
+      "correct": false
+    },
+    {
+      "row": 20,
+      "text": "اوفر لي في تكلفة اليوم الاول",
+      "gold": "edit_plan",
+      "masked": "اوفر لي في تكلفه <days> اول",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.7535454078341843,
+      "correct": true
+    },
+    {
+      "row": 21,
+      "text": "can you swap the last day for another one",
+      "gold": "edit_plan",
+      "masked": "can you swap the last day for another one",
+      "predicted": "edit_plan",
+      "rawIntent": "edit_plan",
+      "p": 0.7000379094507396,
+      "correct": true
+    },
+    {
+      "row": 22,
+      "text": "عايز اماكن تاريخية في الاسكندرية",
+      "gold": "discover",
+      "masked": "عايز اماكن تاريخيه في <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9964276548257174,
+      "correct": false
+    },
+    {
+      "row": 23,
+      "text": "I want to visit historical destinations in Alexandria",
+      "gold": "discover",
+      "masked": "i want to visit historical destination in <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9694509201596728,
+      "correct": false
+    },
+    {
+      "row": 24,
+      "text": "ايه الاماكن الدينية في القاهرة",
+      "gold": "discover",
+      "masked": "ايه اماكن دينيه في <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.992820249875278,
+      "correct": false
+    },
+    {
+      "row": 25,
+      "text": "اقترح علي شواطئ حلوة في مطروح",
+      "gold": "discover",
+      "masked": "اقترح علي شواطي حلوه في <gov> <place>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9862396579740335,
+      "correct": false
+    },
+    {
+      "row": 26,
+      "text": "any safari spots near Fayoum?",
+      "gold": "discover",
+      "masked": "any safari spot near <gov>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.7758654571685686,
+      "correct": false
+    },
+    {
+      "row": 27,
+      "text": "وريني حاجات مجانية اعملها في اسوان",
+      "gold": "discover",
+      "masked": "وريني حاجات مجانيه اعملها في <gov>",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.43847117968798704,
+      "correct": false
+    },
+    {
+      "row": 28,
+      "text": "best diving places in the Red Sea",
+      "gold": "discover",
+      "masked": "best diving plac in the <gov> <place>",
+      "predicted": "other",
+      "rawIntent": "greet_help",
+      "p": 0.28892188164323535,
+      "correct": false
+    },
+    {
+      "row": 29,
+      "text": "فيه اماكن مش معروفة في مصر",
+      "gold": "discover",
+      "masked": "فيه اماكن مش معروفه في مصر",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9774057927821774,
+      "correct": false
+    },
+    {
+      "row": 30,
+      "text": "اماكن علاج طبيعي في مصر",
+      "gold": "discover",
+      "masked": "اماكن علاج طبيعي في مصر",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9330907794498299,
+      "correct": false
+    },
+    {
+      "row": 31,
+      "text": "what should i see in Luxor",
+      "gold": "discover",
+      "masked": "what should i see in <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9552636881582167,
+      "correct": false
+    },
+    {
+      "row": 32,
+      "text": "فين نروح في بورسعيد",
+      "gold": "discover",
+      "masked": "فين نروح في <gov>",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.597518887696064,
+      "correct": false
+    },
+    {
+      "row": 33,
+      "text": "recommend some museums in Cairo",
+      "gold": "discover",
+      "masked": "recommend some museum in <gov>",
+      "predicted": "compare",
+      "rawIntent": "compare",
+      "p": 0.9908256818619585,
+      "correct": false
+    },
+    {
+      "row": 34,
+      "text": "قارن بين سيوة والفيوم لرحلة 3 ايام",
+      "gold": "compare",
+      "masked": "قارن بين <gov> <gov> رحله <days>",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9998124977161802,
+      "correct": false
+    },
+    {
+      "row": 35,
+      "text": "Compare Siwa and Fayoum for a three-day vacation",
+      "gold": "compare",
+      "masked": "compare <gov> and <gov> for a <days> vacation",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.999671675536855,
+      "correct": false
+    },
+    {
+      "row": 36,
+      "text": "اسوان ولا الاقصر احسن",
+      "gold": "compare",
+      "masked": "<gov> ولا <gov> احسن",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9986175548440803,
+      "correct": false
+    },
+    {
+      "row": 37,
+      "text": "which is better, Alexandria or Port Said?",
+      "gold": "compare",
+      "masked": "which is better <gov> or <gov>",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9999208730791775,
+      "correct": false
+    },
+    {
+      "row": 38,
+      "text": "الفرق بين الغردقة وشرم الشيخ ايه",
+      "gold": "compare",
+      "masked": "فرق بين <gov> <gov> ايه",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9980365528951303,
+      "correct": false
+    },
+    {
+      "row": 39,
+      "text": "Luxor vs Aswan for tourists",
+      "gold": "compare",
+      "masked": "<gov> vs <gov> for tourist",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9892012200470303,
+      "correct": false
+    },
+    {
+      "row": 40,
+      "text": "هل ازور المنيا ولا اسيوط",
+      "gold": "compare",
+      "masked": "هل ازور <gov> ولا <gov>",
+      "predicted": "get_there",
+      "rawIntent": "get_there",
+      "p": 0.9890101705037566,
+      "correct": false
+    },
+    {
+      "row": 41,
+      "text": "ازاي اروح الاهرامات من الزقازيق",
+      "gold": "get_there",
+      "masked": "ازاي اروح اهرامات من <origin> <place>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9999930836798191,
+      "correct": false
+    },
+    {
+      "row": 42,
+      "text": "how do I get to Karnak Temple from Cairo",
+      "gold": "get_there",
+      "masked": "how do i get to karnak temple from <origin> <place>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9997218124997566,
+      "correct": false
+    },
+    {
+      "row": 43,
+      "text": "بكام الاتوبيس من القاهرة لاسوان",
+      "gold": "get_there",
+      "masked": "بكام اتوبيس من <origin> <gov>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9978681247377535,
+      "correct": false
+    },
+    {
+      "row": 44,
+      "text": "انا في طنطا وعايز اروح قلعة قايتباي",
+      "gold": "get_there",
+      "masked": "انا في <gov> وعايز اروح قلعه قايتباي <place>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.996883634509606,
+      "correct": false
+    },
+    {
+      "row": 45,
+      "text": "how far is Siwa from Cairo",
+      "gold": "get_there",
+      "masked": "how far is <gov> from <origin>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9987437030998754,
+      "correct": false
+    },
+    {
+      "row": 46,
+      "text": "فين اركن عربيتي جنب المتحف المصري",
+      "gold": "get_there",
+      "masked": "فين اركن عربيتي جنب متحف <cuisine>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.7550928052354431,
+      "correct": false
+    },
+    {
+      "row": 47,
+      "text": "is there a train from Cairo to Luxor",
+      "gold": "get_there",
+      "masked": "is there a train from <origin> to <gov>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9988965660583866,
+      "correct": false
+    },
+    {
+      "row": 48,
+      "text": "البنزين لحد معبد ابو سمبل من اسوان هيبقى كام",
+      "gold": "get_there",
+      "masked": "بنزين لحد معبد <gov> من <origin> هيبقي كام",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9952918744870858,
+      "correct": false
+    },
+    {
+      "row": 49,
+      "text": "كم من الوقت يستغرق الوصول للقلعة من القاهرة",
+      "gold": "get_there",
+      "masked": "كم من وقت يستغرق وصول قلعه من <origin>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9929873528693535,
+      "correct": false
+    },
+    {
+      "row": 50,
+      "text": "directions to Abu Simbel from Aswan",
+      "gold": "get_there",
+      "masked": "direction to <gov> from <origin>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9999977302618798,
+      "correct": false
+    },
+    {
+      "row": 51,
+      "text": "اكل ايه جنب الاهرامات",
+      "gold": "food",
+      "masked": "اكل ايه جنب اهرامات <place>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9934634745147286,
+      "correct": false
+    },
+    {
+      "row": 52,
+      "text": "where can I eat near the Egyptian Museum",
+      "gold": "food",
+      "masked": "where can i eat near the <cuisine> museum",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9999077652135236,
+      "correct": false
+    },
+    {
+      "row": 53,
+      "text": "عايز مطعم سمك قريب من قلعة قايتباي",
+      "gold": "food",
+      "masked": "عايز مطعم <cuisine> قريب من قلعه قايتباي <place>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9980839105752544,
+      "correct": false
+    },
+    {
+      "row": 54,
+      "text": "recommend a kebab place close to Khan el-Khalili",
+      "gold": "food",
+      "masked": "recommend a <cuisine> place close to khan el khalili",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9967927189229266,
+      "correct": false
+    },
+    {
+      "row": 55,
+      "text": "هفطر فين جنب الحسين",
+      "gold": "food",
+      "masked": "هفطر فين جنب حسين",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9422112987862868,
+      "correct": false
+    },
+    {
+      "row": 56,
+      "text": "any good seafood restaurants in Alexandria",
+      "gold": "food",
+      "masked": "any good <cuisine> restaurant in <gov>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.7242475382699332,
+      "correct": false
+    },
+    {
+      "row": 57,
+      "text": "مطاعم كويسة في الاقصر",
+      "gold": "food",
+      "masked": "مطاعم كويسه في <gov>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.48481344759141687,
+      "correct": false
+    },
+    {
+      "row": 58,
+      "text": "فيه مكان عشا رومانسي جنب النيل",
+      "gold": "food",
+      "masked": "فيه مكان عشا رومانسي جنب نيل",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9639572826559559,
+      "correct": false
+    },
+    {
+      "row": 59,
+      "text": "كام هتكلف الرحلة دي",
+      "gold": "budget",
+      "masked": "كام هتكلف رحله دي",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9993351325484663,
+      "correct": false
+    },
+    {
+      "row": 60,
+      "text": "how much will this trip cost me in total",
+      "gold": "budget",
+      "masked": "how much will this trip cost me in total",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9985632696263376,
+      "correct": false
+    },
+    {
+      "row": 61,
+      "text": "هل 3000 جنيه تكفي لرحلة يومين في الاسكندرية",
+      "gold": "budget",
+      "masked": "هل <money> تكفي رحله <days> في <gov>",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9705861239501268,
+      "correct": false
+    },
+    {
+      "row": 62,
+      "text": "احسب لي المصاريف",
+      "gold": "budget",
+      "masked": "احسب لي مصاريف",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9996946510204803,
+      "correct": false
+    },
+    {
+      "row": 63,
+      "text": "estimate the total expenses please",
+      "gold": "budget",
+      "masked": "estimate the total expens please",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9918647635106614,
+      "correct": false
+    },
+    {
+      "row": 64,
+      "text": "يعني اجهز كام فلوس للرحلة",
+      "gold": "budget",
+      "masked": "يعني اجهز كام فلوس رحله",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.9711353155104032,
+      "correct": false
+    },
+    {
+      "row": 65,
+      "text": "احكيلي عن قلعة صلاح الدين",
+      "gold": "place_info",
+      "masked": "احكيلي عن قلعه صلاح دين <place>",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9922656036648629,
+      "correct": false
+    },
+    {
+      "row": 66,
+      "text": "what are the opening hours of the Egyptian Museum",
+      "gold": "place_info",
+      "masked": "what are the opening hour of the <cuisine> museum",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9669089217631052,
+      "correct": false
+    },
+    {
+      "row": 67,
+      "text": "بكام تذكرة معبد الكرنك",
+      "gold": "place_info",
+      "masked": "بكام تذكره معبد كرنك <place>",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9937094558048218,
+      "correct": false
+    },
+    {
+      "row": 68,
+      "text": "tell me about Karnak Temple",
+      "gold": "place_info",
+      "masked": "tell me about karnak temple <place>",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9916751283590065,
+      "correct": false
+    },
+    {
+      "row": 69,
+      "text": "المتحف المصري الكبير بيفتح امتى",
+      "gold": "place_info",
+      "masked": "متحف <cuisine> كبير بيفتح امتي <place>",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9697474758204996,
+      "correct": false
+    },
+    {
+      "row": 70,
+      "text": "is the Citadel worth visiting",
+      "gold": "place_info",
+      "masked": "is the citadel worth visiting",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.9448846246792055,
+      "correct": false
+    },
+    {
+      "row": 71,
+      "text": "ايه اللي يتشاف في دير سانت كاترين",
+      "gold": "place_info",
+      "masked": "ايه لي يتشاف في دير <gov> <place>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.35542247299423635,
+      "correct": false
+    },
+    {
+      "row": 72,
+      "text": "how long does the pyramids visit take",
+      "gold": "place_info",
+      "masked": "how long does the pyramid visit take",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.4904562009134511,
+      "correct": false
+    },
+    {
+      "row": 73,
+      "text": "اقرب مستشفى للاهرامات",
+      "gold": "nearby_help",
+      "masked": "اقرب مستشفي اهرامات <place>",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.9630118826467954,
+      "correct": false
+    },
+    {
+      "row": 74,
+      "text": "i need a pharmacy near the Citadel",
+      "gold": "nearby_help",
+      "masked": "i need a pharmacy near the citadel",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.9831985195458587,
+      "correct": false
+    },
+    {
+      "row": 75,
+      "text": "فين صيدلية قريبة من الكرنك",
+      "gold": "nearby_help",
+      "masked": "فين صيدليه قريبه من كرنك",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.977874608485103,
+      "correct": false
+    },
+    {
+      "row": 76,
+      "text": "emergency hospital close to Khan el Khalili",
+      "gold": "nearby_help",
+      "masked": "emergency hospital close to khan el khalili",
+      "predicted": "weather",
+      "rawIntent": "weather",
+      "p": 0.973356156324688,
+      "correct": false
+    },
+    {
+      "row": 77,
+      "text": "محتاج دكتور جنب المتحف المصري",
+      "gold": "nearby_help",
+      "masked": "محتاج دكتور جنب متحف <cuisine>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.8567415166766145,
+      "correct": false
+    },
+    {
+      "row": 78,
+      "text": "الجو عامل ايه في اسوان النهاردة",
+      "gold": "weather",
+      "masked": "جو عامل ايه في <gov> نهارده",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9999803881561723,
+      "correct": false
+    },
+    {
+      "row": 79,
+      "text": "will it be hot in Luxor tomorrow",
+      "gold": "weather",
+      "masked": "will it be hot in <gov> tomorrow",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9992313049310682,
+      "correct": false
+    },
+    {
+      "row": 80,
+      "text": "هتمطر في اسكندرية الاسبوع الجاي",
+      "gold": "weather",
+      "masked": "هتمطر في <gov> <days> جاي",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.8842463094910934,
+      "correct": false
+    },
+    {
+      "row": 81,
+      "text": "best season to visit Siwa weather wise",
+      "gold": "weather",
+      "masked": "best season to visit <gov> weather wise",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9999860037561928,
+      "correct": false
+    },
+    {
+      "row": 82,
+      "text": "اهلا بيك",
+      "gold": "greet_help",
+      "masked": "اهلا بيك",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.9902728639086317,
+      "correct": false
+    },
+    {
+      "row": 83,
+      "text": "hello there",
+      "gold": "greet_help",
+      "masked": "hello there",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.9979429570032804,
+      "correct": false
+    },
+    {
+      "row": 84,
+      "text": "انت بتعمل ايه بالظبط",
+      "gold": "greet_help",
+      "masked": "انت بتعمل ايه ظبط",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.6147878754358578,
+      "correct": false
+    },
+    {
+      "row": 85,
+      "text": "شكرا ليك يا صديقي",
+      "gold": "greet_help",
+      "masked": "شكرا ليك يا صديقي",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.9941452142924072,
+      "correct": false
+    },
+    {
+      "row": 86,
+      "text": "what can you help me with",
+      "gold": "greet_help",
+      "masked": "what can you help me with",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.8420461701195721,
+      "correct": false
+    },
+    {
+      "row": 87,
+      "text": "صباح النور",
+      "gold": "greet_help",
+      "masked": "صباح نور",
+      "predicted": "other",
+      "rawIntent": "other",
+      "p": 0.9828594789614934,
+      "correct": false
+    },
+    {
+      "row": 88,
+      "text": "قولي نكتة",
+      "gold": "other",
+      "masked": "قولي نكته",
+      "predicted": "other",
+      "rawIntent": "place_info",
+      "p": 0.23982283378374242,
+      "correct": true
+    },
+    {
+      "row": 89,
+      "text": "who is the best football player",
+      "gold": "other",
+      "masked": "who is the best football player",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.42356219969060166,
+      "correct": false
+    },
+    {
+      "row": 90,
+      "text": "احجزلي فندق في الغردقة وادفع",
+      "gold": "other",
+      "masked": "احجزلي فندق في <gov> وادفع",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.7011981695104585,
+      "correct": false
+    },
+    {
+      "row": 91,
+      "text": "what is the capital of France",
+      "gold": "other",
+      "masked": "what is the capital of france",
+      "predicted": "nearby_help",
+      "rawIntent": "nearby_help",
+      "p": 0.7084397375205059,
+      "correct": false
+    },
+    {
+      "row": 92,
+      "text": "ازاي اعمل كشري في البيت",
+      "gold": "other",
+      "masked": "ازاي اعمل <cuisine> في بيت <place>",
+      "predicted": "budget",
+      "rawIntent": "budget",
+      "p": 0.9567966691013549,
+      "correct": false
+    },
+    {
+      "row": 93,
+      "text": "سعر الدولار انهاردة كام",
+      "gold": "other",
+      "masked": "سعر دولار انهارده كام",
+      "predicted": "other",
+      "rawIntent": "greet_help",
+      "p": 0.2622141151026047,
+      "correct": true
+    },
+    {
+      "row": 94,
+      "text": "write me a poem",
+      "gold": "other",
+      "masked": "write me a poem",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.39499519834745117,
+      "correct": false
+    },
+    {
+      "row": 95,
+      "text": "book a flight for me",
+      "gold": "other",
+      "masked": "book a flight for me",
+      "predicted": "place_info",
+      "rawIntent": "place_info",
+      "p": 0.8010294406823307,
+      "correct": false
+    },
+    {
+      "row": 96,
+      "text": "ايه اخبار الماتش",
+      "gold": "other",
+      "masked": "ايه اخبار ماتش",
+      "predicted": "other",
+      "rawIntent": "nearby_help",
+      "p": 0.26751186591194276,
+      "correct": true
+    },
+    {
+      "row": 97,
+      "text": "عايز ازور المتحف المصري الكبير ازاي اوصله من اسكندرية",
+      "gold": "get_there",
+      "masked": "عايز ازور متحف <cuisine> كبير ازاي اوصله من <origin>",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.9984765498424547,
+      "correct": false
+    },
+    {
+      "row": 98,
+      "text": "خطط لي رحلة سياحة دينية 3 ايام",
+      "gold": "plan_trip",
+      "masked": "خطط لي رحله سياحه دينيه <days>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.9682747131591681,
+      "correct": true
+    },
+    {
+      "row": 99,
+      "text": "family trip with restaurants and transportation",
+      "gold": "plan_trip",
+      "masked": "family trip with restaurant and transportation",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.7939314441260716,
+      "correct": true
+    },
+    {
+      "row": 100,
+      "text": "ممكن تعملي جدول لزيارة سيوه",
+      "gold": "plan_trip",
+      "masked": "ممكن تعملي جدول لزياره <gov>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.6575609041211542,
+      "correct": true
+    },
+    {
+      "row": 101,
+      "text": "ya3ni a3mel eh fi aswan",
+      "gold": "discover",
+      "masked": "ya3ni a3mel eh fi <gov>",
+      "predicted": "greet_help",
+      "rawIntent": "greet_help",
+      "p": 0.9277248299129631,
+      "correct": false
+    },
+    {
+      "row": 102,
+      "text": "ezay arou7 siwa men el 2ahera",
+      "gold": "get_there",
+      "masked": "ezay arou7 <gov> men el 2ahera",
+      "predicted": "food",
+      "rawIntent": "food",
+      "p": 0.964559586665536,
+      "correct": false
+    },
+    {
+      "row": 103,
+      "text": "3ayez a3mel trip lel gouna 3 ayam",
+      "gold": "plan_trip",
+      "masked": "3ayez a3mel trip lel gouna <days>",
+      "predicted": "plan_trip",
+      "rawIntent": "plan_trip",
+      "p": 0.6402980239510047,
+      "correct": true
+    }
+  ]
+}
