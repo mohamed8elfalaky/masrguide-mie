@@ -4,6 +4,9 @@
 #   - the license is recorded here.
 # No login-gated scraping, no paid sources. Ever.
 # Status values: planned | active | blocked (with reason) | done
+# Robots/terms verdicts below were checked 2026-11-28 and are recorded
+# exactly as found — including the nuances where a crawler-facing
+# robots.txt does not cover the source's documented public API.
 
 sources:
   - id: masrguide-core
@@ -11,6 +14,7 @@ sources:
     license: MasrGuide verified core — compiled from cited public sources (see source URL per record)
     url: https://github.com/mohamed8elfalaky/masrguide
     status: active
+    records: 1081
     notes: Live data-v2.js, exported 2026-11-28. verified=true. The seed every other source is cross-checked against.
 
   - id: wikipedia
@@ -18,32 +22,40 @@ sources:
     license: CC BY-SA 4.0
     url: https://en.wikipedia.org
     robots: https://en.wikipedia.org/robots.txt
-    status: planned
-    notes: Article text + infobox (coordinates, hours, prices where stated). Use the Action API / dumps, respect rate limits.
+    status: active
+    records: 1177
+    robots_verdict: "NUANCE — en/ar robots.txt User-agent:* disallows /w/ and /api/ (Allow only /w/api.php?action=mobileview&, /w/load.php?, /api/rest_v1/?doc, sitemap). Read literally, generic Action API crawling is disallowed for crawlers — BUT the Action API is Wikimedia's officially documented programmatic access route, governed by API Etiquette (descriptive User-Agent, rate limits, maxlag), not by robots.txt. Used per etiquette: descriptive UA, ~1 req/s, maxlag=5, 208 requests, 0 errors."
+    notes: Article text (trimmed to 2000 chars) + infobox (coordinates; hours/prices where stated — infoboxes essentially never state them, so 0 hours/0 prices, never guessed). 295 cross-checked verified, 882 verified:false. 26 governorates determinable.
 
   - id: wikidata
     name: Wikidata — Egypt places, coordinates (P625), categories, official sites
     license: CC0
     url: https://www.wikidata.org
     robots: https://www.wikidata.org/robots.txt
-    status: planned
-    notes: SPARQL queries by governorate + P625 coordinates. CC0, no attribution needed (cite the Q-id anyway).
+    status: active
+    records: 1766
+    robots_verdict: "NUANCE — wikidata.org/robots.txt does not cover the query host and does not forbid the SPARQL API. query.wikidata.org/robots.txt says User-agent:* Disallow: /sparql, /bigdata — that is the crawler-facing file for that host; the SPARQL endpoint itself is Wikidata's public, documented query API (CC0 data, no key/login). Used per API etiquette: descriptive UA, one query at a time, 2.5 s pauses, bounded queries."
+    notes: SPARQL by class + P625 coordinates. 214 cross-checked verified, 1552 verified:false. 27/27 governorates. Hours/prices null throughout (Wikidata states none).
 
   - id: osm
     name: OpenStreetMap — places, restaurants, hotels, services (Overpass API)
     license: ODbL (Open Database License) — attribution required
     url: https://www.openstreetmap.org
     robots: https://www.openstreetmap.org/robots.txt
-    status: planned
-    notes: Overpass queries per governorate, free, no key. Keep osmId + tags. Phones only from phone/contact:phone tags.
+    status: active
+    records: 13986
+    robots_verdict: "NUANCE — openstreetmap.org/robots.txt explicitly discourages scraping the site and disallows crawlers from /api/, /node/, /way/, /relation/, /search. The Overpass API (overpass-api.de) is a SEPARATE public service built for programmatic queries and is not covered by that robots.txt; OSM data is ODbL. Fetched via Overpass ONLY, no website scraping."
+    notes: Overpass queries per governorate (bboxes; Red Sea split in two), free, no key. Keep osmId + tags. Phones only from phone/contact:phone tags (1084). 445 cross-checked verified, 13541 verified:false. 27/27 governorates. Per-governorate splits are approximate (bboxes overlap); the 13986 unique total is the reliable figure.
 
   - id: ministry
     name: Government / ministry open pages (tourism, antiquities, ticket lists)
     license: Per-page (record the page's own terms; if unclear, treat as all-rights-reserved and use facts only with citation, no copying)
-    url: https://www.mot.gov.eg
-    robots: https://www.mot.gov.eg/robots.txt
-    status: planned
-    notes: Ticket-price PDFs and official hours. Prices/hours ONLY where the page states them. Check robots.txt + terms per page before fetching.
+    url: https://mota.gov.eg
+    robots: https://mota.gov.eg/robots.txt
+    status: active
+    records: 187
+    robots_verdict: "mota.gov.eg/robots.txt returns 404 — no robots.txt exists, nothing disallowed. No terms-of-use page found; sister site egymonuments.gov.eg footer reads 'Copyrights Ministry of Antiquities – Egypt 2019, All rights reserved' → facts-only-with-citation treatment on every ministry record. NOTE: the live domain is mota.gov.eg (mot.gov.eg is unreachable) and the live ticket PDF is ticket-english-5-11-2024-1.pdf (Nov 2024 — prices may be stale; GEM's new 1830 EGP foreign price is NOT in it and was not taken from any third-party page)."
+    notes: Ticket-price PDF (186 sites) + GEM hours (1 record). Prices/hours ONLY where the page states them. 110 cross-checked verified, 77 verified:false. 179 with prices, 183 with hours. No child-price column in the PDF (priceChild null everywhere, never guessed). Per-page verdicts in the ministry worker's report.
 
 # Sources that were checked and REJECTED (do not re-add without a new decision):
 rejected:

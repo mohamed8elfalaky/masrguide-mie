@@ -39,11 +39,27 @@ def load_core():
 
 
 def load_fetchers():
-    """TODO: import and run each active fetcher in corpus/sources/.
-    Each fetcher returns a list of corpus-schema records (verified:false).
-    Fetchers are added one source at a time, each with its own robots.txt
-    + terms check recorded in corpus/sources.yaml. None exist yet (v0.1)."""
-    return []
+    """Load every fetcher's output in corpus/sources/<source>/records.json.
+
+    Each fetcher writes MIE-schema records (verified:false unless
+    cross-checked). Sources are added one at a time, each with its
+    robots.txt + terms check recorded in corpus/sources.yaml.
+    A missing records.json means the fetcher has not run yet — skipped
+    with a warning, never an error."""
+    records = []
+    src_dir = os.path.join(ROOT, "corpus", "sources")
+    if not os.path.isdir(src_dir):
+        return records
+    for name in sorted(os.listdir(src_dir)):
+        path = os.path.join(src_dir, name, "records.json")
+        if not os.path.isfile(path):
+            print(f"WARN: no records.json for source '{name}' — fetcher has not run", file=sys.stderr)
+            continue
+        with open(path, encoding="utf-8") as f:
+            batch = json.load(f)
+        print(f"fetcher '{name}': {len(batch)} records")
+        records.extend(batch)
+    return records
 
 
 def main():

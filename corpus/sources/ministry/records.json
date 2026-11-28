@@ -1,0 +1,8417 @@
+[
+ {
+  "id": "ministry-salah-al-din-al-ayyubi-citadel",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Salah al-Din al-Ayyubi Citadel"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 60,
+  "priceForeign": 550,
+  "priceStudent": 275,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-baron-empain-palace",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Baron Empain Palace"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 6:00pm"
+  },
+  "priceEg": 60,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-panorama-of-the-roof",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Panorama of the Roof"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": null
+  },
+  "priceEg": 30,
+  "priceForeign": 120,
+  "priceStudent": 120,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-mu-izz-street",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Mu'izz Street"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-madrasa-of-sultan-hassan-al-rifa-i-mosque",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Madrasa of Sultan Hassan & Al-Rifa'i Mosque"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-bayt-al-suhaymi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Bayt al-Suhaymi"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-bab-zuwayla",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Bab Zuwayla"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-madrasa-mosque-of-muhammad-abu-al-dahab",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Madrasa-Mosque of Muhammad Abu al-Dahab"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mawlawiyya-takiyya",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Mawlawiyya Takiyya"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-ghuri-complex-the-dome-the-sabil-and-the-house",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Ghuri Complex, The dome, The Sabil and The House"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-wikala-of-al-ghuri",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Wikala of al-Ghuri"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-jamal-al-din-al-dhahabi-s-house",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Jamal Al-Din Al-Dhahabi's house"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 30,
+  "priceStudent": 15,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-ali-labib-house",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Ali Labib House"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-house-of-al-harawy",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "House of al-Harawy"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sabil-kuttab-of-sultan-qaitbay",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Sabil-Kuttab of Sultan Qaitbay"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-prince-taz-palace",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Prince Taz Palace"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-house-of-sitt-wasila",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "House of Sitt Wasila"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mosque-of-ibn-tulun",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mosque of ibn Tulun"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-nilometer",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Nilometer"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-fustat",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Fustat"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 20,
+  "priceStudent": 10,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-manasterly-palace",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Manasterly Palace"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sabil-kuttab-of-nafisa-al-bayda",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Sabil-Kuttab of Nafisa al-Bayda"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 60,
+  "priceStudent": 30,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-muhammad-ali-family-hosh-al-basha",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Muhammad Ali Family (Hosh al-Basha)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 40,
+  "priceStudent": 20,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mary-tree",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mary Tree"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-hanging-church",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Hanging Church"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 4:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-abu-serga-church",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Abu Serga Church"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 4:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-ben-ezra-synagogue",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Ben Ezra Synagogue"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 4:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mosque-of-amr-ebn-al-as",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mosque of Amr ebn al-As"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 4:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-darb-al-ahmar-visitor-route",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Darb al-Ahmar Visitor Route"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-obelisk-of-senwosret-i",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Obelisk of Senwosret I"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-egyptian-museum-in-cairo",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Egyptian Museum in Cairo"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 550,
+  "priceStudent": 275,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-museum-of-islamic-art",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Museum of Islamic Art"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 340,
+  "priceStudent": 170,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-coptic-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Coptic Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 280,
+  "priceStudent": 140,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-manial-prince-muhammad-ali-palace",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Manial (Prince Muhammad Ali) Palace"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-cairo-international-airport-museums-terminal-2",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Cairo International Airport Museums (Terminal 2)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "24 hours"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-cairo-international-airport-museums-terminal-3",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Cairo International Airport Museums (Terminal 3)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "24 hours"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-royal-carriages-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Royal Carriages Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 300,
+  "priceStudent": 150,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-helwan-corner-museum-farouk-s-corner",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Helwan Corner Museum (Farouk's Corner)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-gayer-anderson-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Gayer-Anderson Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-national-museum-of-egyptian-civilization",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "National Museum of Egyptian Civilization"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Cairo"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm; Friday; From 9:00am to 5:00pm; 6:00am to 9:00pm"
+  },
+  "priceEg": 80,
+  "priceForeign": 500,
+  "priceStudent": 250,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-giza-necropolis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Giza Necropolis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 60,
+  "priceForeign": 700,
+  "priceStudent": 350,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-pyramid-of-khufu",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Pyramid of Khufu"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm; Closed from 12:00 pm to; 1:00 pm"
+  },
+  "priceEg": 100,
+  "priceForeign": 1000,
+  "priceStudent": 500,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-pyramid-of-khafre",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Pyramid of Khafre"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 280,
+  "priceStudent": 140,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-pyramid-of-menkaure",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Pyramid of Menkaure"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 280,
+  "priceStudent": 140,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sphinx",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Sphinx"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "After official working hours (private visits only + site opening fee 200 EGP)"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-meresankh-iii",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Meresankh III"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-worker-s-cemetery",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Worker's Cemetery"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": null,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-saqqara-area",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Saqqara Area"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 600,
+  "priceStudent": 300,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-step-pyramid-complex-from-the-southern-entrance",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Step Pyramid Complex from the Southern Entrance"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 280,
+  "priceStudent": 140,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-noblemen-s-tomb-new-kingdom-tombs-in-the-horemheb-in-bubasteum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Noblemen's Tomb & New Kingdom Tombs in the Horemheb in Bubasteum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-serapeum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Serapeum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 340,
+  "priceStudent": 170,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-mereruka",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Mereruka"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-southern-tomb",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Southern Tomb"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 300,
+  "priceStudent": 150,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-dahshur",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Dahshur"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mit-rahina",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mit Rahina"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-bahariyya-oasis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Bahariyya Oasis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qaitbay-citadel",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qaitbay Citadel"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 7:00pm"
+  },
+  "priceEg": 60,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-abu-mena-archaeological-site",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Abu Mena Archaeological Site"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 7:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-pompey-s-pillar",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Pompey's Pillar"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-kom-al-dekka-amphitheater",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Kom al-Dekka (Amphitheater)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-kom-al-shuqafa",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Kom al-Shuqafa"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mustafa-kamel-tombs",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mustafa Kamel Tombs"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-anfushy",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Anfushy"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-el-shatby-cemetery",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "El-Shatby Cemetery"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-underwater-antiquities",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Underwater Antiquities"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 35,
+  "priceForeign": 180,
+  "priceStudent": 90,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-national-museum-of-alexandria",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "National Museum of Alexandria"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-royal-jewellery-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Royal Jewellery Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-greco-roman-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Greco-Roman Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Alexandria"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-national-museum-of-suez",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "National Museum of Suez"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Suez"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 180,
+  "priceStudent": 90,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-ismailia-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Ismailia Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Ismailia"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-aghurmi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Aghurmi"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Marsa Matrouh"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-gabal-al-mawta",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Gabal al-Mawta"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Marsa Matrouh"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-matruh-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Matruh Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Marsa Matrouh"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm; From 5:00pm to 10:00pm; Summer; From 9:00am to 5:00pm; Winter"
+  },
+  "priceEg": 20,
+  "priceForeign": 180,
+  "priceStudent": 90,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-rommel-s-cave-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Rommel's Cave Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Marsa Matrouh"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-rosetta-city-monuments",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Rosetta City Monuments"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:30am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qaitbay-citadel-in-rosetta",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qaitbay Citadel in Rosetta"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:30am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 30,
+  "priceStudent": 15,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-st-pshoi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of St Pshoi"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-the-syrians",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of the Syrians"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-al-baramus",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of al-Baramus"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-st-macarius",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of St Macarius"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beheira"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-kafr-al-sheikh-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Kafr al-Sheikh Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Kafr El Sheikh"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 4:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tanta-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tanta Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Gharbia"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tell-basta",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tell Basta"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sharqia"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 6:00pm; Summer; From 9:00am to 5:00pm; Winter"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tanis-san-al-hagar",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tanis (San al-Hagar)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sharqia"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 6:00pm; Summer; From 9:00am to 5:00pm; Winter"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tell-basta-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tell Basta Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sharqia"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qasr-qarun",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qasr Qarun"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-hawara-pyramid",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Hawara Pyramid"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-lahun-pyramid",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Lahun Pyramid"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-karanis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Karanis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-medinet-madi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Medinet Madi"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-kom-aushim-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Kom Aushim Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Fayoum"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-pyramid-of-meidum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Pyramid of Meidum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Beni Suef"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-zawyet-sultan",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Zawyet Sultan"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-bahnasa",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Bahnasa"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-gabal-al-tayr",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Gabal al-Tayr"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tuna-al-gabal",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tuna al-Gabal"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tell-al-amarna",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tell al-Amarna"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-royal-tomb",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Royal Tomb"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-fraser-tombs",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Fraser Tombs"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-beni-hasan",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Beni Hasan"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mallawi-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mallawi Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Minya"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-meir",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Meir"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Asyut"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-hammamiyya",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Hammamiyya"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Asyut"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-deir-al-muharraq",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Deir al-Muharraq"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Asyut"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-muzawwaqa",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Muzawwaqa"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qila-al-dabba-ayn-asil",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qila al-Dabba & Ayn Asil"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-deir-al-hagar",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Deir al-Hagar"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-ezbet-bashendi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Ezbet Bashendi"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-qasr",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Qasr"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-hibis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Hibis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 180,
+  "priceStudent": 90,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-qasr-al-ghuweita",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Qasr al-Ghuweita"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-dush-douch",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Dush (Douch)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-qasr-al-zayyan",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Qasr al-Zayyan"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-bagawat",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al Bagawat"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-new-valley-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "New Valley Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "New Valley"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-sety-temple-of-abydos",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Sety (Temple of Abydos)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 260,
+  "priceStudent": 130,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-meritamun-temple",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Meritamun Temple"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-shunet-al-zebib-kom-al-sultan",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Shunet al-Zebib & Kom al-Sultan"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-sheikh-hamad-athribis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Sheikh Hamad (Athribis)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-hawawish",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Hawawish"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-white-monastery",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The White Monastery"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-red-monastery",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "The Red Monastery"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sohag-national-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Sohag National Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Sohag"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 3:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-prince-youssef-kamal-palace",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Prince Youssef Kamal Palace"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-dendara",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Dendara"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 300,
+  "priceStudent": 150,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-panorama-of-the-roof-qena",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Panorama of the Roof"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": null
+  },
+  "priceEg": 50,
+  "priceForeign": 100,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-esna",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Esna"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm; Sunday,Tuesday,Friday; From 7:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-tod",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Tod"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-moalla",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Moalla"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-wikalat-al-giddawy",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Wikalat al-Giddawy"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Qena"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm; Sunday,Tuesday,Friday; From 7:00am to 5:00pm"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-karnak-temples",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Karnak Temples"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 600,
+  "priceStudent": 300,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-mut",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Mut"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-luxor-temple",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Luxor Temple"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 8:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 500,
+  "priceStudent": 250,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-valley-of-the-kings",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Valley of the Kings"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 60,
+  "priceForeign": 750,
+  "priceStudent": 375,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-tutankhamun",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Tutankhamun"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 700,
+  "priceStudent": 350,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-rameses-v-vi",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Rameses V,VI"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-sety-i",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Sety I"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 500,
+  "priceForeign": 2000,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-ay",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Ay"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-hatshepsut",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Hatshepsut"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 440,
+  "priceStudent": 220,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-deir-al-medina",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Deir al-Medina"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-pashedu",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Pashedu"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-medinet-habu",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Medinet Habu"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-valley-of-the-queens",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Valley of the Queens"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-nefertari",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Nefertari"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 600,
+  "priceForeign": 2500,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-ramose",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Ramose"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-ramesseum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Ramesseum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-carter-s-house-and-replica-tomb-of-tutankhamun",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Carter's House and Replica Tomb of Tutankhamun"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-menna-and-nakht",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Menna and Nakht"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-rekhmire-and-sennefer",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Rekhmire and Sennefer"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-sety-i",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Sety I"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-userhat-and-khonsu",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Userhat and Khonsu"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-asasif",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Asasif"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tomb-of-pabasa",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tomb of Pabasa"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-al-khokha",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of al-Khokha"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-tombs-of-roy-and-shuroy",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Tombs of Roy and Shuroy"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-isis",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Isis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qurnet-murai",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qurnet Murai"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 120,
+  "priceStudent": 60,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-merenptah",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Merenptah"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-colossi-of-memnon",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Colossi of Memnon"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-mummification-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Mummification Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 1:00pm; From 5:00pm to 8:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-luxor-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Luxor Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Luxor"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 1:00pm; From 5:00pm to 8:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-st-simeon",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of St Simeon"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-abu-simbel-temples",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Abu Simbel Temples"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 6:00am to 5:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 750,
+  "priceStudent": 375,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-philae",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Philae"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 550,
+  "priceStudent": 275,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-panorama-of-the-temples-of-philae",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Panorama of the Temples of Philae"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-edfu",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Edfu"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm; Sunday,Wednesday; From 6:00am to 5:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 550,
+  "priceStudent": 275,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-kom-ombo",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Kom Ombo"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 9:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 450,
+  "priceStudent": 225,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-qubbet-al-hawa",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Qubbet al-Hawa"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-elephantine-island",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Elephantine Island"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:00am to 4:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-unfinished-obelisk",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Unfinished Obelisk"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 220,
+  "priceStudent": 110,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-kalabsha",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Kalabsha"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-kab",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Kab"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temples-of-amada",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temples of Amada"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temples-of-wadi-al-sebua",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temples of Wadi al-Sebua"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sehel-island",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Sehel Island"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-gebel-al-silsila",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Gebel al-Silsila"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-temple-of-isis-aswan",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Temple of Isis"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 4:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 150,
+  "priceStudent": 75,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-nubia-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Nubia Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm; Thursday, Friday; From 9:00am to 5:00pm; From 6:00pm to 9:00pm"
+  },
+  "priceEg": 30,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-crocodile-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Crocodile Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Aswan"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 7:00am to 9:00pm"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-al-quseir-citadel",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Al-Quseir Citadel"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Red Sea"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 10,
+  "priceForeign": 100,
+  "priceStudent": 50,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-st-paul",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of St Paul"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Red Sea"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": null
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-monastery-of-st-anthony",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Monastery of St Anthony"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Red Sea"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": null
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-hurghada-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Hurghada Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Red Sea"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 10:00am to 1:00pm; From 5:00pm to 11:00pm"
+  },
+  "priceEg": 80,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-salah-al-din-citadel-taba",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Salah al-Din Citadel (Taba)"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "South Sinai"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 9:00am to 5:00pm"
+  },
+  "priceEg": 20,
+  "priceForeign": 400,
+  "priceStudent": 200,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-st-catherine-s-monastery",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "St Catherine's Monastery"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "South Sinai"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "religious",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 8:45am to 12:45pm; Friday; From 10:30am to 11:30pm; Closed on Sunday"
+  },
+  "priceEg": 0,
+  "priceForeign": 0,
+  "priceStudent": 0,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-sharm-al-sheikh-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Sharm al-Sheikh Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "South Sinai"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "From 10:00am to 1:00pm; From 5:00pm to 11:00pm"
+  },
+  "priceEg": 40,
+  "priceForeign": 200,
+  "priceStudent": 100,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": false,
+  "origin": "ministry"
+ },
+ {
+  "id": "ministry-grand-egyptian-museum",
+  "type": "attraction",
+  "name": {
+   "ar": null,
+   "en": "Grand Egyptian Museum"
+  },
+  "desc": {
+   "ar": null,
+   "en": null
+  },
+  "gov": {
+   "ar": null,
+   "en": "Giza"
+  },
+  "city": {
+   "ar": null,
+   "en": null
+  },
+  "cat": "cultural",
+  "lat": null,
+  "lng": null,
+  "coordsVerified": "none",
+  "coordsSource": null,
+  "hours": {
+   "ar": null,
+   "en": "Sunday, Monday, Tuesday, Thursday, Friday: GEM Complex 8:30 AM – 7:00 PM, Galleries 9:00 AM – 6:00 PM; Saturday, Wednesday: GEM Complex 8:30 AM – 10:00 PM, Galleries 9:00 AM – 9:00 PM; Last entry is one hour before galleries closing time"
+  },
+  "priceEg": null,
+  "priceForeign": null,
+  "priceStudent": null,
+  "priceChild": null,
+  "rating": null,
+  "reviews": null,
+  "phone": null,
+  "phoneSource": null,
+  "address": null,
+  "transport": null,
+  "duration": null,
+  "source": "https://tickets.gem.eg/",
+  "license": "Facts only, cited — page terms unclear",
+  "fetchedAt": "2026-11-28",
+  "verified": true,
+  "origin": "ministry"
+ }
+]
