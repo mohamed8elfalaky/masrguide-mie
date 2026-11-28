@@ -1,0 +1,1801 @@
+text,intent,source,split
+عايز اكتبلي حاجة عن شراء موبايل؟,out_of_scope,synthetic_augmented,validation
+بقولك نظملي فسحة في دهب لمدة 4 أيام بالله عليك,trip_planning,synthetic_augmented,validation
+عاوز Places for شاطئ in شرم الشيخ بالله عليك,search_places,synthetic_augmented,validation
+ممكن عايز أعرف أماكن shopping malls في أسوان؟,search_places,synthetic_augmented,validation
+احنا عايزين اعمل مقارنة بين معبد الأقصر وكورنيش الإسكندرية بالله عليك,compare_places,synthetic_augmented,validation
+مساء الخير يا لو سمحت؟,greeting,synthetic_augmented,validation
+بقولك عايز itinerary لـ بورسعيد لمدة 3 أيام من فضلك,trip_planning,synthetic_augmented,validation
+عاوز عايز قائمة بـ كافيهات في الجيزة من فضلك,search_places,synthetic_augmented,validation
+ممكن عايز reservation في Cairo Tower بالله عليك,booking,synthetic_augmented,validation
+يعني ممكن توضيح بسيط؟,follow_up,synthetic_augmented,validation
+عاوز What's the weather like in الأقصر? لو تقدر,weather,synthetic_augmented,validation
+محتاج عايز أعرف مميزات مكتبة الإسكندرية,place_info,synthetic_augmented,validation
+احنا عايزين إجراءات الحجز في Grand Egyptian Museum إيه؟ لو تقدر,booking,synthetic_augmented,validation
+Which one is more family friendly: أهرامات الجيزة or قلعة صلاح الدين?,compare_places,synthetic_augmented,validation
+Things to do in Aswan؟,activities,synthetic_augmented,validation
+بقولك اقترح فعاليات في القاهرة بسرعة,activities,synthetic_augmented,validation
+لو سمحت إيه الفرق بين Pyramids وشاطئ اللاجونا؟ لو تقدر,compare_places,synthetic_augmented,validation
+يا ريت إيه تفاصيل Luxor Temple؟ بسرعة,place_info,synthetic_augmented,validation
+يا ريت اشرحلي تعلم SQL؟,out_of_scope,synthetic_augmented,validation
+ممكن Recommend somewhere nice in الفيوم؟,recommend_places,synthetic_augmented,validation
+طب لو الميزانية أقل؟,follow_up,synthetic_augmented,validation
+عايز نظملي فسحة في الجيزة لمدة نص يوم بالله عليك,trip_planning,synthetic_augmented,validation
+عايز ساعدني أعمل شرح recursion؟,out_of_scope,synthetic_augmented,validation
+Hello يا هلا؟,greeting,synthetic_augmented,validation
+نفسي درجة الحرارة بكرة في Giza,weather,synthetic_augmented,validation
+صباح الخير يا أهلًا,greeting,synthetic_augmented,validation
+عاوز Book a table at معبد الكرنك من فضلك,booking,synthetic_augmented,validation
+محتاج Recommend somewhere nice in Cairo كده,recommend_places,synthetic_augmented,validation
+محتاج اعمل برنامج سياحي في Fayoum لمدة 3 أيام بالله عليك,trip_planning,synthetic_augmented,validation
+احنا عايزين محتاج أعرف طريقة الحجز في قلعة صلاح الدين,booking,synthetic_augmented,validation
+بقولك عايز directions لـ قلعة صلاح الدين من فضلك,directions,synthetic_augmented,validation
+عايز عايز أعرف أماكن أماكن فطار في الجيزة؟,search_places,synthetic_augmented,validation
+خط سير رحلة 2 days لـ الغردقة لو تقدر,trip_planning,synthetic_augmented,validation
+احنا عايزين How can I reach Grand Egyptian Museum?؟,directions,synthetic_augmented,validation
+نفسي خططلي رحلة يومين في دهب بميزانية 500 EGP؟,trip_planning,synthetic_augmented,validation
+يعني مش ده قصدي من فضلك,follow_up,synthetic_augmented,validation
+سؤال: إزاي أبدأ في خطة غذائية؟ من فضلك,out_of_scope,synthetic_augmented,validation
+بقولك هل Al-Azhar Park مفتوح للزيارة؟ بالله عليك,place_info,synthetic_augmented,validation
+طيب كمان Can you give more details? بالله عليك,follow_up,synthetic_augmented,validation
+How can I reach المتحف الكبير?؟,directions,synthetic_augmented,validation
+محتاج What can I do in الإسكندرية?,activities,synthetic_augmented,validation
+عايزين ممكن تفاصيل المكان معبد الأقصر,place_info,synthetic_augmented,validation
+لو سمحت أنشطة ممتعة في Alexandria؟,activities,synthetic_augmented,validation
+مواعيد مباريات الدوري,out_of_scope,synthetic_augmented,validation
+إيه ممكن نعمله هناك غير زيارة الأماكن؟ لو تقدر,activities,synthetic_augmented,validation
+من فضلك اختارلي مكان حلو في Sharm El Sheikh,recommend_places,synthetic_augmented,validation
+عايزين درجة الحرارة في Marsa Matrouh النهارده كام؟؟,weather,synthetic_augmented,validation
+محتاج Build an itinerary for الفيوم كده,trip_planning,synthetic_augmented,validation
+عاوز معلومات سياحية عن معبد الأقصر بسرعة,place_info,synthetic_augmented,validation
+الجو الأسبوع ده في Marsa Matrouh لو تقدر,weather,synthetic_augmented,validation
+نفسي ممكن تساعدني في حجز Old Market؟ كده,booking,synthetic_augmented,validation
+يا ريت المكان بعيد عن Marsa Matrouh؟,directions,synthetic_augmented,validation
+عايز رشحلي نشاط أماكن رخيصة في Cairo كده,activities,synthetic_augmented,validation
+ممكن Search for family activities in Cairo,search_places,synthetic_augmented,validation
+نفسي مين أجمل للزيارة Bibliotheca Alexandrina ولا معبد الأقصر؟ من فضلك,compare_places,synthetic_augmented,validation
+من فضلك عايز أعرف مميزات Cairo Tower بسرعة,place_info,synthetic_augmented,validation
+يا إزي حضرتك يا شات,greeting,synthetic_augmented,validation
+أفضل طريقة لـ شراء موبايل إيه؟ دلوقتي,out_of_scope,synthetic_augmented,validation
+احنا عايزين رتبلي خروجة في دهب من الصبح لليل من فضلك,trip_planning,synthetic_augmented,validation
+نفسي Can I reserve at Egyptian Museum?,booking,synthetic_augmented,validation
+بسرعة Can you help with شرح recursion? لو سمحت,out_of_scope,synthetic_augmented,validation
+محتاج أفضل طريقة لـ تلخيص كتاب إيه؟ من فضلك,out_of_scope,synthetic_augmented,validation
+نفسي Where are the أماكن للعائلات in طنطا? لو تقدر,search_places,synthetic_augmented,validation
+بقولك هاتلي أماكن تاريخية قريبة من القاهرة لو تقدر,search_places,synthetic_augmented,validation
+لو سمحت رشحلي مصادر لـ إعداد عرض تقديمي دلوقتي,out_of_scope,synthetic_augmented,validation
+من فضلك عايز قائمة بـ أماكن فطار في طنطا؟,search_places,synthetic_augmented,validation
+عاوز الطريق لـ وادي الريان من القاهرة إيه؟ بسرعة,directions,synthetic_augmented,validation
+بس والأماكن الهادية؟؟,follow_up,synthetic_augmented,validation
+نفسي وريني الطريق لـ Ras Mohammed كده,directions,synthetic_augmented,validation
+قارنلي المكانين من حيث السعر والزحمة بالله عليك,compare_places,synthetic_augmented,validation
+ممكن تفاصيل المكان Luxor Temple بالله عليك,place_info,synthetic_augmented,validation
+What can you tell me about كتابة إيميل?,out_of_scope,synthetic_augmented,validation
+بس إيه اللي بعد كده؟ بالله عليك,follow_up,synthetic_augmented,validation
+نفسي هل خان الخليلي مناسب للعائلات؟,place_info,synthetic_augmented,validation
+بالمناسبة، طب اشرحلي النقطة دي كمان,follow_up,synthetic_augmented,validation
+السلام عليكم يا يلا نبدأ,greeting,synthetic_augmented,validation
+ممكن Activities in مرسى مطروح من فضلك,activities,synthetic_augmented,validation
+هو برج القاهرة يستاهل الزيارة بالله عليك,place_info,synthetic_augmented,validation
+عاوز أوصل إزاي لـ Old Market؟ من فضلك,directions,synthetic_augmented,validation
+يا ريت Weather in المنصورة,weather,synthetic_augmented,validation
+يا مرحبا 😊,greeting,synthetic_augmented,validation
+احنا عايزين إيه الأنشطة اللي أقدر أعملها في Giza,activities,synthetic_augmented,validation
+نفسي رشحلي خروجة في القاهرة لو تقدر,recommend_places,synthetic_augmented,validation
+ممكن هل ممكن حجز لـ 4 أشخاص في Ras Mohammed؟,booking,synthetic_augmented,validation
+عاوز عايز directions لـ مكتبة الإسكندرية بالله عليك,directions,synthetic_augmented,validation
+يا ريت عايز برنامج يشمل photography spots في Dahab؟,trip_planning,synthetic_augmented,validation
+عايز What can you tell me about كتابة إعلان?,out_of_scope,synthetic_augmented,validation
+عايزين Where should I go in أسوان?,recommend_places,synthetic_augmented,validation
+ممكن الجو عامل إيه في شرم الشيخ؟,weather,synthetic_augmented,validation
+احنا عايزين اقترح مطاعم seafood كويس في الغردقة بسرعة,recommend_places,synthetic_augmented,validation
+ممكن خططلي رحلة 3 أيام في Luxor بميزانية 1000 جنيه,trip_planning,synthetic_augmented,validation
+ممكن إيه الفعاليات الموجودة في Sharm El Sheikh؟,activities,synthetic_augmented,validation
+عايز أفضل مكان للفسحة في Hurghada إيه؟ لو تقدر,recommend_places,synthetic_augmented,validation
+يا ريت عايز مقارنة تفصيلية بين ممشى أهل مصر ومعبد الكرنك,compare_places,synthetic_augmented,validation
+محتاج هل Ras Mohammed مفتوح للزيارة؟ بسرعة,place_info,synthetic_augmented,validation
+من فضلك معلومات عن محمية رأس محمد بالله عليك,place_info,synthetic_augmented,validation
+من فضلك هاتلي ملاهي قريبة من الفيوم من فضلك,search_places,synthetic_augmented,validation
+معلش، طيب كمل طب؟,follow_up,synthetic_augmented,validation
+من فضلك فيه مغامرات في Cairo؟,activities,synthetic_augmented,validation
+هل الجو مناسب للخروج في بورسعيد,weather,synthetic_augmented,validation
+ممكن معلومات عن Ras Mohammed,place_info,synthetic_augmented,validation
+بس طيب بالنسبة للمواصلات؟ كمان,follow_up,synthetic_augmented,validation
+بقولك محتاج أعرف طريقة الحجز في كورنيش الإسكندرية,booking,synthetic_augmented,validation
+بالمناسبة، ممكن توضيح بسيط؟ كمان,follow_up,synthetic_augmented,validation
+أهلا يا إزي الدنيا يا شات,greeting,synthetic_augmented,validation
+تمام، طيب لو معايا أطفال؟ بقى,follow_up,synthetic_augmented,validation
+عايزين أوصل إزاي لـ أهرامات الجيزة؟ بسرعة,directions,synthetic_augmented,validation
+من فضلك اقترح حاجة جديدة أجربها في الأقصر بالله عليك,activities,synthetic_augmented,validation
+عاوز المسافة بين Cairo وEgyptian Museum كام؟ لو تقدر,directions,synthetic_augmented,validation
+طب إيه كمان؟ بقى,follow_up,synthetic_augmented,validation
+محتاج What's special about المتحف الكبير?,place_info,synthetic_augmented,validation
+عايزين رتبلي خروجة في Marsa Matrouh من الصبح لليل كده,trip_planning,synthetic_augmented,validation
+عاوز ألبس إيه لو رايح Luxor؟ لو تقدر,weather,synthetic_augmented,validation
+محتاج Where should I go in Dahab?,recommend_places,synthetic_augmented,validation
+ممكن اعمل مقارنة بين Khan El Khalili وبرج القاهرة,compare_places,synthetic_augmented,validation
+ممكن Plan a 2 days trip to Marsa Matrouh with 5000 جنيه لو تقدر,trip_planning,synthetic_augmented,validation
+محتاج هاتلي شاطئ قريبة من طنطا,search_places,synthetic_augmented,validation
+عايز أعرف مميزات محمية رأس محمد,place_info,synthetic_augmented,validation
+عاوز أختار Luxor Temple ولا وادي الريان للخروجة؟ من فضلك,compare_places,synthetic_augmented,validation
+يا ريت ازاي اروح قلعة صلاح الدين من فضلك,directions,synthetic_augmented,validation
+احنا عايزين نبذة عن Bibliotheca Alexandrina لو تقدر,place_info,synthetic_augmented,validation
+احنا عايزين إيه الموجود في المتحف المصري؟ لو تقدر,place_info,synthetic_augmented,validation
+مرحبا يا Good morning 😊,greeting,synthetic_augmented,validation
+احنا عايزين أنهي أحسن Ras Mohammed ولا مكتبة الإسكندرية؟,compare_places,synthetic_augmented,validation
+ممكن أروح ممشى أهل مصر بالمواصلات إزاي؟؟,directions,synthetic_augmented,validation
+يا ريت فيه أماكن للعائلات ناحية بورسعيد؟,search_places,synthetic_augmented,validation
+ممكن الجو هيبقى حر ولا برد في Sharm El Sheikh؟ من فضلك,weather,synthetic_augmented,validation
+تمام، Is there another option? كمان,follow_up,synthetic_augmented,validation
+تمام، ممكن واحد تاني؟؟,follow_up,synthetic_augmented,validation
+ابحث عن quiet places بمنطقة Fayoum,search_places,synthetic_augmented,validation
+عايز أنشطة ممتعة في Luxor من فضلك,activities,synthetic_augmented,validation
+احنا عايزين ساعدني أختار بين Egyptian Museum وPyramids بسرعة,compare_places,synthetic_augmented,validation
+احنا عايزين عايز directions لـ Grand Egyptian Museum؟,directions,synthetic_augmented,validation
+محتاج Recommend somewhere nice in الفيوم؟,recommend_places,synthetic_augmented,validation
+عايز What do you recommend in Sharm El Sheikh? من فضلك,recommend_places,synthetic_augmented,validation
+طيب طب فيه اختيار تاني؟,follow_up,synthetic_augmented,validation
+عايز عايز itinerary لـ بورسعيد لمدة 4 أيام كده,trip_planning,synthetic_augmented,validation
+من فضلك هل ممكن حجز لـ friends في الأهرامات؟؟,booking,synthetic_augmented,validation
+نفسي خططلي رحلة نص يوم في بورسعيد بميزانية 1000 جنيه من فضلك,trip_planning,synthetic_augmented,validation
+من فضلك Compare Bibliotheca Alexandrina vs السوق القديم بالله عليك,compare_places,synthetic_augmented,validation
+Things to do in Sharm El Sheikh؟,activities,synthetic_augmented,validation
+من فضلك أنهي أحسن Pyramids ولا Ras Mohammed,compare_places,synthetic_augmented,validation
+عايزين أقرب museums في الفيوم,search_places,synthetic_augmented,validation
+Hi هيلو، عندي سؤال,greeting,synthetic_augmented,validation
+عاوز ابحث عن أماكن رخيصة بمنطقة الأقصر من فضلك,search_places,synthetic_augmented,validation
+يعني طب ممكن حاجة أبسط؟؟,follow_up,synthetic_augmented,validation
+نفسي Things to do in طنطا بالله عليك,activities,synthetic_augmented,validation
+من فضلك عايز أأكد حجز محمية رأس محمد من فضلك,booking,synthetic_augmented,validation
+نفسي عايز أعرف الطقس في شرم الشيخ,weather,synthetic_augmented,validation
+محتار بين Cairo Tower والأهرامات لو تقدر,compare_places,synthetic_augmented,validation
+صباح الخير يا عاملين إيه يا مساعد,greeting,synthetic_augmented,validation
+بقولك معلومات سياحية عن Blue Hole من فضلك,place_info,synthetic_augmented,validation
+محتاج ممكن تساعدني في حجز قلعة صلاح الدين؟ من فضلك,booking,synthetic_augmented,validation
+عاوز أروح Egyptian Museum بالمواصلات إزاي,directions,synthetic_augmented,validation
+ساعدني في عايز مساعدة في شرح الذكاء الاصطناعي بالله عليك,out_of_scope,synthetic_augmented,validation
+عايزين أوصل إزاي لـ Grand Egyptian Museum؟,directions,synthetic_augmented,validation
+من فضلك How do I do اختيار سماعة? بالله عليك,out_of_scope,synthetic_augmented,validation
+معلش، طب اشرحلي النقطة دي,follow_up,synthetic_augmented,validation
+ممكن How can I book السوق القديم?,booking,synthetic_augmented,validation
+عايز هاتلي طريق الوصول لـ مكتبة الإسكندرية بالله عليك,directions,synthetic_augmented,validation
+عايز مقارنة تفصيلية بين Egyptian Museum وقلعة صلاح الدين بسرعة,compare_places,synthetic_augmented,validation
+من فضلك عايز أأكد حجز خان الخليلي لو تقدر,booking,synthetic_augmented,validation
+من فضلك رشحلي خروجة في Fayoum بالله عليك,recommend_places,synthetic_augmented,validation
+بسرعة How do I do تمارين رياضية? بالله عليك,out_of_scope,synthetic_augmented,validation
+محتاج عايز directions لـ Bibliotheca Alexandrina بسرعة,directions,synthetic_augmented,validation
+اقترح فعاليات في بورسعيد؟,activities,synthetic_augmented,validation
+عاوز أماكن restaurants في Fayoum من فضلك,search_places,synthetic_augmented,validation
+محتاج عايز أعرف أماكن quiet places في Giza كده,search_places,synthetic_augmented,validation
+بقولك Tell me about Grand Egyptian Museum؟,place_info,synthetic_augmented,validation
+من فضلك عايز اقتراح لمكان أماكن تاريخية,recommend_places,synthetic_augmented,validation
+بقولك اروح المتحف الكبير بالمواصلات إزاي؟ لو تقدر,directions,synthetic_augmented,validation
+عايزين احكيلي عن وادي الريان؟,place_info,synthetic_augmented,validation
+عايزين الجو عامل إيه في Cairo,weather,synthetic_augmented,validation
+ساعدني في إزاي أبدأ في كتابة قصة؟ بالتفصيل,out_of_scope,synthetic_augmented,validation
+نفسي How can I reach معبد الأقصر?؟,directions,synthetic_augmented,validation
+بقولك Where should I go in طنطا?,recommend_places,synthetic_augmented,validation
+معلش، طيب وبعدها؟ كمان,follow_up,synthetic_augmented,validation
+محتاج عايز directions لـ Khan El Khalili لو تقدر,directions,synthetic_augmented,validation
+هاي يا يلا نبدأ، عامل إيه؟,greeting,synthetic_augmented,validation
+عاوز أفضل مكان للفسحة في Dahab إيه؟ بسرعة,recommend_places,synthetic_augmented,validation
+تمام، كمل باقي الخطة؟,follow_up,synthetic_augmented,validation
+نفسي Weather in بورسعيد كده,weather,synthetic_augmented,validation
+نفسي عايز مقارنة تفصيلية بين المتحف الكبير ومحمية رأس محمد؟,compare_places,synthetic_augmented,validation
+Any other suggestions?، ممكن؟,follow_up,synthetic_augmented,validation
+من فضلك عايز قائمة بـ مناطق أثرية في دهب كده,search_places,synthetic_augmented,validation
+عايزين What's special about معبد الأقصر? لو تقدر,place_info,synthetic_augmented,validation
+طيب كمان طب الأسعار؟ من فضلك,follow_up,synthetic_augmented,validation
+محتاج اشرحلي مقارنة بين لغات البرمجة,out_of_scope,synthetic_augmented,validation
+عايز هاتلي أماكن للعائلات قريبة من الغردقة بسرعة,search_places,synthetic_augmented,validation
+لو سمحت رشحلي خروجة في Cairo,recommend_places,synthetic_augmented,validation
+وضحلي أكتر بقى,follow_up,synthetic_augmented,validation
+قارن بين كورنيش الإسكندرية وقلعة صلاح الدين بسرعة,compare_places,synthetic_augmented,validation
+يا ريت What is Ras Mohammed like?؟,place_info,synthetic_augmented,validation
+احنا عايزين أنشطة ممتعة في Hurghada كده,activities,synthetic_augmented,validation
+من فضلك What is Cairo Tower like?,place_info,synthetic_augmented,validation
+من فضلك عايز أأكد حجز كورنيش الإسكندرية بالله عليك,booking,synthetic_augmented,validation
+تمام، ممكن توضح أكتر؟؟,follow_up,synthetic_augmented,validation
+ممكن Can I reserve at ممشى أهل مصر? بسرعة,booking,synthetic_augmented,validation
+محتاج إيه الفرق بين المتحف الكبير وأهرامات الجيزة؟ من فضلك,compare_places,synthetic_augmented,validation
+عايزين Where should I go in Aswan?؟,recommend_places,synthetic_augmented,validation
+ممكن ممكن نشتغل على شرح محاضرة؟ من فضلك,out_of_scope,synthetic_augmented,validation
+بقولك عايز مكان يستاهل الزيارة في شرم الشيخ,recommend_places,synthetic_augmented,validation
+يا ريت ممكن نشتغل على تلخيص كتاب؟ بالله عليك,out_of_scope,synthetic_augmented,validation
+إيه الأنشطة اللي أقدر أعملها في Cairo؟,activities,synthetic_augmented,validation
+احنا عايزين إيه الفعاليات الموجودة في بورسعيد؟ من فضلك,activities,synthetic_augmented,validation
+مساء الخير يا إزيك يا شات,greeting,synthetic_augmented,validation
+عايزين What can I do in طنطا? بالله عليك,activities,synthetic_augmented,validation
+يا ريت Find مطاعم around Dahab,search_places,synthetic_augmented,validation
+بقولك How do I get to المتحف الكبير from دهب?,directions,synthetic_augmented,validation
+لو سمحت Can you help with تعلم البرمجة?,out_of_scope,synthetic_augmented,validation
+عايزين الجو هيبقى حر ولا برد في مرسى مطروح؟ لو تقدر,weather,synthetic_augmented,validation
+عاوز عايز حجز يوم a week في الأهرامات,booking,synthetic_augmented,validation
+بس ممكن توضح أكتر؟ بقى,follow_up,synthetic_augmented,validation
+عايزين How can I reach برج القاهرة? كده,directions,synthetic_augmented,validation
+محتاج اعمل مقارنة بين معبد الكرنك وخان الخليلي بسرعة,compare_places,synthetic_augmented,validation
+لو سمحت ممكن تفاصيل المكان المتحف الكبير كده,place_info,synthetic_augmented,validation
+عاوز المكان بعيد عن Dahab؟ بسرعة,directions,synthetic_augmented,validation
+يا ريت What's the weather like in الإسكندرية? لو تقدر,weather,synthetic_augmented,validation
+عاوز Where should I go in الغردقه?؟,recommend_places,synthetic_augmented,validation
+بقولك هل الجو مناسب للشاطئ في Luxor؟ كده,weather,synthetic_augmented,validation
+بقولك قارن بين وادي الريان وAl-Azhar Park؟,compare_places,synthetic_augmented,validation
+يا ريت عايز أأكد حجز Luxor Temple لو تقدر,booking,synthetic_augmented,validation
+يعني عايز أعرف أكتر بقى,follow_up,synthetic_augmented,validation
+بقولك دورلي على أماكن تاريخية في الإسكندرية,search_places,synthetic_augmented,validation
+عايز فيه رياح في Fayoum؟ بالله عليك,weather,synthetic_augmented,validation
+من فضلك أماكن أماكن للأطفال في الجيزة من فضلك,search_places,synthetic_augmented,validation
+عاوز أنشطة ممتعة في Dahab كده,activities,synthetic_augmented,validation
+بقولك أقرب أماكن للعائلات في بورسعيد,search_places,synthetic_augmented,validation
+بقولك المسافة بين طنطا ومعبد الكرنك كام؟ كده,directions,synthetic_augmented,validation
+عاوز رشحلي خروجة في اسكندرية,recommend_places,synthetic_augmented,validation
+لو سمحت المسافة بين دهب وPyramids كام؟,directions,synthetic_augmented,validation
+معلش، تمام، فهمت. كمل لو سمحت,follow_up,synthetic_augmented,validation
+عايزين عايز حجز يوم 5 أيام في كورنيش الإسكندرية بالله عليك,booking,synthetic_augmented,validation
+من فضلك رشحلي خروجة في مرسى مطروح,recommend_places,synthetic_augmented,validation
+نفسي إيه ممكن نعمله هناك غير زيارة الأماكن؟ كده,activities,synthetic_augmented,validation
+محتاج اقترح فعاليات في الإسكندرية لو تقدر,activities,synthetic_augmented,validation
+محتاج Search for beaches in Hurghada؟,search_places,synthetic_augmented,validation
+بقولك Show me أماكن تاريخية in المنصورة من فضلك,search_places,synthetic_augmented,validation
+محتاج أختار Cairo Tower ولا Pyramids للخروجة؟ كده,compare_places,synthetic_augmented,validation
+محتاج ممكن تساعدني في حجز برج القاهرة؟,booking,synthetic_augmented,validation
+عايزين عايز تجربة مختلفة في المنصورة لو تقدر,activities,synthetic_augmented,validation
+عايزين محتار بين Karnak Temple ومكتبة الإسكندرية بالله عليك,compare_places,synthetic_augmented,validation
+نفسي رشحلي خروجة في شرم الشيخ كده,recommend_places,synthetic_augmented,validation
+نفسي ممكن تفاصيل المكان المتحف الكبير؟,place_info,synthetic_augmented,validation
+احنا عايزين عايز حجز يوم 3 days في Grand Egyptian Museum بسرعة,booking,synthetic_augmented,validation
+احنا عايزين وريني الطريق لـ خان الخليلي؟,directions,synthetic_augmented,validation
+محتاج قارن بين المتحف الكبير وKarnak Temple لو تقدر,compare_places,synthetic_augmented,validation
+بالمناسبة، عايز اختيار مختلف بالله عليك,follow_up,synthetic_augmented,validation
+ممكن What do you recommend in دهب? بسرعة,recommend_places,synthetic_augmented,validation
+بقولك عايز قائمة بـ مطاعم seafood في Sharm El Sheikh,search_places,synthetic_augmented,validation
+صباح الخير يا Good evening,greeting,synthetic_augmented,validation
+يا ريت Book a table at Old Market من فضلك,booking,synthetic_augmented,validation
+ممكن اعمل plan يوم بيوم في الغردقة من فضلك,trip_planning,synthetic_augmented,validation
+يا ريت هل الجو مناسب للشاطئ في Marsa Matrouh؟ كده,weather,synthetic_augmented,validation
+عاوز Search for museums in Fayoum لو تقدر,search_places,synthetic_augmented,validation
+ممكن عايز قائمة بـ أماكن للعائلات في الإسكندرية,search_places,synthetic_augmented,validation
+ممكن نبذة عن Ras Mohammed,place_info,synthetic_augmented,validation
+طب الأسعار؟ كمان,follow_up,synthetic_augmented,validation
+بسرعة ممكن نشتغل على تعلم الإنجليزية؟ لو سمحت,out_of_scope,synthetic_augmented,validation
+يا ريت Search for أماكن رخيصة in القاهرة بسرعة,search_places,synthetic_augmented,validation
+محتاج درجة الحرارة في طنطا النهارده كام؟ لو تقدر,weather,synthetic_augmented,validation
+ممكن How can I reach شاطئ اللاجونا?؟,directions,synthetic_augmented,validation
+عايز Can you help with تلخيص كتاب? كمان,out_of_scope,synthetic_augmented,validation
+السلام عليكم يا إزي الدنيا يا مساعد,greeting,synthetic_augmented,validation
+عاوز Find ملاهي around Hurghada كده,search_places,synthetic_augmented,validation
+ممكن تفاصيل أكتر؟ لو سمحت,follow_up,synthetic_augmented,validation
+يعني ممكن مقارنة بينهم؟ لو سمحت,follow_up,synthetic_augmented,validation
+يا ريت عايز اقتراح لمكان أماكن فطار,recommend_places,synthetic_augmented,validation
+احنا عايزين Compare Grand Egyptian Museum vs Blue Hole,compare_places,synthetic_augmented,validation
+درجة الحرارة بكرة في Dahab,weather,synthetic_augmented,validation
+من فضلك إيه أحسن مكان أروحه في الغردقة؟؟,recommend_places,synthetic_augmented,validation
+بقولك احكيلي عن Bibliotheca Alexandrina؟,place_info,synthetic_augmented,validation
+يا ريت رتبلي خروجة في بورسعيد من الصبح لليل من فضلك,trip_planning,synthetic_augmented,validation
+يا ريت إيه الموجود في محمية رأس محمد؟ كده,place_info,synthetic_augmented,validation
+عايز الطريق لـ Old Market من Marsa Matrouh إيه؟,directions,synthetic_augmented,validation
+عايزين Activities in بورسعيد,activities,synthetic_augmented,validation
+أوكي، Is there another option? من فضلك,follow_up,synthetic_augmented,validation
+من فضلك أروح محمية رأس محمد بالمواصلات إزاي؟,directions,synthetic_augmented,validation
+مرحبا يا Can you help?,greeting,synthetic_augmented,validation
+احنا عايزين الجو عامل إيه في دهب؟ بالله عليك,weather,synthetic_augmented,validation
+بالمناسبة، والوقت المناسب؟ بقى,follow_up,synthetic_augmented,validation
+عايز Search for beaches in شرم الشيخ لو تقدر,search_places,synthetic_augmented,validation
+السلام عليكم يا عاملين إيه,greeting,synthetic_augmented,validation
+إيه اللي بعد كده؟,follow_up,synthetic_augmented,validation
+بقولك قارن بين خان الخليلي وBlue Hole,compare_places,synthetic_augmented,validation
+معلش، إيه كمان؟ كمان,follow_up,synthetic_augmented,validation
+Hello Hello,greeting,synthetic_augmented,validation
+عاوز عايز برنامج يشمل shopping malls في Alexandria,trip_planning,synthetic_augmented,validation
+بقولك معلومات عن برج القاهرة بالله عليك,place_info,synthetic_augmented,validation
+لو سمحت Things to do in Sharm El Sheikh من فضلك,activities,synthetic_augmented,validation
+طب إيه كمان؟,follow_up,synthetic_augmented,validation
+ممكن أختار شاطئ اللاجونا ولا Pyramids للخروجة؟ كده,compare_places,synthetic_augmented,validation
+عايز ألبس إيه لو رايح طنطا؟,weather,synthetic_augmented,validation
+محتاج أروح المتحف المصري بالمواصلات إزاي لو تقدر,directions,synthetic_augmented,validation
+محتاج رتبلي خروجة في مرسى مطروح من الصبح لليل كده,trip_planning,synthetic_augmented,validation
+يا ريت مش عارف أروح فين في Sharm El Sheikh، تنصحني بإيه؟ لو تقدر,recommend_places,synthetic_augmented,validation
+عايز نشاط مناسب لـ couple في مرسى مطروح,activities,synthetic_augmented,validation
+عاوز أنهي أحسن كورنيش الإسكندرية ولا Pyramids؟ كده,compare_places,synthetic_augmented,validation
+احنا عايزين إيه تفاصيل Pyramids؟ كده,place_info,synthetic_augmented,validation
+Hello عامل إيه؟,greeting,synthetic_augmented,validation
+لو سمحت عايز مقارنة تفصيلية بين المتحف الكبير وOld Market لو تقدر,compare_places,synthetic_augmented,validation
+نفسي Directions to Pyramids كده,directions,synthetic_augmented,validation
+هاتلي طريق الوصول لـ Grand Egyptian Museum من فضلك,directions,synthetic_augmented,validation
+بس طب لو الميزانية أقل؟ بقى,follow_up,synthetic_augmented,validation
+عايز أفكار مشروع تخرج,out_of_scope,synthetic_augmented,validation
+ممكن Show me family activities in Luxor لو تقدر,search_places,synthetic_augmented,validation
+عايز هل لازم أحجز قبل ما أروح وادي الريان؟ بالله عليك,booking,synthetic_augmented,validation
+محتاج عايز itinerary لـ Dahab لمدة يوم كده,trip_planning,synthetic_augmented,validation
+من فضلك اختارلي مكان حلو في القاهرة,recommend_places,synthetic_augmented,validation
+بقولك درجة الحرارة في أسوان النهارده كام؟ بسرعة,weather,synthetic_augmented,validation
+عايز ممكن تساعدني في حجز Pyramids؟ بسرعة,booking,synthetic_augmented,validation
+احنا عايزين فيه أماكن مجانية ناحية مرسى مطروح؟ بالله عليك,search_places,synthetic_augmented,validation
+ممكن خططلي رحلة a week في Marsa Matrouh بميزانية $200 لو تقدر,trip_planning,synthetic_augmented,validation
+احنا عايزين هاتلي shopping malls قريبة من Aswan,search_places,synthetic_augmented,validation
+احنا عايزين عايز حجز يوم weekend في Egyptian Museum لو تقدر,booking,synthetic_augmented,validation
+عاوز عايز اقتراح لمكان shopping malls لو تقدر,recommend_places,synthetic_augmented,validation
+عاوز دورلي على أماكن تصوير في Alexandria بسرعة,search_places,synthetic_augmented,validation
+بالمناسبة، طب ده بعيد؟ لو سمحت,follow_up,synthetic_augmented,validation
+هاي يا يا صباح الخير,greeting,synthetic_augmented,validation
+عايز هو Khan El Khalili يستاهل الزيارة؟,place_info,synthetic_augmented,validation
+احنا عايزين أفضل مكان للفسحة في Dahab إيه,recommend_places,synthetic_augmented,validation
+عايزين توقعات الجو في Aswan للأيام الجاية من فضلك,weather,synthetic_augmented,validation
+عايزين What is محمية رأس محمد like?,place_info,synthetic_augmented,validation
+يا ريت ساعدني أختار بين Cairo Tower وOld Market,compare_places,synthetic_augmented,validation
+عايزين نظملي فسحة في الغردقة لمدة 3 days من فضلك,trip_planning,synthetic_augmented,validation
+عايزين الجو عامل إيه في القاهرة؟ كده,weather,synthetic_augmented,validation
+Where should I go in المنصورة? بالله عليك,recommend_places,synthetic_augmented,validation
+عايز اعمل جدول زيارة لأماكن في الإسكندرية,trip_planning,synthetic_augmented,validation
+احنا عايزين Weather in بورسعيد من فضلك,weather,synthetic_augmented,validation
+إزاي أذاكر بتركيز؟,out_of_scope,synthetic_augmented,validation
+عايز أعرف أماكن cafes في الجيزة,search_places,synthetic_augmented,validation
+فيه رياح في طنطا؟؟,weather,synthetic_augmented,validation
+هل الجو مناسب للخروج في المنصورة؟,weather,synthetic_augmented,validation
+نفسي Book a table at Egyptian Museum,booking,synthetic_augmented,validation
+طب Can you clarify? بالله عليك,follow_up,synthetic_augmented,validation
+بسرعة عندي سؤال بخصوص إعداد قاعدة بيانات من فضلك,out_of_scope,synthetic_augmented,validation
+من فضلك محتاج أعرف طريقة الحجز في Cairo Tower,booking,synthetic_augmented,validation
+من فضلك نبذة عن Cairo Tower كده,place_info,synthetic_augmented,validation
+يا ريت محتاج شرح بسيط لـ اقتراح فيلم؟,out_of_scope,synthetic_augmented,validation
+عاوز Tell me about Al-Azhar Park من فضلك,place_info,synthetic_augmented,validation
+أماكن parks في Fayoum بالله عليك,search_places,synthetic_augmented,validation
+اكتبلي حاجة عن شرح الخوارزميات,out_of_scope,synthetic_augmented,validation
+عايزين اعمل برنامج سياحي في القاهرة لمدة one day بالله عليك,trip_planning,synthetic_augmented,validation
+عايز ممكن نتائج أماكن فطار في بورسعيد,search_places,synthetic_augmented,validation
+عايز عايز مساعدة في مشروع تخرج دلوقتي,out_of_scope,synthetic_augmented,validation
+احنا عايزين عايز reservation في برج القاهرة بسرعة,booking,synthetic_augmented,validation
+يا يا صباح الخير، عندي سؤال,greeting,synthetic_augmented,validation
+بقولك أنشطة ممتعة في الأقصر لو تقدر,activities,synthetic_augmented,validation
+لو سمحت عايز مكان يستاهل الزيارة في شرم الشيخ من فضلك,recommend_places,synthetic_augmented,validation
+عايزين هل الجو مناسب للخروج في الإسكندرية؟ من فضلك,weather,synthetic_augmented,validation
+يا مساء الورد، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+يا ريت هل ممكن حجز لـ لوحدي في السوق القديم؟ لو تقدر,booking,synthetic_augmented,validation
+ممكن قسملي أيام الرحلة في Dahab بالله عليك,trip_planning,synthetic_augmented,validation
+Recommend somewhere nice in Marsa Matrouh,recommend_places,synthetic_augmented,validation
+عايز هل Old Market مفتوح للزيارة؟,place_info,synthetic_augmented,validation
+محتاج هاتلي family activities قريبة من Alexandria لو تقدر,search_places,synthetic_augmented,validation
+محتاج عايز reservation في Karnak Temple,booking,synthetic_augmented,validation
+عايزين عايز reservation في Ras Mohammed,booking,synthetic_augmented,validation
+رتبلي يومين في Sharm El Sheikh مع أماكن أزورها؟,trip_planning,synthetic_augmented,validation
+نفسي عايز أحجز في وادي الريان كده,booking,synthetic_augmented,validation
+بقولك نبذة عن أهرامات الجيزة من فضلك,place_info,synthetic_augmented,validation
+احنا عايزين هل ممكن حجز لـ لوحدي في Grand Egyptian Museum؟ لو تقدر,booking,synthetic_augmented,validation
+نفسي وريني الطريق لـ Karnak Temple بالله عليك,directions,synthetic_augmented,validation
+عايزين Find historic sites around القاهرة؟,search_places,synthetic_augmented,validation
+طيب طب فيه اختيار تاني؟ طب؟,follow_up,synthetic_augmented,validation
+عاوز توقعات الجو في دهب للأيام الجاية,weather,synthetic_augmented,validation
+بقولك Tell me about برج القاهرة بسرعة,place_info,synthetic_augmented,validation
+بس What else?؟,follow_up,synthetic_augmented,validation
+عايز توقعات الجو في أسوان للأيام الجاية كده,weather,synthetic_augmented,validation
+نفسي Where are the مطاعم in طنطا?,search_places,synthetic_augmented,validation
+اعمل جدول زيارة لأماكن في Fayoum,trip_planning,synthetic_augmented,validation
+عاوز محتاج أعرف طريقة الحجز في شاطئ اللاجونا لو تقدر,booking,synthetic_augmented,validation
+Show me كافيهات in الأقصر من فضلك,search_places,synthetic_augmented,validation
+عايز Can you help with نصيحة في الشغل? دلوقتي,out_of_scope,synthetic_augmented,validation
+ممكن مين أنسب للعيلة: محمية رأس محمد ولا معبد الأقصر لو تقدر,compare_places,synthetic_augmented,validation
+ممكن ألبس إيه لو رايح Cairo؟ من فضلك,weather,synthetic_augmented,validation
+ممكن ممكن تفاصيل المكان وادي الريان بسرعة,place_info,synthetic_augmented,validation
+ساعدني في اشرحلي نصيحة في الشغل كمان,out_of_scope,synthetic_augmented,validation
+لو سمحت هل لازم أحجز قبل ما أروح كورنيش الإسكندرية؟ من فضلك,booking,synthetic_augmented,validation
+احنا عايزين What's the weather like in أسوان? بالله عليك,weather,synthetic_augmented,validation
+ممكن مين أجمل للزيارة محمية رأس محمد ولا Grand Egyptian Museum؟,compare_places,synthetic_augmented,validation
+طيب عايز اختيار مختلف، ممكن؟,follow_up,synthetic_augmented,validation
+لو سمحت توقعات الجو في أسوان للأيام الجاية لو تقدر,weather,synthetic_augmented,validation
+عايز رشحلي مكان حلو في بورسعيد لو تقدر,recommend_places,synthetic_augmented,validation
+نفسي مين أجمل للزيارة Pyramids ولا قلعة صلاح الدين؟,compare_places,synthetic_augmented,validation
+يا ريت عايز نشاط مناسب لـ لوحدي في Giza,activities,synthetic_augmented,validation
+بس هل فيه حاجة قريبة؟ لو سمحت,follow_up,synthetic_augmented,validation
+عاوز ممكن تفاصيل المكان Old Market,place_info,synthetic_augmented,validation
+يا ممكن نتكلم؟، عامل إيه؟,greeting,synthetic_augmented,validation
+محتاج الجو هيبقى حر ولا برد في الفيوم؟ من فضلك,weather,synthetic_augmented,validation
+عايزين نبذة عن Blue Hole بسرعة,place_info,synthetic_augmented,validation
+سؤال: اكتبلي حاجة عن اقتراح فيلم دلوقتي,out_of_scope,synthetic_augmented,validation
+من فضلك What's special about Karnak Temple?,place_info,synthetic_augmented,validation
+لو سمحت Compare Khan El Khalili vs برج القاهرة من فضلك,compare_places,synthetic_augmented,validation
+لو سمحت How do I get to Cairo Tower from Marsa Matrouh? بسرعة,directions,synthetic_augmented,validation
+من فضلك الطريق لـ معبد الأقصر من Marsa Matrouh إيه؟ بسرعة,directions,synthetic_augmented,validation
+محتاج عايز أعرف مميزات مكتبة الإسكندرية لو تقدر,place_info,synthetic_augmented,validation
+صباح الخير يا ممكن أسأل سؤال؟!,greeting,synthetic_augmented,validation
+ممكن المكان بعيد عن اسكندرية,directions,synthetic_augmented,validation
+نفسي عايز اقتراح لمكان parks كده,recommend_places,synthetic_augmented,validation
+بسرعة عندي سؤال بخصوص شراء لابتوب بالله عليك,out_of_scope,synthetic_augmented,validation
+يا ريت حجز لعدد friends في محمية رأس محمد لو تقدر,booking,synthetic_augmented,validation
+Can I reserve at أهرامات الجيزة?,booking,synthetic_augmented,validation
+درجة الحرارة في اسكندرية النهارده كام؟,weather,synthetic_augmented,validation
+بقولك What's special about Al-Azhar Park? من فضلك,place_info,synthetic_augmented,validation
+من فضلك عايز تجربة مختلفة في Giza بسرعة,activities,synthetic_augmented,validation
+يا إزيك,greeting,synthetic_augmented,validation
+يا ريت Can I reserve at Blue Hole? من فضلك,booking,synthetic_augmented,validation
+احنا عايزين Plan my vacation in Fayoum كده,trip_planning,synthetic_augmented,validation
+دورلي على أماكن تصوير في Hurghada بالله عليك,search_places,synthetic_augmented,validation
+عايز ممكن نتائج أماكن للعائلات في أسوان؟ كده,search_places,synthetic_augmented,validation
+سؤال: محتاج شرح بسيط لـ إعداد سيرة ذاتية لو سمحت,out_of_scope,synthetic_augmented,validation
+أهلًا يا مساعد,greeting,synthetic_augmented,validation
+عايز إيه أسهل وسيلة أروح بيها السوق القديم؟؟,directions,synthetic_augmented,validation
+ممكن مين أنسب للعيلة: Pyramids ولا Bibliotheca Alexandrina؟,compare_places,synthetic_augmented,validation
+لو سمحت مين أنسب للعيلة: أهرامات الجيزة ولا معبد الأقصر؟ بالله عليك,compare_places,synthetic_augmented,validation
+لو سمحت Where should I go in المنصورة?؟,recommend_places,synthetic_augmented,validation
+يا ريت هل الجو مناسب للخروج في الجيزة؟ بالله عليك,weather,synthetic_augmented,validation
+يا ريت قارن بين Blue Hole وممشى أهل مصر,compare_places,synthetic_augmented,validation
+عايزين عايز أعرف أماكن family activities في Dahab كده,search_places,synthetic_augmented,validation
+لو سمحت أماكن historic sites في طنطا كده,search_places,synthetic_augmented,validation
+محتاج عايز نشاط مناسب لـ شخصين في بورسعيد من فضلك,activities,synthetic_augmented,validation
+عاوز What is مكتبة الإسكندرية like? بسرعة,place_info,synthetic_augmented,validation
+فيه مطر في بورسعيد؟ لو تقدر,weather,synthetic_augmented,validation
+محتاج ساعدني أظبط سفرية لـ الفيوم وميزانيتي 7000 جنيه لو تقدر,trip_planning,synthetic_augmented,validation
+What's special about قلعة صلاح الدين? من فضلك,place_info,synthetic_augmented,validation
+بالمناسبة، طب لو الميزانية أقل؟؟,follow_up,synthetic_augmented,validation
+محتاج Where should I go in مرسى مطروح? لو تقدر,recommend_places,synthetic_augmented,validation
+ممكن أوصل إزاي لـ Ras Mohammed؟ من فضلك,directions,synthetic_augmented,validation
+هل لازم أحجز قبل ما أروح معبد الكرنك؟ بالله عليك,booking,synthetic_augmented,validation
+عايز ترشيح لمكان في اسكندرية بالله عليك,recommend_places,synthetic_augmented,validation
+محتاج What's special about برج القاهرة?,place_info,synthetic_augmented,validation
+طب طب فيه اختيار تاني؟,follow_up,synthetic_augmented,validation
+عاوز فيه مغامرات في بورسعيد؟؟,activities,synthetic_augmented,validation
+بقولك وريني الطريق لـ Karnak Temple,directions,synthetic_augmented,validation
+ممكن إيه تفاصيل مكتبة الإسكندرية؟ لو تقدر,place_info,synthetic_augmented,validation
+عاوز أركب إيه عشان أروح Blue Hole؟؟,directions,synthetic_augmented,validation
+خططلي رحلة 2 days في Giza بميزانية 3000 جنيه بسرعة,trip_planning,synthetic_augmented,validation
+بالمناسبة، طب اشرحلي النقطة دي بالله عليك,follow_up,synthetic_augmented,validation
+هل فيه حاجة قريبة؟، ممكن؟,follow_up,synthetic_augmented,validation
+احنا عايزين قارنلي المكانين من حيث السعر والزحمة كده,compare_places,synthetic_augmented,validation
+بقولك عايز مقارنة تفصيلية بين السوق القديم وGrand Egyptian Museum؟,compare_places,synthetic_augmented,validation
+عايزين قسملي أيام الرحلة في Hurghada من فضلك,trip_planning,synthetic_augmented,validation
+ممكن نبذة عن محمية رأس محمد كده,place_info,synthetic_augmented,validation
+لو سمحت ساعدني أعمل شرح محاضرة دلوقتي,out_of_scope,synthetic_augmented,validation
+بقولك عايز أتحرك لـ Egyptian Museum من أسوان بالله عليك,directions,synthetic_augmented,validation
+لو سمحت اعمل plan يوم بيوم في الغردقة كده,trip_planning,synthetic_augmented,validation
+عايزين محتار بين معبد الأقصر وLuxor Temple من فضلك,compare_places,synthetic_augmented,validation
+Hi مساء الفل!,greeting,synthetic_augmented,validation
+محتاج أوصل إزاي لـ Cairo Tower؟ بالله عليك,directions,synthetic_augmented,validation
+يا ريت Plan a weekend trip to مرسى مطروح with 1000 EGP لو تقدر,trip_planning,synthetic_augmented,validation
+من فضلك How can I book المتحف المصري? من فضلك,booking,synthetic_augmented,validation
+ممكن ساعدني أظبط سفرية لـ Fayoum وميزانيتي ميزانية متوسطة,trip_planning,synthetic_augmented,validation
+إيه أسهل وسيلة أروح بيها برج القاهرة؟؟,directions,synthetic_augmented,validation
+سؤال: محتاج شرح بسيط لـ شرح محاضرة؟,out_of_scope,synthetic_augmented,validation
+مين أجمل للزيارة Karnak Temple ولا Luxor Temple؟ لو تقدر,compare_places,synthetic_augmented,validation
+نفسي هل الطقس يسمح بفسحة في Fayoum؟؟,weather,synthetic_augmented,validation
+يا ريت احكيلي عن المتحف المصري بسرعة,place_info,synthetic_augmented,validation
+أوكي، تمام، بعد كده أعمل إيه؟، ممكن؟,follow_up,synthetic_augmented,validation
+عايز محتار أخرج فين بـ الأقصر لو تقدر,recommend_places,synthetic_augmented,validation
+احنا عايزين ابحث عن museums بمنطقة Cairo,search_places,synthetic_augmented,validation
+عايز رشحلي نشاط مطاعم في Giza؟,activities,synthetic_augmented,validation
+عايزين محتار أخرج فين بـ Sharm El Sheikh,recommend_places,synthetic_augmented,validation
+محتاج عايز أأكد حجز خان الخليلي كده,booking,synthetic_augmented,validation
+عايزين الجو الأسبوع ده في Cairo كده,weather,synthetic_augmented,validation
+يا ريت عايز أحجز في قلعة صلاح الدين,booking,synthetic_augmented,validation
+يا ريت Places for مطاعم seafood in اسكندرية؟,search_places,synthetic_augmented,validation
+بس قصدي الاختيار التاني؟,follow_up,synthetic_augmented,validation
+احنا عايزين محتار أخرج فين بـ مرسى مطروح بالله عليك,recommend_places,synthetic_augmented,validation
+تمام، والوقت المناسب؟؟,follow_up,synthetic_augmented,validation
+يا ريت محتار بين محمية رأس محمد وOld Market؟,compare_places,synthetic_augmented,validation
+لو سمحت أروح Grand Egyptian Museum بالمواصلات إزاي؟ بسرعة,directions,synthetic_augmented,validation
+بقولك عايز قائمة بـ مناطق أثرية في Aswan,search_places,synthetic_augmented,validation
+عاوز الجو الأسبوع ده في اسكندرية لو تقدر,weather,synthetic_augmented,validation
+عايزين قسملي أيام الرحلة في Sharm El Sheikh؟,trip_planning,synthetic_augmented,validation
+هاي يا ممكن نتكلم؟، عندي سؤال,greeting,synthetic_augmented,validation
+هاي يا Hello!,greeting,synthetic_augmented,validation
+مرحبا يا هاي!,greeting,synthetic_augmented,validation
+ممكن محتاج شرح بسيط لـ تعلم SQL من فضلك,out_of_scope,synthetic_augmented,validation
+Hello Hey، عامل إيه؟,greeting,synthetic_augmented,validation
+احنا عايزين اعمل مقارنة بين خان الخليلي وRas Mohammed,compare_places,synthetic_augmented,validation
+يا ريت ازاي اروح Grand Egyptian Museum بسرعة,directions,synthetic_augmented,validation
+ممكن عايز أتحرك لـ قلعة صلاح الدين من أسوان,directions,synthetic_augmented,validation
+ممكن ساعدني أختار بين Pyramids وLuxor Temple كده,compare_places,synthetic_augmented,validation
+لو سمحت ساعدني أعمل معرفة عاصمة دولة بالتفصيل,out_of_scope,synthetic_augmented,validation
+عايزين أنشطة ممتعة في بورسعيد بسرعة,activities,synthetic_augmented,validation
+من فضلك عايز reservation في ممشى أهل مصر,booking,synthetic_augmented,validation
+يعني What else? بقى,follow_up,synthetic_augmented,validation
+يا ريت Compare Pyramids vs Al-Azhar Park من فضلك,compare_places,synthetic_augmented,validation
+من فضلك Tell me about Karnak Temple بسرعة,place_info,synthetic_augmented,validation
+بقولك عايز مكان يستاهل الزيارة في Sharm El Sheikh بالله عليك,recommend_places,synthetic_augmented,validation
+احنا عايزين عايز ترشيح لمكان في Giza من فضلك,recommend_places,synthetic_augmented,validation
+طيب كمان What about another option?؟,follow_up,synthetic_augmented,validation
+لو سمحت محتار بين المتحف المصري والسوق القديم بالله عليك,compare_places,synthetic_augmented,validation
+بقولك قارن بين خان الخليلي وKhan El Khalili لو تقدر,compare_places,synthetic_augmented,validation
+من فضلك Show me أماكن مجانية in أسوان لو تقدر,search_places,synthetic_augmented,validation
+احنا عايزين مين أنسب للعيلة: معبد الكرنك ولا المتحف الكبير؟؟,compare_places,synthetic_augmented,validation
+يا ريت رشحلي نشاط أماكن فخمة في الجيزة,activities,synthetic_augmented,validation
+لو سمحت Search for parks in دهب لو تقدر,search_places,synthetic_augmented,validation
+عاوزين هل الطقس يسمح بفسحة في الجيزة؟,weather,synthetic_augmented,validation
+عايز عايز مقارنة تفصيلية بين محمية رأس محمد وPyramids بالله عليك,compare_places,synthetic_augmented,validation
+اعمللي خطة لـ تعلم التصميم بالتفصيل,out_of_scope,synthetic_augmented,validation
+احنا عايزين عايز مكان يستاهل الزيارة في بورسعيد,recommend_places,synthetic_augmented,validation
+لو سمحت اعمللي خطة لـ شرح الخوارزميات لو سمحت,out_of_scope,synthetic_augmented,validation
+احنا عايزين اعمل plan يوم بيوم في Hurghada من فضلك,trip_planning,synthetic_augmented,validation
+يا ريت أقرب historic sites في بورسعيد كده,search_places,synthetic_augmented,validation
+محتاج معلومات سياحية عن Karnak Temple بسرعة,place_info,synthetic_augmented,validation
+محتاج عايز directions لـ المتحف الكبير من فضلك,directions,synthetic_augmented,validation
+طيب لو معايا أطفال؟ بالله عليك,follow_up,synthetic_augmented,validation
+بس Tell me more,follow_up,synthetic_augmented,validation
+من فضلك Book a table at Karnak Temple,booking,synthetic_augmented,validation
+Hello السلام يا شات,greeting,synthetic_augmented,validation
+احنا عايزين هل ممكن حجز لـ friends في Bibliotheca Alexandrina؟,booking,synthetic_augmented,validation
+عايز هل الطقس يسمح بفسحة في شرم الشيخ؟؟,weather,synthetic_augmented,validation
+يا ريت Plan a نص يوم trip to الجيزة with 1000 جنيه كده,trip_planning,synthetic_augmented,validation
+عاوز أروح ممشى أهل مصر بالمواصلات إزاي بالله عليك,directions,synthetic_augmented,validation
+نفسي خططلي رحلة 2 days في بورسعيد بميزانية 1000 جنيه,trip_planning,synthetic_augmented,validation
+صباح الخير، عامل إيه؟,greeting,synthetic_augmented,validation
+يا ريت Can I reserve at Egyptian Museum? بسرعة,booking,synthetic_augmented,validation
+ممكن What can I do in Dahab? بسرعة,activities,synthetic_augmented,validation
+محتاج قارن بين قلعة صلاح الدين والسوق القديم لو تقدر,compare_places,synthetic_augmented,validation
+من فضلك Which one is more family friendly: مكتبة الإسكندرية or Luxor Temple? من فضلك,compare_places,synthetic_augmented,validation
+احنا عايزين هاتلي كافيهات قريبة من الفيوم كده,search_places,synthetic_augmented,validation
+عايزين إيه ممكن نعمله هناك غير زيارة الأماكن؟,activities,synthetic_augmented,validation
+عاوز الطريق لـ Al-Azhar Park من أسوان إيه؟ بسرعة,directions,synthetic_augmented,validation
+من فضلك ممكن تديني نصايح عن شرح محاضرة؟؟,out_of_scope,synthetic_augmented,validation
+محتاج عايز اقتراح لمكان أماكن تاريخية,recommend_places,synthetic_augmented,validation
+بقولك What's special about مكتبة الإسكندرية?,place_info,synthetic_augmented,validation
+عاوز Which one is more family friendly: Cairo Tower or Al-Azhar Park?؟,compare_places,synthetic_augmented,validation
+بقولك هل الطقس يسمح بفسحة في اسكندرية؟ لو تقدر,weather,synthetic_augmented,validation
+يا عاملين إيه، عندي سؤال,greeting,synthetic_augmented,validation
+السلام عليكم يا إزيك عامل إيه، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+عايز قسملي أيام الرحلة في Aswan,trip_planning,synthetic_augmented,validation
+عايزين عايز أعرف الطقس في Cairo كده,weather,synthetic_augmented,validation
+عاوز هاتلي museums قريبة من طنطا,search_places,synthetic_augmented,validation
+ممكن عايز ترشيح لمكان في الفيوم,recommend_places,synthetic_augmented,validation
+من فضلك What can I do in اسكندرية? بالله عليك,activities,synthetic_augmented,validation
+ممكن خط سير رحلة 3 days لـ Luxor لو تقدر,trip_planning,synthetic_augmented,validation
+Hi صباح الفل، عامل إيه؟,greeting,synthetic_augmented,validation
+مساء الخير يا محتاج مساعدة، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+بقولك أختار وادي الريان ولا خان الخليلي للخروجة؟ بالله عليك,compare_places,synthetic_augmented,validation
+نفسي ابحث عن كافيهات بمنطقة الغردقة لو تقدر,search_places,synthetic_augmented,validation
+طب كمل,follow_up,synthetic_augmented,validation
+يا ريت Weather in Aswan,weather,synthetic_augmented,validation
+بقولك الجو عامل إيه في المنصورة؟ من فضلك,weather,synthetic_augmented,validation
+عاوز عايز مقارنة تفصيلية بين قلعة صلاح الدين ووادي الريان من فضلك,compare_places,synthetic_augmented,validation
+How do I do شراء موبايل?؟,out_of_scope,synthetic_augmented,validation
+يا Good evening، عندي سؤال,greeting,synthetic_augmented,validation
+بقولك عايز اقتراح لمكان أماكن فخمة,recommend_places,synthetic_augmented,validation
+احنا عايزين مش عارف أروح فين في أسوان، تنصحني بإيه؟,recommend_places,synthetic_augmented,validation
+محتاج أوصل إزاي لـ معبد الكرنك بالله عليك,directions,synthetic_augmented,validation
+من فضلك فيه مناطق أثرية ناحية Alexandria؟؟,search_places,synthetic_augmented,validation
+صباح الخير يا Can you help?، عندي سؤال,greeting,synthetic_augmented,validation
+عاوز ابحث عن photography spots بمنطقة الفيوم من فضلك,search_places,synthetic_augmented,validation
+يا ريت عايز أعرف أكتر عن كتابة قصة لو سمحت,out_of_scope,synthetic_augmented,validation
+من فضلك أروح أهرامات الجيزة بالمواصلات إزاي؟ بسرعة,directions,synthetic_augmented,validation
+اعمل برنامج سياحي في Sharm El Sheikh لمدة 4 أيام بسرعة,trip_planning,synthetic_augmented,validation
+محتاج Compare معبد الكرنك vs قلعة صلاح الدين؟,compare_places,synthetic_augmented,validation
+يا ريت إيه الموجود في وادي الريان؟ لو تقدر,place_info,synthetic_augmented,validation
+من فضلك ساعدني أظبط سفرية لـ الجيزة وميزانيتي ميزانية مفتوحة,trip_planning,synthetic_augmented,validation
+السلام عليكم يا يا مرحب 😊,greeting,synthetic_augmented,validation
+نفسي هل لازم أحجز قبل ما أروح الأهرامات؟ كده,booking,synthetic_augmented,validation
+عاوز What can I do in المنصورة? كده,activities,synthetic_augmented,validation
+من فضلك معلومات سياحية عن أهرامات الجيزة بسرعة,place_info,synthetic_augmented,validation
+احنا عايزين هل الطقس يسمح بفسحة في Sharm El Sheikh؟,weather,synthetic_augmented,validation
+محتاج إيه ممكن نعمله هناك غير زيارة الأماكن؟ لو تقدر,activities,synthetic_augmented,validation
+ممكن توضيح بسيط؟,follow_up,synthetic_augmented,validation
+Hi there يا مساعد,greeting,synthetic_augmented,validation
+لو سمحت دورلي على أماكن للأطفال في القاهرة كده,search_places,synthetic_augmented,validation
+محتاج احكيلي عن Blue Hole بالله عليك,place_info,synthetic_augmented,validation
+من فضلك أنشطة ممتعة في طنطا بسرعة,activities,synthetic_augmented,validation
+بقولك أختار Cairo Tower ولا قلعة صلاح الدين للخروجة؟؟,compare_places,synthetic_augmented,validation
+مين أنسب للعيلة: محمية رأس محمد ولا المتحف الكبير؟ بالله عليك,compare_places,synthetic_augmented,validation
+عايز درجة الحرارة بكرة في الأقصر من فضلك,weather,synthetic_augmented,validation
+من فضلك عايز حجز يوم one day في قلعة صلاح الدين من فضلك,booking,synthetic_augmented,validation
+تمام، عايز أعرف أكتر طب؟,follow_up,synthetic_augmented,validation
+بقولك عايز أعرف مميزات Grand Egyptian Museum؟,place_info,synthetic_augmented,validation
+ممكن قارنلي المكانين من حيث السعر والزحمة بسرعة,compare_places,synthetic_augmented,validation
+عاوز عايز ترشيح لمكان في الأقصر من فضلك,recommend_places,synthetic_augmented,validation
+لو سمحت عندي سؤال بخصوص مشكلة في ويندوز,out_of_scope,synthetic_augmented,validation
+محتاج What can you tell me about اختيار شاشة? كمان,out_of_scope,synthetic_augmented,validation
+هيلو,greeting,synthetic_augmented,validation
+صباح الخير يا إزيك,greeting,synthetic_augmented,validation
+Recommend somewhere nice in بورسعيد,recommend_places,synthetic_augmented,validation
+عايز اقترح فعاليات في Fayoum لو تقدر,activities,synthetic_augmented,validation
+عايز تجربة مختلفة في Dahab,activities,synthetic_augmented,validation
+مساء الخير يا Can you help?,greeting,synthetic_augmented,validation
+عايز اقترح حاجة جديدة أجربها في Aswan لو تقدر,activities,synthetic_augmented,validation
+عايزين رشحلي مكان حلو في الفيوم لو تقدر,recommend_places,synthetic_augmented,validation
+احنا عايزين درجة الحرارة في أسوان النهارده كام؟,weather,synthetic_augmented,validation
+مساء الخير يا هاي، عامل إيه؟,greeting,synthetic_augmented,validation
+معلش، عايز تفاصيل عن الاختيار ده بقى,follow_up,synthetic_augmented,validation
+من فضلك What do you recommend in Alexandria? بالله عليك,recommend_places,synthetic_augmented,validation
+عايزين ابحث عن ملاهي بمنطقة Alexandria لو تقدر,search_places,synthetic_augmented,validation
+لو سمحت ممكن تديني نصايح عن حل مسائل رياضيات؟ بالتفصيل,out_of_scope,synthetic_augmented,validation
+لو سمحت ممكن تفاصيل المكان برج القاهرة,place_info,synthetic_augmented,validation
+عايز ممكن تديني نصايح عن مشكلة في ويندوز؟ بالتفصيل,out_of_scope,synthetic_augmented,validation
+من فضلك إيه أحسن مكان أروحه في Dahab؟ لو تقدر,recommend_places,synthetic_augmented,validation
+نفسي Book a table at Karnak Temple لو تقدر,booking,synthetic_augmented,validation
+يا ريت مين أنسب للعيلة: Al-Azhar Park ولا المتحف الكبير؟ لو تقدر,compare_places,synthetic_augmented,validation
+نفسي درجة الحرارة في شرم الشيخ النهارده كام؟,weather,synthetic_augmented,validation
+عايزين How can I book الأهرامات? من فضلك,booking,synthetic_augmented,validation
+يا ريت إجراءات الحجز في Bibliotheca Alexandrina إيه؟ كده,booking,synthetic_augmented,validation
+ممكن عايز تجربة مختلفة في طنطا من فضلك,activities,synthetic_augmented,validation
+عاوز رتبلي خروجة في Sharm El Sheikh من الصبح لليل لو تقدر,trip_planning,synthetic_augmented,validation
+عايز عايز أأكد حجز كورنيش الإسكندرية من فضلك,booking,synthetic_augmented,validation
+يا ريت Which one is more family friendly: المتحف الكبير or الأهرامات? لو تقدر,compare_places,synthetic_augmented,validation
+Hi إزيك عامل إيه يا مساعد,greeting,synthetic_augmented,validation
+بقولك What can I do in Fayoum? بسرعة,activities,synthetic_augmented,validation
+عاوز Plan my vacation in الإسكندرية,trip_planning,synthetic_augmented,validation
+محتاج إيه الأنشطة اللي أقدر أعملها في الأقصر؟,activities,synthetic_augmented,validation
+مساء الخير يا هلا، عندي سؤال,greeting,synthetic_augmented,validation
+من فضلك رشحلي نشاط مطاعم seafood في Aswan,activities,synthetic_augmented,validation
+عايزين اعمل plan يوم بيوم في Sharm El Sheikh من فضلك,trip_planning,synthetic_augmented,validation
+محتاج فيه حجز متاح لـ عيلة؟ بسرعة,booking,synthetic_augmented,validation
+عايز Can you help with حل مسائل رياضيات?,out_of_scope,synthetic_augmented,validation
+لو سمحت عايز نشاط مناسب لـ 3 أفراد في Giza بالله عليك,activities,synthetic_augmented,validation
+هاي يا يا مرحب، عامل إيه؟,greeting,synthetic_augmented,validation
+يا ريت Search for مناطق أثرية in أسوان كده,search_places,synthetic_augmented,validation
+عايز أبدأ,greeting,synthetic_augmented,validation
+بس عايز اقتراح تاني,follow_up,synthetic_augmented,validation
+لو سمحت عايز مقارنة تفصيلية بين Khan El Khalili وأهرامات الجيزة كده,compare_places,synthetic_augmented,validation
+محتاج How can I book Bibliotheca Alexandrina? بالله عليك,booking,synthetic_augmented,validation
+عايزين قسملي أيام الرحلة في الجيزة,trip_planning,synthetic_augmented,validation
+هاي يا موجود؟!,greeting,synthetic_augmented,validation
+مرحبا يا مساء النور؟,greeting,synthetic_augmented,validation
+Hi هيلو، عامل إيه؟,greeting,synthetic_augmented,validation
+طيب كمان What about another option? من فضلك,follow_up,synthetic_augmented,validation
+أهلا يا يا مساعد!,greeting,synthetic_augmented,validation
+لو سمحت ممكن نتائج beaches في Dahab؟ من فضلك,search_places,synthetic_augmented,validation
+يا ريت Show me cafes in الأقصر,search_places,synthetic_augmented,validation
+معلش، طيب عندك اقتراح إضافي؟ طب؟,follow_up,synthetic_augmented,validation
+من فضلك عايز أأكد حجز Pyramids كده,booking,synthetic_augmented,validation
+ممكن اقترح فعاليات في Alexandria من فضلك,activities,synthetic_augmented,validation
+محتاج Can you help with مشروع تخرج? لو سمحت,out_of_scope,synthetic_augmented,validation
+بسرعة Can you help with معلومات تاريخية? من فضلك,out_of_scope,synthetic_augmented,validation
+لو سمحت ساعدني أختار بين المتحف المصري وخان الخليلي كده,compare_places,synthetic_augmented,validation
+أهلا يا Ready? يا شات,greeting,synthetic_augmented,validation
+عايز Search for cafes in Giza,search_places,synthetic_augmented,validation
+معلش، Can you clarify?؟,follow_up,synthetic_augmented,validation
+رشحلي خروجة في الفيوم لو تقدر,recommend_places,synthetic_augmented,validation
+محتاج فيه مغامرات في Hurghada؟,activities,synthetic_augmented,validation
+لو سمحت عايز حاجات تتعمل في دهب,activities,synthetic_augmented,validation
+ممكن عايز أأكد حجز Blue Hole بسرعة,booking,synthetic_augmented,validation
+هاي يا ممكن نتكلم؟!,greeting,synthetic_augmented,validation
+ممكن ممكن نتائج nightlife في شرم الشيخ؟ لو تقدر,search_places,synthetic_augmented,validation
+لو سمحت Recommend somewhere nice in دهب بالله عليك,recommend_places,synthetic_augmented,validation
+محتاج رتبلي خروجة في الإسكندرية من الصبح لليل لو تقدر,trip_planning,synthetic_augmented,validation
+عايزين عايز قائمة بـ أماكن رخيصة في بورسعيد لو تقدر,search_places,synthetic_augmented,validation
+عاوز How can I book الأهرامات? لو تقدر,booking,synthetic_augmented,validation
+طيب طيب لو الجو حر؟,follow_up,synthetic_augmented,validation
+عاوز الطريق لـ وادي الريان من أسوان إيه؟,directions,synthetic_augmented,validation
+Hello أهلاً وسهلاً؟,greeting,synthetic_augmented,validation
+فيه مغامرات في الأقصر؟ كده,activities,synthetic_augmented,validation
+عايز رشحلي مصادر لـ أخبار التكنولوجيا لو سمحت,out_of_scope,synthetic_augmented,validation
+محتاج نظملي فسحة في Fayoum لمدة نص يوم كده,trip_planning,synthetic_augmented,validation
+بقولك مش عارف أروح فين في Cairo، تنصحني بإيه؟ من فضلك,recommend_places,synthetic_augmented,validation
+يا ريت عايز مكان يستاهل الزيارة في Marsa Matrouh بسرعة,recommend_places,synthetic_augmented,validation
+ممكن فيه مطر في Cairo؟ بالله عليك,weather,synthetic_augmented,validation
+عايز What's special about المتحف المصري?,place_info,synthetic_augmented,validation
+Book a table at السوق القديم من فضلك,booking,synthetic_augmented,validation
+من فضلك عايز نشاط مناسب لـ عيلة في شرم الشيخ من فضلك,activities,synthetic_augmented,validation
+من فضلك عايز أعرف أماكن شاطئ في Dahab بالله عليك,search_places,synthetic_augmented,validation
+عايز reservation في السوق القديم؟,booking,synthetic_augmented,validation
+عايز مساعدة في حساب النسبة المئوية بالتفصيل,out_of_scope,synthetic_augmented,validation
+لو سمحت Weather in الفيوم كده,weather,synthetic_augmented,validation
+عاوز How can I book Ras Mohammed? بسرعة,booking,synthetic_augmented,validation
+بس Tell me more من فضلك,follow_up,synthetic_augmented,validation
+اشرحلي الشبكات,out_of_scope,synthetic_augmented,validation
+طب ممكن مقارنة بينهم؟، ممكن؟,follow_up,synthetic_augmented,validation
+من فضلك فيه حجز متاح لـ two people؟ بسرعة,booking,synthetic_augmented,validation
+معلش، مش فاهم، وضح من فضلك,follow_up,synthetic_augmented,validation
+عايزين ساعدني أظبط سفرية لـ بورسعيد وميزانيتي 2500 EGP كده,trip_planning,synthetic_augmented,validation
+بقولك عايز مقارنة تفصيلية بين Cairo Tower والمتحف المصري بسرعة,compare_places,synthetic_augmented,validation
+بس كمل بالله عليك,follow_up,synthetic_augmented,validation
+احنا عايزين مش عارف أروح فين في Marsa Matrouh، تنصحني بإيه؟؟,recommend_places,synthetic_augmented,validation
+احنا عايزين عايز directions لـ المتحف الكبير بالله عليك,directions,synthetic_augmented,validation
+بقولك هاتلي كافيهات قريبة من المنصورة,search_places,synthetic_augmented,validation
+ممكن Search for أماكن فطار in القاهرة,search_places,synthetic_augmented,validation
+محتاج عايز حاجات تتعمل في Hurghada,activities,synthetic_augmented,validation
+أهلا يا Welcome، عندي سؤال,greeting,synthetic_augmented,validation
+احنا عايزين فيه حجز متاح لـ لوحدي؟ كده,booking,synthetic_augmented,validation
+Tell me more طب؟,follow_up,synthetic_augmented,validation
+احنا عايزين إيه الفرق بين Egyptian Museum وPyramids؟ بسرعة,compare_places,synthetic_augmented,validation
+عايز مين أجمل للزيارة السوق القديم ولا ممشى أهل مصر؟ لو تقدر,compare_places,synthetic_augmented,validation
+احنا عايزين عايز directions لـ Bibliotheca Alexandrina كده,directions,synthetic_augmented,validation
+معلش، ممكن أسمع البدائل؟ بقى,follow_up,synthetic_augmented,validation
+بقولك هل الجو مناسب للشاطئ في Dahab؟ من فضلك,weather,synthetic_augmented,validation
+ممكن مش عارف أروح فين في المنصورة، تنصحني بإيه؟,recommend_places,synthetic_augmented,validation
+احنا عايزين Activities in الإسكندرية بسرعة,activities,synthetic_augmented,validation
+يا ريت أوصل إزاي لـ الأهرامات؟ لو تقدر,directions,synthetic_augmented,validation
+من فضلك Show me أماكن للأطفال in الأقصر,search_places,synthetic_augmented,validation
+نفسي عايز directions لـ معبد الكرنك,directions,synthetic_augmented,validation
+بقولك أركب إيه عشان أروح قلعة صلاح الدين؟ بالله عليك,directions,synthetic_augmented,validation
+طيب What about another option?,follow_up,synthetic_augmented,validation
+بقولك هل الجو مناسب للشاطئ في الجيزة؟؟,weather,synthetic_augmented,validation
+عايز Where are the أماكن فطار in الفيوم? كده,search_places,synthetic_augmented,validation
+رشحلي خروجة في طنطا من فضلك,recommend_places,synthetic_augmented,validation
+محتاج هل الطقس يسمح بفسحة في الفيوم؟ بسرعة,weather,synthetic_augmented,validation
+بقولك المكان بعيد عن Alexandria؟ كده,directions,synthetic_augmented,validation
+عايزين وريني الطريق لـ السوق القديم؟,directions,synthetic_augmented,validation
+بقولك Activities in الفيوم,activities,synthetic_augmented,validation
+عاوز Plan a 4 أيام trip to الغردقة with 500 EGP لو تقدر,trip_planning,synthetic_augmented,validation
+لو سمحت اشرحلي كتابة إيميل لو سمحت,out_of_scope,synthetic_augmented,validation
+ممكن عايز directions لـ Cairo Tower بسرعة,directions,synthetic_augmented,validation
+ممكن عايز itinerary لـ الإسكندرية لمدة نص يوم كده,trip_planning,synthetic_augmented,validation
+عاوز اقترح حاجة جديدة أجربها في الجيزة من فضلك,activities,synthetic_augmented,validation
+يعني تمام، بعد كده أعمل إيه؟,follow_up,synthetic_augmented,validation
+Hello تحياتي 😊,greeting,synthetic_augmented,validation
+احنا عايزين نبذة عن Al-Azhar Park بالله عليك,place_info,synthetic_augmented,validation
+يا ريت خط سير رحلة يومين لـ القاهرة بالله عليك,trip_planning,synthetic_augmented,validation
+يا ريت ابحث عن أماكن رخيصة بمنطقة بورسعيد لو تقدر,search_places,synthetic_augmented,validation
+عايز Plan my vacation in Sharm El Sheikh بالله عليك,trip_planning,synthetic_augmented,validation
+بقولك عايز أحجز في شاطئ اللاجونا لو تقدر,booking,synthetic_augmented,validation
+احنا عايزين فيه رياح في دهب؟ كده,weather,synthetic_augmented,validation
+عايزين درجة الحرارة بكرة في الجيزة لو تقدر,weather,synthetic_augmented,validation
+عايزين How can I book Egyptian Museum?,booking,synthetic_augmented,validation
+لو سمحت أماكن cafes في الأقصر بسرعة,search_places,synthetic_augmented,validation
+عايزين فين ألاقي أماكن مجانية في المنصورة من فضلك,search_places,synthetic_augmented,validation
+عايزين What is خان الخليلي like? بالله عليك,place_info,synthetic_augmented,validation
+عايزين Build an itinerary for Alexandria كده,trip_planning,synthetic_augmented,validation
+بقولك الجو الأسبوع ده في Luxor بسرعة,weather,synthetic_augmented,validation
+مساء الخير يا يا هلا,greeting,synthetic_augmented,validation
+نفسي أماكن parks في Marsa Matrouh,search_places,synthetic_augmented,validation
+عايز Activities in بورسعيد بالله عليك,activities,synthetic_augmented,validation
+لو سمحت محتار أخرج فين بـ أسوان لو تقدر,recommend_places,synthetic_augmented,validation
+يا ريت أنشطة ممتعة في أسوان كده,activities,synthetic_augmented,validation
+What is Egyptian Museum like?,place_info,synthetic_augmented,validation
+السلام عليكم يا أهلاً وسهلاً يا شات,greeting,synthetic_augmented,validation
+نفسي عايز directions لـ Bibliotheca Alexandrina بالله عليك,directions,synthetic_augmented,validation
+بقولك إيه الفعاليات الموجودة في شرم الشيخ؟ بالله عليك,activities,synthetic_augmented,validation
+نفسي أفضل مكان للفسحة في الغردقة إيه؟ بالله عليك,recommend_places,synthetic_augmented,validation
+لو سمحت قسملي أيام الرحلة في مرسى مطروح,trip_planning,synthetic_augmented,validation
+معلش، ممكن مقارنة بينهم؟,follow_up,synthetic_augmented,validation
+عايزين اقترح عليا مكان مناسب,recommend_places,synthetic_augmented,validation
+من فضلك إجراءات الحجز في Old Market إيه؟ بسرعة,booking,synthetic_augmented,validation
+بقولك إيه ممكن نعمله هناك غير زيارة الأماكن؟؟,activities,synthetic_augmented,validation
+ممكن اقترح فعاليات في دهب؟,activities,synthetic_augmented,validation
+نفسي رشحلي مكاان حلو في الفيوم بسرعة,recommend_places,synthetic_augmented,validation
+عاوز اقترح فعاليات في Fayoum لو تقدر,activities,synthetic_augmented,validation
+يا ريت نظملي فسحة في Sharm El Sheikh لمدة يوم كده,trip_planning,synthetic_augmented,validation
+ممكن Places for beaches in Fayoum,search_places,synthetic_augmented,validation
+عاوز فيه أماكن فطار ناحية Dahab؟؟,search_places,synthetic_augmented,validation
+بالمناسبة، وضحلي أكتر,follow_up,synthetic_augmented,validation
+ممكن تساعدني في حجز المتحف الكبير؟ من فضلك,booking,synthetic_augmented,validation
+Hi إزيك، عندي سؤال,greeting,synthetic_augmented,validation
+من فضلك رتبلي يومين في بورسعيد مع أماكن أزورها من فضلك,trip_planning,synthetic_augmented,validation
+محتاج عايز مساعدة في سعر الدولار دلوقتي,out_of_scope,synthetic_augmented,validation
+احنا عايزين عايز directions لـ Grand Egyptian Museum,directions,synthetic_augmented,validation
+عايز اقترح حاجة جديدة أجربها في Fayoum بسرعة,activities,synthetic_augmented,validation
+احنا عايزين عايز أعرف مميزات شاطئ اللاجونا كده,place_info,synthetic_augmented,validation
+مرحبا يا تحية طيبة!,greeting,synthetic_augmented,validation
+لو سمحت أركب إيه عشان أروح Old Market؟ بالله عليك,directions,synthetic_augmented,validation
+ممكن نظملي فسحة في الأقصر لمدة يوم,trip_planning,synthetic_augmented,validation
+محتاج What's special about Old Market?,place_info,synthetic_augmented,validation
+بسرعة اشرحلي تصحيح كود دلوقتي,out_of_scope,synthetic_augmented,validation
+يا ممكن أسأل سؤال؟، عامل إيه؟,greeting,synthetic_augmented,validation
+يا ريت خط سير رحلة يومين لـ Marsa Matrouh لو تقدر,trip_planning,synthetic_augmented,validation
+لو سمحت رشحلي خروجة في دهب كده,recommend_places,synthetic_augmented,validation
+احنا عايزين Compare خان الخليلي vs المتحف الكبير بسرعة,compare_places,synthetic_augmented,validation
+Hello محتاج مساعدة، عندي سؤال,greeting,synthetic_augmented,validation
+ممكن إيه تفاصيل معبد الكرنك من فضلك,place_info,synthetic_augmented,validation
+عايزين فيه مطر في Aswan؟ كده,weather,synthetic_augmented,validation
+عاوز عايز حجز يوم 2 days في Luxor Temple؟,booking,synthetic_augmented,validation
+يا ريت What do you recommend in أسوان?؟,recommend_places,synthetic_augmented,validation
+عايز What is Ras Mohammed like? بسرعة,place_info,synthetic_augmented,validation
+من فضلك What do you recommend in Alexandria?,recommend_places,synthetic_augmented,validation
+تمام، وضحلي أكتر لو سمحت,follow_up,synthetic_augmented,validation
+نفسي هاتلي طريق الوصول لـ معبد الأقصر كده,directions,synthetic_augmented,validation
+عاوز المكان بعيد عن Marsa Matrouh؟,directions,synthetic_augmented,validation
+لو سمحت How can I book برج القاهرة? لو تقدر,booking,synthetic_augmented,validation
+Hello يا هلا يا مساعد,greeting,synthetic_augmented,validation
+عايزين عايز تجربة مختلفة في Sharm El Sheikh,activities,synthetic_augmented,validation
+لو سمحت فيه أنشطة للأطفال في القاهرة؟؟,activities,synthetic_augmented,validation
+ممكن عايز أعرف مميزات شاطئ اللاجونا,place_info,synthetic_augmented,validation
+أهلا يا ممكن نتكلم؟، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+من فضلك Things to do in دهب بسرعة,activities,synthetic_augmented,validation
+عايز Weather in دهب لو تقدر,weather,synthetic_augmented,validation
+بقولك نبذة عن Pyramids بسرعة,place_info,synthetic_augmented,validation
+عاوز خط سير رحلة أسبوع لـ Fayoum لو تقدر,trip_planning,synthetic_augmented,validation
+من فضلك ممكن تديني نصايح عن اقتراح فيلم؟ بالله عليك,out_of_scope,synthetic_augmented,validation
+محتاج إجراءات الحجز في خان الخليلي إيه؟ من فضلك,booking,synthetic_augmented,validation
+احنا عايزين فيه مطر في الغردقة؟,weather,synthetic_augmented,validation
+محتاج اقترح فعاليات في Aswan بالله عليك,activities,synthetic_augmented,validation
+How do I get to Old Market from أسوان? لو تقدر,directions,synthetic_augmented,validation
+من فضلك إيه الفعاليات الموجودة في الإسكندرية بسرعة,activities,synthetic_augmented,validation
+How do I fix my Windows PC?,out_of_scope,synthetic_augmented,validation
+ساعدني في رشحلي مصادر لـ كتابة إعلان بالله عليك,out_of_scope,synthetic_augmented,validation
+عايز اقترح عليا مكان مناسب لو تقدر,recommend_places,synthetic_augmented,validation
+نفسي Directions to Al-Azhar Park,directions,synthetic_augmented,validation
+ممكن ألبس إيه لو رايح أسوان؟؟,weather,synthetic_augmented,validation
+عاوز توقعات الجو في Aswan للأيام الجاية بالله عليك,weather,synthetic_augmented,validation
+يا ريت محتار أخرج فين بـ Aswan,recommend_places,synthetic_augmented,validation
+عايزين رشحلي خروجة في دهب لو تقدر,recommend_places,synthetic_augmented,validation
+يا ريت اختارلي مكان حلو في Alexandria؟,recommend_places,synthetic_augmented,validation
+عايز أفضل طريقة لـ إصلاح الكمبيوتر إيه؟ دلوقتي,out_of_scope,synthetic_augmented,validation
+بس طب اشرحلي النقطة دي كمان,follow_up,synthetic_augmented,validation
+يا ريت هل الطقس يسمح بفسحة في Giza كده,weather,synthetic_augmented,validation
+هاي يا هيلو 😊,greeting,synthetic_augmented,validation
+نفسي عايز حجز يوم weekend في Al-Azhar Park؟,booking,synthetic_augmented,validation
+بقولك رشحلي نشاط museums في المنصورة لو تقدر,activities,synthetic_augmented,validation
+يا ريت رتبلي يومين في Sharm El Sheikh مع أماكن أزورها بسرعة,trip_planning,synthetic_augmented,validation
+بقولك قارن المسافة والتكلفة بين Luxor Temple وEgyptian Museum لو تقدر,compare_places,synthetic_augmented,validation
+محتاج شرح بسيط لـ شرح محاضرة؟,out_of_scope,synthetic_augmented,validation
+يا هلا والله، عامل إيه؟,greeting,synthetic_augmented,validation
+What is أهرامات الجيزة like? كده,place_info,synthetic_augmented,validation
+ممكن عايز حاجات تتعمل في Hurghada بسرعة,activities,synthetic_augmented,validation
+احنا عايزين إجراءات الحجز في مكتبة الإسكندرية إيه؟؟,booking,synthetic_augmented,validation
+من فضلك عايز itinerary لـ Marsa Matrouh لمدة 2 days من فضلك,trip_planning,synthetic_augmented,validation
+بسرعة ممكن نشتغل على وصفة طبخ؟ كمان,out_of_scope,synthetic_augmented,validation
+ممكن نبذة عن الأهرامات بسرعة,place_info,synthetic_augmented,validation
+يا ريت خط سير رحلة 5 أيام لـ اسكندرية؟,trip_planning,synthetic_augmented,validation
+عايز Directions to المتحف المصري كده,directions,synthetic_augmented,validation
+محتاج عايز قائمة بـ مطاعم في الفيوم,search_places,synthetic_augmented,validation
+عايز أتعلم إنجليزي,out_of_scope,synthetic_augmented,validation
+لو سمحت محتاج أعرف طريقة الحجز في معبد الكرنك بسرعة,booking,synthetic_augmented,validation
+عايزين هل الجو مناسب للخروج في الجيزة؟,weather,synthetic_augmented,validation
+سؤال: اشرحلي اختيار شاشة كمان,out_of_scope,synthetic_augmented,validation
+يا ريت Where are the ملاهي in الجيزة? بسرعة,search_places,synthetic_augmented,validation
+عايز فيه رياح في Fayoum؟,weather,synthetic_augmented,validation
+عايز Book a table at معبد الأقصر بسرعة,booking,synthetic_augmented,validation
+محتاج فيه مطر في Cairo؟ بالله عليك,weather,synthetic_augmented,validation
+طيب كمان طب ممكن حاجة أبسط؟، ممكن؟,follow_up,synthetic_augmented,validation
+بس ممكن توضيح بسيط؟ من فضلك,follow_up,synthetic_augmented,validation
+عايز طريق أهرامات الجيزة من هنا كده,directions,synthetic_augmented,validation
+احنا عايزين Places for أماكن مجانية in Luxor؟,search_places,synthetic_augmented,validation
+نفسي قارن المسافة والتكلفة بين Old Market وKarnak Temple كده,compare_places,synthetic_augmented,validation
+Tell me about المتحف الكبير من فضلك,place_info,synthetic_augmented,validation
+عاوز حجز لعدد لوحدي في Ras Mohammed,booking,synthetic_augmented,validation
+عاوز How do I get to Luxor Temple from Aswan? كده,directions,synthetic_augmented,validation
+عاوز What's special about المتحف المصري? بالله عليك,place_info,synthetic_augmented,validation
+مرحبا يا السلام عليكم ورحمة الله، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+يا ريت Can I reserve at السوق القديم? كده,booking,synthetic_augmented,validation
+بقولك فيه مطر في القاهرة؟ من فضلك,weather,synthetic_augmented,validation
+لو سمحت محتار بين Luxor Temple وOld Market بسرعة,compare_places,synthetic_augmented,validation
+طيب كمان طب ده مناسب للعيلة؟ بقى,follow_up,synthetic_augmented,validation
+خططلي رحلة one day في القاهرة بميزانية $100,trip_planning,synthetic_augmented,validation
+عايز How can I reach المتحف الكبير? بسرعة,directions,synthetic_augmented,validation
+ممكن أفضل مكان للفسحة في مرسى مطروح إيه؟ بسرعة,recommend_places,synthetic_augmented,validation
+احنا عايزين عايز directions لـ Old Market كده,directions,synthetic_augmented,validation
+محتاج اعمل جدول زيارة لأماكن في الإسكندرية كده,trip_planning,synthetic_augmented,validation
+لو سمحت Where are the شاطئ in شرم الشيخ?,search_places,synthetic_augmented,validation
+Welcome,greeting,synthetic_augmented,validation
+احنا عايزين What's special about Grand Egyptian Museum? كده,place_info,synthetic_augmented,validation
+السلام عليكم يا صباح الفل، عندي سؤال,greeting,synthetic_augmented,validation
+لو سمحت فيه مغامرات في Marsa Matrouh؟,activities,synthetic_augmented,validation
+يا ريت درجة الحرارة بكرة في Sharm El Sheikh من فضلك,weather,synthetic_augmented,validation
+محتاج Can I reserve at برج القاهرة?؟,booking,synthetic_augmented,validation
+لو سمحت Directions to Ras Mohammed,directions,synthetic_augmented,validation
+عاوز أقرب historic sites في Fayoum من فضلك,search_places,synthetic_augmented,validation
+السلام عليكم يا أهلا، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+احنا عايزين دورلي على مطاعم في Marsa Matrouh كده,search_places,synthetic_augmented,validation
+بقولك محتار بين Old Market وRas Mohammed؟,compare_places,synthetic_augmented,validation
+نفسي إيه أحسن مكان أروحه في Luxor؟ بسرعة,recommend_places,synthetic_augmented,validation
+طب ممكن توضح أكتر؟ بقى,follow_up,synthetic_augmented,validation
+محتاج عايز مكان يستاهل الزيارة في Cairo؟,recommend_places,synthetic_augmented,validation
+إيه ممكن نعمله هناك غير زيارة الأماكن؟,activities,synthetic_augmented,validation
+من فضلك قارن بين Grand Egyptian Museum وشاطئ اللاجونا بسرعة,compare_places,synthetic_augmented,validation
+ممكن Where should I go in طنطا? لو تقدر,recommend_places,synthetic_augmented,validation
+يا ريت الطريق لـ Egyptian Museum من Aswan إيه؟ لو تقدر,directions,synthetic_augmented,validation
+نفسي أوصل إزاي لـ Old Market؟ بالله عليك,directions,synthetic_augmented,validation
+بقولك Things to do in Giza لو تقدر,activities,synthetic_augmented,validation
+طيب عايز تفاصيل عن الاختيار ده بالله عليك,follow_up,synthetic_augmented,validation
+لو سمحت عندي سؤال بخصوص أخبار التكنولوجيا لو سمحت,out_of_scope,synthetic_augmented,validation
+أوكي، Tell me more طب؟,follow_up,synthetic_augmented,validation
+عايز Recommend somewhere nice in Marsa Matrouh بسرعة,recommend_places,synthetic_augmented,validation
+احنا عايزين هل الجو مناسب للخروج في Cairo؟؟,weather,synthetic_augmented,validation
+بقولك إيه الفعاليات الموجودة في الغردقة من فضلك,activities,synthetic_augmented,validation
+هاي يا مساء الورد؟,greeting,synthetic_augmented,validation
+يا ريت What do you recommend in شرم الشيخ? لو تقدر,recommend_places,synthetic_augmented,validation
+طب تمام، إيه الخطوة الجاية؟ بقى,follow_up,synthetic_augmented,validation
+نفسي عايز أعرف أماكن أماكن مجانية في بورسعيد,search_places,synthetic_augmented,validation
+عايز ممكن تديني نصايح عن معرفة عاصمة دولة؟ بالله عليك,out_of_scope,synthetic_augmented,validation
+هل لازم أحجز قبل ما أروح كورنيش الإسكندرية؟ لو تقدر,booking,synthetic_augmented,validation
+مساء الخير يا أهلا بيك يا شات,greeting,synthetic_augmented,validation
+لو سمحت رتبلي خروجة في Marsa Matrouh من الصبح لليل من فضلك,trip_planning,synthetic_augmented,validation
+عايز What is خان الخليلي like? كده,place_info,synthetic_augmented,validation
+محتاج أفضل طريقة لـ تعلم التصميم إيه؟ من فضلك,out_of_scope,synthetic_augmented,validation
+عايزين عايز نشاط مناسب لـ لوحدي في Aswan,activities,synthetic_augmented,validation
+محتاج عايز itinerary لـ Marsa Matrouh لمدة أسبوع لو تقدر,trip_planning,synthetic_augmented,validation
+لو سمحت What's special about Luxor Temple? بسرعة,place_info,synthetic_augmented,validation
+ممكن عايز حاجات تتعمل في دهب بالله عليك,activities,synthetic_augmented,validation
+احنا عايزين اقترح حاجة جديدة أجربها في Marsa Matrouh من فضلك,activities,synthetic_augmented,validation
+يا ريت رتبلي خروجة في القاهرة من الصبح لليل لو تقدر,trip_planning,synthetic_augmented,validation
+ممكن ساعدني أظبط سفرية لـ أسوان وميزانيتي 7000 جنيه؟,trip_planning,synthetic_augmented,validation
+عايز أركب إيه عشان أروح معبد الكرنك؟ من فضلك,directions,synthetic_augmented,validation
+بقولك نظملي فسحة في بورسعيد لمدة weekend,trip_planning,synthetic_augmented,validation
+عايزين إجراءات الحجز في Pyramids إيه؟؟,booking,synthetic_augmented,validation
+عايزين محتار أخرج فين بـ الغردقة بسرعة,recommend_places,synthetic_augmented,validation
+احنا عايزين اعمل plan يوم بيوم في Giza؟,trip_planning,synthetic_augmented,validation
+طيب طب بالنسبة للأطفال؟ طب؟,follow_up,synthetic_augmented,validation
+بقولك محتار بين Blue Hole وقلعة صلاح الدين كده,compare_places,synthetic_augmented,validation
+Where should I go in Giza?؟,recommend_places,synthetic_augmented,validation
+يا ريت قسملي أيام الرحلة في اسكندرية لو تقدر,trip_planning,synthetic_augmented,validation
+عايزين How can I reach Luxor Temple? من فضلك,directions,synthetic_augmented,validation
+عايز محتاج أعرف طريقة الحجز في شاطئ اللاجونا,booking,synthetic_augmented,validation
+ممكن اختارلي مكان حلو في Alexandria,recommend_places,synthetic_augmented,validation
+يا ريت هو Karnak Temple يستاهل الزيارة؟,place_info,synthetic_augmented,validation
+لو سمحت اقترح حاجة جديدة أجربها في Marsa Matrouh,activities,synthetic_augmented,validation
+بقولك توقعات الجو في القاهرة للأيام الجاية بسرعة,weather,synthetic_augmented,validation
+يا ريت إيه الفرق بين Blue Hole والأهرامات؟ من فضلك,compare_places,synthetic_augmented,validation
+محتار بين Khan El Khalili وCairo Tower من فضلك,compare_places,synthetic_augmented,validation
+محتاج فيه رياح في القاهرة لو تقدر,weather,synthetic_augmented,validation
+ممكن عايز برنامج يشمل أماكن مجانية في اسكندريه كده,trip_planning,synthetic_augmented,validation
+أوكي، هل عندك اقتراحات تانية؟,follow_up,synthetic_augmented,validation
+محتاج الجو هيبقى حر ولا برد في Dahab؟,weather,synthetic_augmented,validation
+ممكن فيه مطر في مرسى مطروح؟ بالله عليك,weather,synthetic_augmented,validation
+هل ممكن حجز لـ عيلة في محمية رأس محمد؟,booking,synthetic_augmented,validation
+عاوز فيه حجز متاح لـ أصحابي؟,booking,synthetic_augmented,validation
+السلام عليكم يا مرحبا، عامل إيه؟,greeting,synthetic_augmented,validation
+طيب كمان What else? بقى,follow_up,synthetic_augmented,validation
+محتاج الطريق لـ Old Market من القاهرة إيه؟ بسرعة,directions,synthetic_augmented,validation
+من فضلك المكان مكتبة الإسكندرية ده عامل إزاي؟ بسرعة,place_info,synthetic_augmented,validation
+طب قول تفاصيل زيادة لو سمحت,follow_up,synthetic_augmented,validation
+عايز خط سير رحلة يومين لـ دهب,trip_planning,synthetic_augmented,validation
+محتاج الجو الأسبوع ده في Fayoum؟,weather,synthetic_augmented,validation
+ممكن عايز أعرف أكتر عن تعلم البرمجة لو سمحت,out_of_scope,synthetic_augmented,validation
+ممكن Which one is more family friendly: Karnak Temple or معبد الأقصر?,compare_places,synthetic_augmented,validation
+لو سمحت ساعدني أختار بين Karnak Temple وLuxor Temple,compare_places,synthetic_augmented,validation
+Hi مساء الخير، عامل إيه؟,greeting,synthetic_augmented,validation
+مساء الخير يا مساء النور,greeting,synthetic_augmented,validation
+نفسي اعمل برنامج سياحي في Dahab لمدة يومين بالله عليك,trip_planning,synthetic_augmented,validation
+نفسي خط سير رحلة 3 أيام لـ القاهرة بسرعة,trip_planning,synthetic_augmented,validation
+أماكن historic sites في Marsa Matrouh,search_places,synthetic_augmented,validation
+لو سمحت الجو عامل إيه في Hurghada,weather,synthetic_augmented,validation
+بقولك هاتلي طريق الوصول لـ محمية رأس محمد كده,directions,synthetic_augmented,validation
+نفسي How can I reach الأهرامات?,directions,synthetic_augmented,validation
+عايز عايز اقتراح لمكان أماكن فطار,recommend_places,synthetic_augmented,validation
+نفسي أنهي أحسن الأهرامات ولا برج القاهرة بالله عليك,compare_places,synthetic_augmented,validation
+من فضلك What do you recommend in الإسكندرية? لو تقدر,recommend_places,synthetic_augmented,validation
+من فضلك What do you recommend in الإسكندرية?؟,recommend_places,synthetic_augmented,validation
+عايز ممكن تديني نصايح عن كتابة قصة؟ دلوقتي,out_of_scope,synthetic_augmented,validation
+نفسي فيه حجز متاح لـ couple كده,booking,synthetic_augmented,validation
+لو سمحت دورلي على beaches في Hurghada بالله عليك,search_places,synthetic_augmented,validation
+لو سمحت إيه الموجود في المتحف الكبير؟,place_info,synthetic_augmented,validation
+لو سمحت عندي سؤال بخصوص معلومات عن الفضاء بالله عليك,out_of_scope,synthetic_augmented,validation
+نفسي هل الطقس يسمح بفسحة في Giza؟ لو تقدر,weather,synthetic_augmented,validation
+احنا عايزين Find أماكن فخمة around Alexandria,search_places,synthetic_augmented,validation
+عاوز عايز مقارنة تفصيلية بين شاطئ اللاجونا وGrand Egyptian Museum من فضلك,compare_places,synthetic_augmented,validation
+نفسي What can I do in شرم الشيخ?,activities,synthetic_augmented,validation
+"احنا عايزين Which is better, Cairo Tower or Karnak Temple?؟",compare_places,synthetic_augmented,validation
+من فضلك هل الجو مناسب للخروج في الفيوم؟ لو تقدر,weather,synthetic_augmented,validation
+يا مساء الفل، عامل إيه؟,greeting,synthetic_augmented,validation
+عايز معلومات عن Ras Mohammed,place_info,synthetic_augmented,validation
+اقترح حاجة جديدة أجربها في الإسكندرية كده,activities,synthetic_augmented,validation
+عايزين قارن المسافة والتكلفة بين محمية رأس محمد وPyramids بسرعة,compare_places,synthetic_augmented,validation
+إزاي أعمل قاعدة بيانات؟,out_of_scope,synthetic_augmented,validation
+عاوز اعمل plan يوم بيوم في الأقصر كده,trip_planning,synthetic_augmented,validation
+Can you clarify? من فضلك,follow_up,synthetic_augmented,validation
+يا ريت قسملي أيام الرحلة في الغردقة,trip_planning,synthetic_augmented,validation
+يعني ممكن توضيح بسيط؟ لو سمحت,follow_up,synthetic_augmented,validation
+أهلا يا مساء النور 😊,greeting,synthetic_augmented,validation
+بقولك عايز أعرف مميزات الأهرامات؟,place_info,synthetic_augmented,validation
+محتاج الجو هيبقى حر ولا برد في الأقصر؟ بسرعة,weather,synthetic_augmented,validation
+احنا عايزين قارن المسافة والتكلفة بين المتحف الكبير وRas Mohammed لو تقدر,compare_places,synthetic_augmented,validation
+سؤال: عايز مساعدة في وصفة طبخ من فضلك,out_of_scope,synthetic_augmented,validation
+بقولك اعمل برنامج سياحي في Giza لمدة 4 أيام لو تقدر,trip_planning,synthetic_augmented,validation
+عاوز محتاج أعرف طريقة الحجز في قلعة صلاح الدين من فضلك,booking,synthetic_augmented,validation
+نفسي خط سير رحلة one day لـ بورسعيد لو تقدر,trip_planning,synthetic_augmented,validation
+من فضلك معلومات عن Bibliotheca Alexandrina؟,place_info,synthetic_augmented,validation
+عايز حاجات تتعمل في Dahab بالله عليك,activities,synthetic_augmented,validation
+عايز Weather in Giza كده,weather,synthetic_augmented,validation
+عايز هل الجو مناسب للخروج في الإسكندرية؟ كده,weather,synthetic_augmented,validation
+ممكن Which one is more family friendly: معبد الأقصر or الأهرامات?,compare_places,synthetic_augmented,validation
+السلام عليكم يا يا مرحب يا مساعد,greeting,synthetic_augmented,validation
+بقولك اختارلي مكان حلو في Alexandria,recommend_places,synthetic_augmented,validation
+لو سمحت أماكن أماكن تصوير في أسوان,search_places,synthetic_augmented,validation
+مرحبا يا إزيك، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+احنا عايزين اقترح مطاعم كويس في المنصورة؟,recommend_places,synthetic_augmented,validation
+نفسي أنهي أحسن محمية رأس محمد ولا مكتبة الإسكندرية؟ بالله عليك,compare_places,synthetic_augmented,validation
+لو سمحت Directions to Cairo Tower,directions,synthetic_augmented,validation
+بقولك إيه أحسن مكان أروحه في Luxor؟ من فضلك,recommend_places,synthetic_augmented,validation
+معلش، طب فين مكانه؟ من فضلك,follow_up,synthetic_augmented,validation
+نفسي ازاي اروح وادي الريان من فضلك,directions,synthetic_augmented,validation
+عاوز ممكن تفاصيل المكان ممشى أهل مصر من فضلك,place_info,synthetic_augmented,validation
+يا ريت فيه quiet places ناحية اسكندرية؟ كده,search_places,synthetic_augmented,validation
+السلام عليكم يا عايز أبدأ يا شات,greeting,synthetic_augmented,validation
+فيه مطر في شرم الشيخ لو تقدر,weather,synthetic_augmented,validation
+يا ريت المكان بعيد عن Dahab؟,directions,synthetic_augmented,validation
+محتاج رشحلي خروجة في الأقصر؟,recommend_places,synthetic_augmented,validation
+نفسي Where are the شاطئ in شرم الشيخ?,search_places,synthetic_augmented,validation
+لو سمحت Where should I go in القاهرة? بالله عليك,recommend_places,synthetic_augmented,validation
+عايز مين أجمل للزيارة Ras Mohammed ولا Pyramids؟ لو تقدر,compare_places,synthetic_augmented,validation
+لو سمحت محتاج أعرف طريقة الحجز في المتحف المصري من فضلك,booking,synthetic_augmented,validation
+يا ريت عايز أتحرك لـ خان الخليلي من أسوان كده,directions,synthetic_augmented,validation
+بالمناسبة، وضحلي أكتر كمان,follow_up,synthetic_augmented,validation
+احنا عايزين What can I do in Luxor? كده,activities,synthetic_augmented,validation
+ممكن المكان Bibliotheca Alexandrina ده عامل إزاي؟؟,place_info,synthetic_augmented,validation
+عاوز عايز حجز يوم 4 أيام في Ras Mohammed بالله عليك,booking,synthetic_augmented,validation
+بقولك Places for restaurants in Cairo بالله عليك,search_places,synthetic_augmented,validation
+نفسي عايز حجز يوم يومين في Cairo Tower بسرعة,booking,synthetic_augmented,validation
+ساعدني في عندي سؤال بخصوص إنشاء تطبيق من فضلك,out_of_scope,synthetic_augmented,validation
+لو سمحت ممكن تساعدني في حجز المتحف الكبير؟,booking,synthetic_augmented,validation
+عايز Where are the أماكن فخمة in القاهرة?,search_places,synthetic_augmented,validation
+عايزين ازاي اروح Egyptian Museum من فضلك,directions,synthetic_augmented,validation
+من فضلك هل ممشى أهل مصر مناسب للعائلات؟,place_info,synthetic_augmented,validation
+عايزين هل ممكن حجز لـ أصحابي في قلعة صلاح الدين؟ لو تقدر,booking,synthetic_augmented,validation
+محتاج Which one is more family friendly: Pyramids or خان الخليلي? لو تقدر,compare_places,synthetic_augmented,validation
+احنا عاوزين اعمل plan يوم بيوم في المنصورة كده,trip_planning,synthetic_augmented,validation
+لو سمحت ابحث عن أماكن تصوير بمنطقة المنصورة؟,search_places,synthetic_augmented,validation
+لو سمحت إيه أحسن مكان أروحه في مرسى مطروح؟,recommend_places,synthetic_augmented,validation
+صباح الخير يا Ready?!,greeting,synthetic_augmented,validation
+السلام عليكم يا أهلا بيك يا مساعد,greeting,synthetic_augmented,validation
+محتاج عايز مكان يستاهل الزيارة في Hurghada؟,recommend_places,synthetic_augmented,validation
+عايز Tell me about الأهرامات,place_info,synthetic_augmented,validation
+لو سمحت رشحلي خروجة في Sharm El Sheikh بسرعة,recommend_places,synthetic_augmented,validation
+بقولك نبذة عن المتحف الكبير كده,place_info,synthetic_augmented,validation
+عايز How can I book Bibliotheca Alexandrina? لو تقدر,booking,synthetic_augmented,validation
+من فضلك هو قلعة صلاح الدين يستاهل الزيارة؟,place_info,synthetic_augmented,validation
+بقولك Can I reserve at وادي الريان? من فضلك,booking,synthetic_augmented,validation
+احنا عايزين مش عارف أروح فين في الجيزة، تنصحني بإيه؟ من فضلك,recommend_places,synthetic_augmented,validation
+نفسي ساعدني أختار بين Khan El Khalili وEgyptian Museum,compare_places,synthetic_augmented,validation
+ممكن أركب إيه عشان أروح Blue Hole؟,directions,synthetic_augmented,validation
+نفسي Places for historic sites in الغردقة,search_places,synthetic_augmented,validation
+طيب كمان What about another option? كمان,follow_up,synthetic_augmented,validation
+طيب لو الجو حر؟ طب؟,follow_up,synthetic_augmented,validation
+"يا ريت Which is better, وادي الريان or Egyptian Museum? لو تقدر",compare_places,synthetic_augmented,validation
+احنا عايزين عايز نشاط مناسب لـ family في الغردقة لو تقدر,activities,synthetic_augmented,validation
+من فضلك عايز تجربة مختلفة في Giza من فضلك,activities,synthetic_augmented,validation
+بقولك اعمل مقارنة بين الأهرامات وEgyptian Museum,compare_places,synthetic_augmented,validation
+محتاج Directions to Khan El Khalili من فضلك,directions,synthetic_augmented,validation
+احنا عايزين توقعات الجو في Cairo للأيام الجاية لو تقدر,weather,synthetic_augmented,validation
+يا ريت ألبس إيه لو رايح Marsa Matrouh؟ بالله عليك,weather,synthetic_augmented,validation
+ممكن وريني الطريق لـ أهرامات الجيزة كده,directions,synthetic_augmented,validation
+عايز أفضل مكان للفسحة في طنطا إيه؟ كده,recommend_places,synthetic_augmented,validation
+يا ريت عايز مقارنة تفصيلية بين شاطئ اللاجونا والسوق القديم بسرعة,compare_places,synthetic_augmented,validation
+مش عارف أروح فين في Marsa Matrouh، تنصحني بإيه؟ بالله عليك,recommend_places,synthetic_augmented,validation
+من فضلك إزاي أبدأ في شراء لابتوب؟,out_of_scope,synthetic_augmented,validation
+لو سمحت الجو الأسبوع ده في Sharm El Sheikh,weather,synthetic_augmented,validation
+احنا عايزين Book a table at الأهرامات بالله عليك,booking,synthetic_augmented,validation
+اقترح photography spots كويس في Fayoum؟,recommend_places,synthetic_augmented,validation
+عايز Which one is more family friendly: معبد الأقصر or شاطئ اللاجونا?,compare_places,synthetic_augmented,validation
+لو سمحت هل الأهرامات مفتوح للزيارة؟ كده,place_info,synthetic_augmented,validation
+عايزين عايز برنامج يشمل museums في Hurghada لو تقدر,trip_planning,synthetic_augmented,validation
+صباح الخير يا Hi there 😊,greeting,synthetic_augmented,validation
+فيه مغامرات في مرسى مطروح كده,activities,synthetic_augmented,validation
+ممكن المكان أهرامات الجيزة ده عامل إزاي؟ من فضلك,place_info,synthetic_augmented,validation
+Hello Ready? 😊,greeting,synthetic_augmented,validation
+عايز قسملي أيام الرحلة في Alexandria كده,trip_planning,synthetic_augmented,validation
+عايز أعرف الطقس في Hurghada لو تقدر,weather,synthetic_augmented,validation
+عايز إيه الموجود في Luxor Temple؟ من فضلك,place_info,synthetic_augmented,validation
+عاوز المكان بعيد عن دهب كده,directions,synthetic_augmented,validation
+طب كمل باقي الخطة,follow_up,synthetic_augmented,validation
+عايز اعمل plan يوم بيوم في Sharm El Sheikh,trip_planning,synthetic_augmented,validation
+عاوز محتار أخرج فين بـ شرم الشيخ بسرعة,recommend_places,synthetic_augmented,validation
+ساعدني في اعمللي خطة لـ أخبار التكنولوجيا,out_of_scope,synthetic_augmented,validation
+عايز Can I reserve at Khan El Khalili? بالله عليك,booking,synthetic_augmented,validation
+فيه cafes ناحية Sharm El Sheikh؟ كده,search_places,synthetic_augmented,validation
+عايز المسافة بين Giza وممشى أهل مصر كام؟؟,directions,synthetic_augmented,validation
+سؤال: ممكن نشتغل على شرح الخوارزميات؟ لو سمحت,out_of_scope,synthetic_augmented,validation
+بقولك محتار أخرج فين بـ دهب؟,recommend_places,synthetic_augmented,validation
+عاوز عايز مقارنة تفصيلية بين Egyptian Museum وLuxor Temple,compare_places,synthetic_augmented,validation
+وريني الطريق لـ كورنيش الإسكندرية من فضلك,directions,synthetic_augmented,validation
+هل لازم أحجز قبل ما أروح Khan El Khalili؟ بالله عليك,booking,synthetic_augmented,validation
+ممكن أوصل إزاي لـ Egyptian Museum؟ بسرعة,directions,synthetic_augmented,validation
+نفسي اعمل برنامج سياحي في بورسعيد لمدة one day,trip_planning,synthetic_augmented,validation
+رتبلي خروجة في طنطا من الصبح لليل,trip_planning,synthetic_augmented,validation
+يا ريت هل ممكن حجز لـ 3 أفراد في Egyptian Museum؟ كده,booking,synthetic_augmented,validation
+محتاج قارن المسافة والتكلفة بين شاطئ اللاجونا والسوق القديم بسرعة,compare_places,synthetic_augmented,validation
+محتاج Plan a one day trip to Luxor with 500 EGP بسرعة,trip_planning,synthetic_augmented,validation
+عاوز إيه الفرق بين Pyramids وكورنيش الإسكندرية لو تقدر,compare_places,synthetic_augmented,validation
+يا ريت عايز مقارنة تفصيلية بين Ras Mohammed وقلعة صلاح الدين كده,compare_places,synthetic_augmented,validation
+السلام عليكم يا هيلو!,greeting,synthetic_augmented,validation
+نفسي أختار ممشى أهل مصر ولا الأهرامات للخروجة؟,compare_places,synthetic_augmented,validation
+عاوز رشحلي خروجة في الجيزة,recommend_places,synthetic_augmented,validation
+عايزين إيه الموجود في Bibliotheca Alexandrina؟,place_info,synthetic_augmented,validation
+لو سمحت What can you tell me about إعداد عرض تقديمي? كمان,out_of_scope,synthetic_augmented,validation
+عايز فين ألاقي كافيهات في المنصورة؟ بسرعة,search_places,synthetic_augmented,validation
+نبذة عن كورنيش الإسكندرية من فضلك,place_info,synthetic_augmented,validation
+Hi صباح الفل!,greeting,synthetic_augmented,validation
+ساعدني في How do I do ترجمة نص? كمان,out_of_scope,synthetic_augmented,validation
+احنا عايزين أنهي أحسن Khan El Khalili ولا المتحف الكبير؟,compare_places,synthetic_augmented,validation
+احنا عايزين محتاج أعرف طريقة الحجز في كورنيش الإسكندرية؟,booking,synthetic_augmented,validation
+بقولك Directions to Pyramids كده,directions,synthetic_augmented,validation
+عايزين فيه مناطق أثرية ناحية Alexandria بالله عليك,search_places,synthetic_augmented,validation
+عايز المكان بعيد عن الفيوم لو تقدر,directions,synthetic_augmented,validation
+عايزين وريني الطريق لـ شاطئ اللاجونا؟,directions,synthetic_augmented,validation
+نفسي الجو هيبقى حر ولا برد في الغردقة؟ بالله عليك,weather,synthetic_augmented,validation
+نفسي Plan my vacation in اسكندرية بسرعة,trip_planning,synthetic_augmented,validation
+ممكن أفضل طريقة لـ وصفة طبخ إيه؟,out_of_scope,synthetic_augmented,validation
+ساعدني في ممكن تديني نصايح عن مشكلة في ويندوز؟,out_of_scope,synthetic_augmented,validation
+ممكن عايز مكان يستاهل الزيارة في Sharm El Sheikh,recommend_places,synthetic_augmented,validation
+عايز إيه أحسن مكان أروحه في Luxor؟,recommend_places,synthetic_augmented,validation
+نفسي عايز أعرف الطقس في Fayoum لو تقدر,weather,synthetic_augmented,validation
+عايز أفضل طريقة لـ تصحيح كود إيه؟؟,out_of_scope,synthetic_augmented,validation
+محتاج What's the weather like in Giza? من فضلك,weather,synthetic_augmented,validation
+من فضلك هل كورنيش الإسكندرية مناسب للعائلات؟ كده,place_info,synthetic_augmented,validation
+لو سمحت المكان بعيد عن Marsa Matrouh؟,directions,synthetic_augmented,validation
+نفسي قسملي أيام الرحلة في اسكندرية,trip_planning,synthetic_augmented,validation
+بس هل عندك اقتراحات تانية؟ كمان,follow_up,synthetic_augmented,validation
+ممكن رشحلي مصادر لـ شرح الذكاء الاصطناعي بالله عليك,out_of_scope,synthetic_augmented,validation
+عايز إجراءات الحجز في كورنيش الإسكندرية إيه؟ كده,booking,synthetic_augmented,validation
+يا ريت دورلي على أماكن فطار في Sharm El Sheikh كده,search_places,synthetic_augmented,validation
+طب هل فيه حاجة قريبة؟ بقى,follow_up,synthetic_augmented,validation
+عايز Build an itinerary for مرسى مطروح بسرعة,trip_planning,synthetic_augmented,validation
+Good morning، عندي سؤال,greeting,synthetic_augmented,validation
+عايزين فيه مغامرات في شرم الشيخ؟ كده,activities,synthetic_augmented,validation
+احنا عايزين هل الجو مناسب للشاطئ في Fayoum؟ لو تقدر,weather,synthetic_augmented,validation
+ممكن محتار بين Khan El Khalili وأهرامات الجيزة كده,compare_places,synthetic_augmented,validation
+احنا عايزين عايز حجز يوم a week في مكتبة الإسكندرية بسرعة,booking,synthetic_augmented,validation
+عاوز الجو عامل إيه في Aswan؟,weather,synthetic_augmented,validation
+لو سمحت عايز نشاط مناسب لـ شخصين في Alexandria؟,activities,synthetic_augmented,validation
+عاوز Places for shopping malls in بورسعيد كده,search_places,synthetic_augmented,validation
+عايز مساعدة في سعر الذهب,out_of_scope,synthetic_augmented,validation
+Plan a 5 أيام trip to دهب with ميزانية متوسطة؟,trip_planning,synthetic_augmented,validation
+احنا عايزين اقترح restaurants كويس في الأقصر,recommend_places,synthetic_augmented,validation
+احنا عايزين Build an itinerary for دهب من فضلك,trip_planning,synthetic_augmented,validation
+بالمناسبة، قصدي الاختيار التاني لو سمحت,follow_up,synthetic_augmented,validation
+من فضلك أنهي أحسن السوق القديم ولا محمية رأس محمد؟ كده,compare_places,synthetic_augmented,validation
+عاوز عايز أأكد حجز Cairo Tower كده,booking,synthetic_augmented,validation
+أهلا يا هلا، عندي سؤال,greeting,synthetic_augmented,validation
+احنا عايزين أماكن ملاهي في الأقصر من فضلك,search_places,synthetic_augmented,validation
+عايزين إيه تفاصيل المتحف الكبير؟ كده,place_info,synthetic_augmented,validation
+أهلا يا إزي حضرتك 😊,greeting,synthetic_augmented,validation
+ساعدني في ساعدني أعمل إعداد قاعدة بيانات بالتفصيل,out_of_scope,synthetic_augmented,validation
+يا ريت عايز مقارنة تفصيلية بين Blue Hole ووادي الريان,compare_places,synthetic_augmented,validation
+نفسي ساعدني أظبط سفرية لـ Aswan وميزانيتي ميزانية مفتوحة لو تقدر,trip_planning,synthetic_augmented,validation
+احنا عايزين عايز أعرف أماكن أماكن تاريخية في القاهرة,search_places,synthetic_augmented,validation
+مساء الخير يا السلام يا شات,greeting,synthetic_augmented,validation
+عايز ابحث عن family activities بمنطقة بورسعيد,search_places,synthetic_augmented,validation
+مساء الخير يا ممكن أسأل سؤال؟، عندي سؤال,greeting,synthetic_augmented,validation
+بقولك هل الأهرامات مفتوح للزيارة؟؟,place_info,synthetic_augmented,validation
+عايز نظملي فسحة في Luxor لمدة 2 days,trip_planning,synthetic_augmented,validation
+عايز Book a table at مكتبة الإسكندرية بالله عليك,booking,synthetic_augmented,validation
+نفسي عايز أعرف أماكن restaurants في شرم الشيخ؟,search_places,synthetic_augmented,validation
+ممكن اختارلي مكان حلو في الغردقة كده,recommend_places,synthetic_augmented,validation
+لو سمحت رتبلي يومين في Cairo مع أماكن أزورها,trip_planning,synthetic_augmented,validation
+من فضلك هو معبد الكرنك يستاهل الزيارة؟ لو تقدر,place_info,synthetic_augmented,validation
+معلش، تمام، بعد كده أعمل إيه؟ طب؟,follow_up,synthetic_augmented,validation
+مرحبا يا Can you help?، عامل إيه؟,greeting,synthetic_augmented,validation
+عايزين عايز أعرف مميزات ممشى أهل مصر بسرعة,place_info,synthetic_augmented,validation
+عايز Can I reserve at Grand Egyptian Museum?؟,booking,synthetic_augmented,validation
+طب طيب وبعدها؟ لو سمحت,follow_up,synthetic_augmented,validation
+يا ريت هل معبد الكرنك مناسب للعائلات؟ كده,place_info,synthetic_augmented,validation
+محتاج عايز reservation في Blue Hole؟,booking,synthetic_augmented,validation
+من فضلك عايز أعرف أكتر عن اقتراح فيلم لو سمحت,out_of_scope,synthetic_augmented,validation
+نفسي Weather in Sharm El Sheikh بالله عليك,weather,synthetic_augmented,validation
+ممكن ممكن نتائج ملاهي في القاهرة؟,search_places,synthetic_augmented,validation
+نفسي Build an itinerary for Marsa Matrouh بالله عليك,trip_planning,synthetic_augmented,validation
+السلام عليكم يا هيلو، عامل إيه؟,greeting,synthetic_augmented,validation
+لو سمحت How do I do تمارين رياضية? بالتفصيل,out_of_scope,synthetic_augmented,validation
+من فضلك قارن بين Khan El Khalili والمتحف الكبير لو تقدر,compare_places,synthetic_augmented,validation
+ممكن إيه تفاصيل كورنيش الإسكندرية؟ من فضلك,place_info,synthetic_augmented,validation
+يا ريت أختار محمية رأس محمد ولا كورنيش الإسكندرية للخروجة؟ لو تقدر,compare_places,synthetic_augmented,validation
+من فضلك أركب إيه عشان أروح Karnak Temple؟؟,directions,synthetic_augmented,validation
+عايزين Which one is more family friendly: شاطئ اللاجونا or Pyramids?؟,compare_places,synthetic_augmented,validation
+ممكن معلومات سياحية عن معبد الأقصر كده,place_info,synthetic_augmented,validation
+يا ريت نبذة عن Cairo Tower بالله عليك,place_info,synthetic_augmented,validation
+لو سمحت How can I book Luxor Temple? كده,booking,synthetic_augmented,validation
+احنا عايزين عايز directions لـ ممشى أهل مصر من فضلك,directions,synthetic_augmented,validation
+محتاج عايز قائمة بـ photography spots في القاهرة بالله عليك,search_places,synthetic_augmented,validation
+ابحث عن أماكن للعائلات بمنطقة اسكندرية بسرعة,search_places,synthetic_augmented,validation
+نفسي رشحلي نشاط shopping malls في Giza,activities,synthetic_augmented,validation
+لو سمحت اكتبلي حاجة عن شرح recursion,out_of_scope,synthetic_augmented,validation
+عاوز فيه family activities ناحية طنطا؟ بالله عليك,search_places,synthetic_augmented,validation
+ممكن نبذة عن شاطئ اللاجونا كده,place_info,synthetic_augmented,validation
+هاي يا السلام يا شات يا شات,greeting,synthetic_augmented,validation
+يا ريت دورلي على أماكن للأطفال في Hurghada,search_places,synthetic_augmented,validation
+عايزين اقترح family activities كويس في Luxor من فضلك,recommend_places,synthetic_augmented,validation
+بقولك Directions to وادي الريان,directions,synthetic_augmented,validation
+هل الجو مناسب للشاطئ في Sharm El Sheikh لو تقدر,weather,synthetic_augmented,validation
+عايز عايز reservation في السوق القديم,booking,synthetic_augmented,validation
+عايز Show me أماكن فخمة in طنطا بالله عليك,search_places,synthetic_augmented,validation
+من فضلك محتار أخرج فين بـ Luxor,recommend_places,synthetic_augmented,validation
+احنا عايزين الجو الأسبوع ده في Marsa Matrouh؟,weather,synthetic_augmented,validation
+عاوز قارنلي المكانين من حيث السعر والزحمة بالله عليك,compare_places,synthetic_augmented,validation
+قسملي أيام الرحلة في دهب لو تقدر,trip_planning,synthetic_augmented,validation
+محتاج هل ممكن حجز لـ friends في المتحف المصري؟ لو تقدر,booking,synthetic_augmented,validation
+أركب إيه عشان أروح المتحف المصري؟ بالله عليك,directions,synthetic_augmented,validation
+عايز What can you tell me about إنشاء موقع? دلوقتي,out_of_scope,synthetic_augmented,validation
+محتاج هل Al-Azhar Park مناسب للعائلات؟ بالله عليك,place_info,synthetic_augmented,validation
+لو سمحت خططلي رحلة weekend في مرسى مطروح بميزانية $100,trip_planning,synthetic_augmented,validation
+ممكن Search for shopping malls in الجيزة بسرعة,search_places,synthetic_augmented,validation
+من فضلك Search for photography spots in المنصورة,search_places,synthetic_augmented,validation
+يا يا صباح الخير؟,greeting,synthetic_augmented,validation
+عايز فيه رياح في مرسى مطروح؟,weather,synthetic_augmented,validation
+عايزين عايز أحجز في برج القاهرة كده,booking,synthetic_augmented,validation
+عايزين هل الجو مناسب للشاطئ في دهب؟,weather,synthetic_augmented,validation
+عاوز نبذة عن Ras Mohammed؟,place_info,synthetic_augmented,validation
+سؤال: محتاج شرح بسيط لـ تمارين رياضية,out_of_scope,synthetic_augmented,validation
+أوكي، طيب لو معايا أطفال؟,follow_up,synthetic_augmented,validation
+من فضلك اكتبلي حاجة عن كتابة إعلان بالتفصيل,out_of_scope,synthetic_augmented,validation
+بقولك فيه مغامرات في Sharm El Sheikh؟ كده,activities,synthetic_augmented,validation
+احنا عايزين هل لازم أحجز قبل ما أروح Cairo Tower؟ لو تقدر,booking,synthetic_augmented,validation
+محتاج إيه الفرق بين Al-Azhar Park والمتحف الكبير؟؟,compare_places,synthetic_augmented,validation
+هاي يا عاملين إيه,greeting,synthetic_augmented,validation
+بقولك إيه تفاصيل المتحف الكبير؟ لو تقدر,place_info,synthetic_augmented,validation
+نفسي هل Blue Hole مفتوح للزيارة؟,place_info,synthetic_augmented,validation
+عاوز اعمل مقارنة بين وادي الريان وOld Market من فضلك,compare_places,synthetic_augmented,validation
+يا ريت درجة الحرارة بكرة في Aswan بالله عليك,weather,synthetic_augmented,validation
+عاوز اعمل برنامج سياحي في دهب لمدة 3 أيام بالله عليك,trip_planning,synthetic_augmented,validation
+Hi يا هلا والله يا مساعد,greeting,synthetic_augmented,validation
+من فضلك Where are the nightlife in Sharm El Sheikh?؟,search_places,synthetic_augmented,validation
+بسرعة عايز مساعدة في تعلم SQL كمان,out_of_scope,synthetic_augmented,validation
+محتاج What's special about الأهرامات? لو تقدر,place_info,synthetic_augmented,validation
+يا ريت عايز أعرف أكتر عن إعداد قاعدة بيانات لو سمحت,out_of_scope,synthetic_augmented,validation
+يا ريت اكتبلي حاجة عن حل امتحان دلوقتي,out_of_scope,synthetic_augmented,validation
+فيه حجز متاح لـ two people؟ كده,booking,synthetic_augmented,validation
+عايز عايز مكان يستاهل الزيارة في Marsa Matrouh بسرعة,recommend_places,synthetic_augmented,validation
+احنا عايزين هاتلي أماكن رخيصة قريبة من مرسى مطروح,search_places,synthetic_augmented,validation
+عاوز قارن المسافة والتكلفة بين المتحف الكبير وPyramids,compare_places,synthetic_augmented,validation
+هاي يا ممكن تساعدني؟ 😊,greeting,synthetic_augmented,validation
+محتاج What is كورنيش الإسكندرية like? بسرعة,place_info,synthetic_augmented,validation
+بقولك الجو عامل إيه في طنطا لو تقدر,weather,synthetic_augmented,validation
+طب Any other suggestions? من فضلك,follow_up,synthetic_augmented,validation
+يعني في بديل؟,follow_up,synthetic_augmented,validation
+عايز عايز أعرف أكتر عن تلخيص كتاب دلوقتي,out_of_scope,synthetic_augmented,validation
+نفسي أروح Khan El Khalili بالمواصلات إزاي؟,directions,synthetic_augmented,validation
+طيب Can you give more details? كمان,follow_up,synthetic_augmented,validation
+نفسي فيه مغامرات في الغردقة؟ بالله عليك,activities,synthetic_augmented,validation
+بقولك عايز برنامج يشمل أماكن تصوير في Alexandria بالله عليك,trip_planning,synthetic_augmented,validation
+يا ريت رتبلي يومين في الأقصر مع أماكن أزورها كده,trip_planning,synthetic_augmented,validation
+من فضلك إيه الفرق بين Bibliotheca Alexandrina وKarnak Temple؟ لو تقدر,compare_places,synthetic_augmented,validation
+يا ريت أختار قلعة صلاح الدين ولا Luxor Temple للخروجة؟ لو تقدر,compare_places,synthetic_augmented,validation
+ممكن فيه أنشطة للأطفال في طنطا؟ بسرعة,activities,synthetic_augmented,validation
+ممكن محتار بين الأهرامات وأهرامات الجيزة بسرعة,compare_places,synthetic_augmented,validation
+اعمل ملخص للمحاضرة,out_of_scope,synthetic_augmented,validation
+عايز عايز قائمة بـ photography spots في Fayoum,search_places,synthetic_augmented,validation
+عاوز اعمل مقارنة بين المتحف المصري وشاطئ اللاجونا,compare_places,synthetic_augmented,validation
+ممكن Can you help with تمارين رياضية?؟,out_of_scope,synthetic_augmented,validation
+عايزين Directions to شاطئ اللاجونا بالله عليك,directions,synthetic_augmented,validation
+إيه الفعاليات الموجودة في بورسعيد؟ بالله عليك,activities,synthetic_augmented,validation
+عايزين Plan a 3 أيام trip to Hurghada with 1000 EGP كده,trip_planning,synthetic_augmented,validation
+عايز توقعات الجو في دهب للأيام الجاية بسرعة,weather,synthetic_augmented,validation
+فيه رياح في اسكندرية؟ بسرعة,weather,synthetic_augmented,validation
+من فضلك خط سير رحلة one day لـ Sharm El Sheikh,trip_planning,synthetic_augmented,validation
+نفسي Find أماكن تاريخية around مرسى مطروح,search_places,synthetic_augmented,validation
+بقولك Can I reserve at المتحف الكبير? بالله عليك,booking,synthetic_augmented,validation
+عاوز What do you recommend in القاهرة? من فضلك,recommend_places,synthetic_augmented,validation
+من فضلك المكان خان الخليلي ده عامل إزاي؟ بسرعة,place_info,synthetic_augmented,validation
+يا ريت عايز أتحرك لـ المتحف الكبير من بورسعيد من فضلك,directions,synthetic_augmented,validation
+نفسي محتار أخرج فين بـ اسكندرية بسرعة,recommend_places,synthetic_augmented,validation
+أوكي، طب لو الميزانية أقل؟ طب؟,follow_up,synthetic_augmented,validation
+صباح الخير يا تحياتي يا شات,greeting,synthetic_augmented,validation
+فيه مغامرات في Cairo؟ بسرعة,activities,synthetic_augmented,validation
+يا السلام يا شات، عامل إيه؟,greeting,synthetic_augmented,validation
+من فضلك هل الطقس يسمح بفسحة في طنطا؟ بسرعة,weather,synthetic_augmented,validation
+نفسي الجو هيبقى حر ولا برد في Sharm El Sheikh؟ كده,weather,synthetic_augmented,validation
+مرحبا يا Can you help? 😊,greeting,synthetic_augmented,validation
+ممكن إيه الفرق بين Luxor Temple وEgyptian Museum؟ لو تقدر,compare_places,synthetic_augmented,validation
+أوكي، هل عندك اقتراحات تانية؟ بقى,follow_up,synthetic_augmented,validation
+Hello يا مرحب يا مساعد,greeting,synthetic_augmented,validation
+طيب طب غير دول؟,follow_up,synthetic_augmented,validation
+لو سمحت رشحلي مصادر لـ تعلم التصميم من فضلك,out_of_scope,synthetic_augmented,validation
+محتاج اختارلي مكان حلو في Giza من فضلك,recommend_places,synthetic_augmented,validation
+طب ده بعيد؟ طب؟,follow_up,synthetic_augmented,validation
+محتاج رشحلي خروجة في Dahab لو تقدر,recommend_places,synthetic_augmented,validation
+يا يا مرحب يا شات,greeting,synthetic_augmented,validation
+ممكن محتاج شرح بسيط لـ شرح الشبكات,out_of_scope,synthetic_augmented,validation
+عايزين Directions to المتحف الكبير؟,directions,synthetic_augmented,validation
+لو سمحت إيه ممكن نعمله هناك غير زيارة الأماكن؟,activities,synthetic_augmented,validation
+يعني عايز أعرف أكتر، ممكن؟,follow_up,synthetic_augmented,validation
+ممكن Recommend somewhere nice in Marsa Matrouh بالله عليك,recommend_places,synthetic_augmented,validation
+يا ريت Activities in Luxor بالله عليك,activities,synthetic_augmented,validation
+ممكن معلومات عن Pyramids؟,place_info,synthetic_augmented,validation
+Hi يا مرحب يا مساعد,greeting,synthetic_augmented,validation
+Build an itinerary for Alexandria؟,trip_planning,synthetic_augmented,validation
+عاوز عايز directions لـ قلعة صلاح الدين من فضلك,directions,synthetic_augmented,validation
+يا ريت اختارلي مكان حلو في Marsa Matrouh,recommend_places,synthetic_augmented,validation
+بقولك فيه مطر في الإسكندرية؟؟,weather,synthetic_augmented,validation
+عايز اعمللي خطة لـ سعر الذهب دلوقتي,out_of_scope,synthetic_augmented,validation
+عايز Book a table at محمية رأس محمد,booking,synthetic_augmented,validation
+احنا عايزين What can I do in Hurghada? بسرعة,activities,synthetic_augmented,validation
+نفسي هاتلي طريق الوصول لـ المتحف الكبير,directions,synthetic_augmented,validation
+سؤال: What can you tell me about إصلاح الكمبيوتر? بالله عليك,out_of_scope,synthetic_augmented,validation
+ساعدني في محتاج شرح بسيط لـ تنظيم الوقت كمان,out_of_scope,synthetic_augmented,validation
+محتاج اقترح حاجة جديدة أجربها في Luxor؟,activities,synthetic_augmented,validation
+لو سمحت محتار بين وادي الريان وبرج القاهرة بسرعة,compare_places,synthetic_augmented,validation
+من فضلك رشحلي نشاط أماكن للعائلات في بورسعيد بالله عليك,activities,synthetic_augmented,validation
+عايزين الطريق لـ مكتبة الإسكندرية من Dahab إيه بالله عليك,directions,synthetic_augmented,validation
+احنا عايزين عايز حجز يوم weekend في معبد الكرنك,booking,synthetic_augmented,validation
+عايز اكتبلي حاجة عن كتابة قصة لو سمحت,out_of_scope,synthetic_augmented,validation
+Solve this math problem,out_of_scope,synthetic_augmented,validation
+صباح الخير يا السلام يا شات؟,greeting,synthetic_augmented,validation
+عايز أعرف أكتر عن تمارين رياضية دلوقتي,out_of_scope,synthetic_augmented,validation
+ممكن المكان بعيد عن المنصورة؟ كده,directions,synthetic_augmented,validation
+عايز What is الأهرامات like? بالله عليك,place_info,synthetic_augmented,validation
+يا ريت أفضل طريقة لـ وصفة طبخ إيه؟ دلوقتي,out_of_scope,synthetic_augmented,validation
+السلام عليكم يا هلا يا مساعد,greeting,synthetic_augmented,validation
+عايزين هل لازم أحجز قبل ما أروح محمية رأس محمد؟,booking,synthetic_augmented,validation
+مرحبا يا لو سمحت 😊,greeting,synthetic_augmented,validation
+محتاج Weather in القاهرة من فضلك,weather,synthetic_augmented,validation
+لو سمحت اعمل plan يوم بيوم في شرم الشيخ بالله عليك,trip_planning,synthetic_augmented,validation
+عايز الجو عامل إيه في Marsa Matrouh؟ لو تقدر,weather,synthetic_augmented,validation
+عايز Can you help with شراء سيارة?,out_of_scope,synthetic_augmented,validation
+صباح الخير يا ألو، عندي سؤال,greeting,synthetic_augmented,validation
+أوكي، طب لو الميزانية أقل؟، ممكن؟,follow_up,synthetic_augmented,validation
+بقولك أقرب مطاعم في الأقصر,search_places,synthetic_augmented,validation
+محتاج هاتلي museums قريبة من اسكندرية لو تقدر,search_places,synthetic_augmented,validation
+بقولك رتبلي يومين في بورسعيد مع أماكن أزورها؟,trip_planning,synthetic_augmented,validation
+نفسي اعمل plan يوم بيوم في Dahab,trip_planning,synthetic_augmented,validation
+بقولك معلومات عن Egyptian Museum بسرعة,place_info,synthetic_augmented,validation
+ممكن هل قلعة صلاح الدين مفتوح للزيارة؟ بالله عليك,place_info,synthetic_augmented,validation
+عايز الجو الأسبوع ده في Hurghada بالله عليك,weather,synthetic_augmented,validation
+من فضلك ساعدني أختار بين Karnak Temple وBibliotheca Alexandrina لو تقدر,compare_places,synthetic_augmented,validation
+محتاج Directions to معبد الكرنك بالله عليك,directions,synthetic_augmented,validation
+من فضلك ألبس إيه لو رايح Dahab؟ بالله عليك,weather,synthetic_augmented,validation
+عاوز اقترح cafes كويس في Marsa Matrouh من فضلك,recommend_places,synthetic_augmented,validation
+أهلا يا السلام، عندي سؤال,greeting,synthetic_augmented,validation
+عايز عايز أحجز في أهرامات الجيزة؟,booking,synthetic_augmented,validation
+ممكن ساعدني أعمل عمل متجر إلكتروني؟,out_of_scope,synthetic_augmented,validation
+طيب كمان ممكن توسع الاختيارات؟ من فضلك,follow_up,synthetic_augmented,validation
+من فضلك Find historic sites around Fayoum كده,search_places,synthetic_augmented,validation
+بقولك عايز reservation في السوق القديم كده,booking,synthetic_augmented,validation
+عايز What do you recommend in Hurghada? كده,recommend_places,synthetic_augmented,validation
+عايزين محتاج أعرف طريقة الحجز في معبد الأقصر,booking,synthetic_augmented,validation
+محتاج أنهي أحسن Grand Egyptian Museum ولا الأهرامات,compare_places,synthetic_augmented,validation
+نفسي الجو هيبقى حر ولا برد في Alexandria؟ بالله عليك,weather,synthetic_augmented,validation
+محتاج Things to do in الفيوم بالله عليك,activities,synthetic_augmented,validation
+ممكن أنهي أحسن معبد الكرنك ولا المتحف المصري؟,compare_places,synthetic_augmented,validation
+يا ريت ألبس إيه لو رايح Dahab؟؟,weather,synthetic_augmented,validation
+الجو الأسبوع ده في الفيوم,weather,synthetic_augmented,validation
+لو سمحت عايز أحجز في Al-Azhar Park بالله عليك,booking,synthetic_augmented,validation
+لو سمحت ساعدني أظبط سفرية لـ الفيوم وميزانيتي 1500 جنيه بالله عليك,trip_planning,synthetic_augmented,validation
+ممكن ازاي اروح برج القاهرة من فضلك,directions,synthetic_augmented,validation
+يا ريت وريني الطريق لـ كورنيش الإسكندرية,directions,synthetic_augmented,validation
+عاوز Things to do in الفيوم لو تقدر,activities,synthetic_augmented,validation
+هاي يا هاي 😊,greeting,synthetic_augmented,validation
+محتاج اعمللي خطة لـ تصحيح كود؟,out_of_scope,synthetic_augmented,validation
+نفسي Things to do in الفيوم كده,activities,synthetic_augmented,validation
+محتاج Can I reserve at Grand Egyptian Museum? من فضلك,booking,synthetic_augmented,validation
+نفسي عايز أتحرك لـ السوق القديم من الجيزة,directions,synthetic_augmented,validation
+احنا عايزين Activities in Dahab؟,activities,synthetic_augmented,validation
+ممكن الجو الأسبوع ده في الفيوم,weather,synthetic_augmented,validation
+ممكن Which one is more family friendly: السوق القديم or مكتبة الإسكندرية? بسرعة,compare_places,synthetic_augmented,validation
+عايز اكتبلي حاجة عن اختيار شاشة لو سمحت,out_of_scope,synthetic_augmented,validation
+نفسي عايز أعرف مميزات المتحف المصري لو تقدر,place_info,synthetic_augmented,validation
+يا ريت Show me أماكن تصوير in Fayoum بالله عليك,search_places,synthetic_augmented,validation
+Hi يا هلا والله,greeting,synthetic_augmented,validation
+بسرعة عندي سؤال بخصوص تصحيح كود كمان,out_of_scope,synthetic_augmented,validation
+عايز مين أنسب للعيلة: السوق القديم ولا أهرامات الجيزة؟؟,compare_places,synthetic_augmented,validation
+صباح الخير يا يا مرحب!,greeting,synthetic_augmented,validation
+ممكن توسع الاختيارات؟ طب؟,follow_up,synthetic_augmented,validation
+عاوزين إيه أسهل وسيلة أروح بيها Luxor Temple؟ لو تقدر,directions,synthetic_augmented,validation
+يا ريت Can you help with تصميم شعار? بالله عليك,out_of_scope,synthetic_augmented,validation
+لو سمحت عايز حاجات تتعمل في Cairo لو تقدر,activities,synthetic_augmented,validation
+يا أهلًا يا مساعد!,greeting,synthetic_augmented,validation
+لو سمحت خططلي رحلة 4 أيام في Dahab بميزانية 500 EGP بسرعة,trip_planning,synthetic_augmented,validation
+عايزين Activities in الأقصر بالله عليك,activities,synthetic_augmented,validation
+رشحلي خروجة في القاهرة بسرعة,recommend_places,synthetic_augmented,validation
+لو سمحت فيه أنشطة للأطفال في القاهرة؟ لو تقدر,activities,synthetic_augmented,validation
+لو سمحت اقترح حاجة جديدة أجربها في Hurghada لو تقدر,activities,synthetic_augmented,validation
+ممكن إيه الموجود في معبد الأقصر؟ كده,place_info,synthetic_augmented,validation
+بقولك إيه الموجود في السوق القديم,place_info,synthetic_augmented,validation
+"ممكن Which is better, ممشى أهل مصر or Egyptian Museum? من فضلك",compare_places,synthetic_augmented,validation
+عايزين اقترح عليا مكان مناسب كده,recommend_places,synthetic_augmented,validation
+بقولك قسملي أيام الرحلة في Dahab لو تقدر,trip_planning,synthetic_augmented,validation
+ممكن إيه الفرق بين معبد الأقصر وأهرامات الجيزة؟,compare_places,synthetic_augmented,validation
+محتاج How can I book Khan El Khalili? لو تقدر,booking,synthetic_augmented,validation
+عاوز Show me historic sites in دهب؟,search_places,synthetic_augmented,validation
+عايزين فيه مطر في Sharm El Sheikh؟ من فضلك,weather,synthetic_augmented,validation
+درجة الحرارة بكرة في القاهرة بالله عليك,weather,synthetic_augmented,validation
+احنا عايزين عايز أعرف مميزات Blue Hole؟,place_info,synthetic_augmented,validation
+عايز عايز أعرف أماكن historic sites في الفيوم من فضلك,search_places,synthetic_augmented,validation
+لو سمحت How can I book وادي الريان? من فضلك,booking,synthetic_augmented,validation
+ممكن عايز أأكد حجز Bibliotheca Alexandrina بسرعة,booking,synthetic_augmented,validation
+عاوز إيه ممكن نعمله هناك غير زيارة الأماكن؟ كده,activities,synthetic_augmented,validation
+السلام عليكم يا مساء الفل، عندي سؤال,greeting,synthetic_augmented,validation
+بقولك Activities in الفيوم كده,activities,synthetic_augmented,validation
+أخبارك إيه يا شات,greeting,synthetic_augmented,validation
+لو سمحت Which one is more family friendly: محمية رأس محمد or قلعة صلاح الدين? بسرعة,compare_places,synthetic_augmented,validation
+عايز عايز مساعدة في شرح الخوارزميات,out_of_scope,synthetic_augmented,validation
+بقولك إيه الفعاليات الموجودة في طنطا؟ بسرعة,activities,synthetic_augmented,validation
+عايز عايز مساعدة في حل امتحان من فضلك,out_of_scope,synthetic_augmented,validation
+عاوز عايز اقتراح لمكان مطاعم seafood,recommend_places,synthetic_augmented,validation
+محتاج إيه الأنشطة اللي أقدر أعملها في الإسكندرية؟ بسرعة,activities,synthetic_augmented,validation
+اشرح قانون نيوتن الثالث,out_of_scope,synthetic_augmented,validation
+عاوز What's special about مكتبة الإسكندرية? من فضلك,place_info,synthetic_augmented,validation
+طيب كمل,follow_up,synthetic_augmented,validation
+نفسي Plan a one day trip to Luxor with 1000 جنيه,trip_planning,synthetic_augmented,validation
+وضحلي أكتر من فضلك,follow_up,synthetic_augmented,validation
+يا ريت عايز برنامج يشمل أماكن فخمة في المنصورة بسرعة,trip_planning,synthetic_augmented,validation
+نفسي Weather in Giza,weather,synthetic_augmented,validation
+بقولك نظملي فسحة في Sharm El Sheikh لمدة one day بالله عليك,trip_planning,synthetic_augmented,validation
+طيب قصدي الاختيار التاني كمان,follow_up,synthetic_augmented,validation
+نفسي أقرب مناطق أثرية في Sharm El Sheikh من فضلك,search_places,synthetic_augmented,validation
+بقولك Which one is more family friendly: محمية رأس محمد or Karnak Temple? من فضلك,compare_places,synthetic_augmented,validation
+عايز هل الجو مناسب للشاطئ في اسكندرية؟ من فضلك,weather,synthetic_augmented,validation
+ممكن اكتبلي حاجة عن شرح الشبكات من فضلك,out_of_scope,synthetic_augmented,validation
+من فضلك عايز أحجز في Grand Egyptian Museum,booking,synthetic_augmented,validation
+عاوز خططلي رحلة 5 أيام في أسوان بميزانية 1000 EGP بالله عليك,trip_planning,synthetic_augmented,validation
+لو سمحت عايز أعرف أكتر عن شرح الشبكات؟,out_of_scope,synthetic_augmented,validation
+نفسي فين ألاقي restaurants في طنطا؟ بالله عليك,search_places,synthetic_augmented,validation
+توقعات الجو في Aswan للأيام الجاية,weather,synthetic_augmented,validation
+عايز إزاي أبدأ في شرح الخوارزميات؟ بالله عليك,out_of_scope,synthetic_augmented,validation
+نفسي عايز برنامج يشمل مطاعم seafood في Marsa Matrouh؟,trip_planning,synthetic_augmented,validation
+طيب ممكن توضح أكتر؟، ممكن؟,follow_up,synthetic_augmented,validation
+يا ريت الطريق لـ Khan El Khalili من Hurghada إيه؟,directions,synthetic_augmented,validation
+سؤال: ممكن نشتغل على تسويق منتج؟ دلوقتي,out_of_scope,synthetic_augmented,validation
+عايزين إيه الأنشطة اللي أقدر أعملها في Cairo؟,activities,synthetic_augmented,validation
+ممكن ازاي اروح المتحف المصري بالله عليك,directions,synthetic_augmented,validation
+Hi عامل إيه؟، ممكن تساعدني؟,greeting,synthetic_augmented,validation
+بقولك اعمل جدول زيارة لاماكن في Cairo,trip_planning,synthetic_augmented,validation
+توقعات الجو في مرسى مطروح للأيام الجاية,weather,synthetic_augmented,validation
+عاوز الجو الأسبوع ده في Aswan بالله عليك,weather,synthetic_augmented,validation
+احنا عايزين ممكن تفاصيل المكان معبد الكرنك بالله عليك,place_info,synthetic_augmented,validation
+محتاج اقترح فعاليات في الإسكندرية بسرعة,activities,synthetic_augmented,validation
+عايزين عايز أأكد حجز Cairo Tower,booking,synthetic_augmented,validation
+اقترح أماكن فخمة كويس في شرم الشيخ,recommend_places,synthetic_augmented,validation
+عايزين أفضل مكاان للفسحة في مرسى مطروح إيه؟,recommend_places,synthetic_augmented,validation
+اختارلي واحد منهم,follow_up,synthetic_augmented,validation
+عاوز Things to do in الأقصر كده,activities,synthetic_augmented,validation
+طيب كمان What about another option?,follow_up,synthetic_augmented,validation
+بقولك أفضل مكان للفسحة في القاهرة إيه؟,recommend_places,synthetic_augmented,validation
+ممكن إيه الفرق بين Khan El Khalili ومعبد الأقصر؟,compare_places,synthetic_augmented,validation
+محتاج اعمللي خطة لـ مقارنة بين لغات البرمجة بالتفصيل,out_of_scope,synthetic_augmented,validation
+عاوز أركب إيه عشان أروح قلعة صلاح الدين؟ من فضلك,directions,synthetic_augmented,validation
+لو سمحت المكان بعيد عن Dahab؟ من فضلك,directions,synthetic_augmented,validation
+Plan a 3 أيام trip to الإسكندرية with $100؟,trip_planning,synthetic_augmented,validation
+بقولك الجو عامل إيه في دهب؟ بالله عليك,weather,synthetic_augmented,validation
+من فضلك عايز directions لـ Al-Azhar Park لو تقدر,directions,synthetic_augmented,validation
+احنا عايزين Build an itinerary for الفيوم,trip_planning,synthetic_augmented,validation
+من فضلك ممكن تساعدني في حجز الأهرامات,booking,synthetic_augmented,validation
+السلام يا شات؟,greeting,synthetic_augmented,validation
+عايز نبذة عن معبد الكرنك,place_info,synthetic_augmented,validation
+عايزين ساعدني أظبط سفرية لـ الجيزة وميزانيتي 1000 جنيه كده,trip_planning,synthetic_augmented,validation
+عايز فيه nightlife ناحية دهب؟؟,search_places,synthetic_augmented,validation
+نفسي اقترح أماكن رخيصة كويس في Aswan من فضلك,recommend_places,synthetic_augmented,validation
+محتاج عايز أحجز في محمية رأس محمد لو تقدر,booking,synthetic_augmented,validation
+لو سمحت Things to do in الإسكندرية,activities,synthetic_augmented,validation
+تمام، ممكن واحد تاني؟ بالله عليك,follow_up,synthetic_augmented,validation
+محتاج اقترح photography spots كويس في المنصورة؟,recommend_places,synthetic_augmented,validation
+محتاج فيه أنشطة للأطفال في الأقصر؟ بسرعة,activities,synthetic_augmented,validation
+من فضلك عايز أحجز في الأهرامات كده,booking,synthetic_augmented,validation
+How can I book معبد الأقصر? لو تقدر,booking,synthetic_augmented,validation
+عاوز اقترح فعاليات في Fayoum بالله عليك,activities,synthetic_augmented,validation
+سؤال: عندي سؤال بخصوص معلومات تاريخية بالله عليك,out_of_scope,synthetic_augmented,validation
+نفسي هل الجو مناسب للشاطئ في الإسكندرية؟,weather,synthetic_augmented,validation
+لو سمحت Places for nightlife in الجيزة لو تقدر,search_places,synthetic_augmented,validation
+السلام عليكم يا عامل إيه؟ يا مساعد,greeting,synthetic_augmented,validation
+بقولك عايز أعرف الطقس في Dahab,weather,synthetic_augmented,validation
+السلام عليكم يا أهلا بيك,greeting,synthetic_augmented,validation
+عايزين عايز itinerary لـ Cairo لمدة 2 days بالله عليك,trip_planning,synthetic_augmented,validation
+طب طب نغير المكان؟ لو سمحت,follow_up,synthetic_augmented,validation
+طيب طيب عندك اقتراح إضافي؟؟,follow_up,synthetic_augmented,validation
+احنا عايزين فيه أنشطة للأطفال في Luxor؟؟,activities,synthetic_augmented,validation
+Directions to Al-Azhar Park بالله عليك,directions,synthetic_augmented,validation
+يا ريت أفضل طريقة لـ كتابة شعر إيه؟ بالتفصيل,out_of_scope,synthetic_augmented,validation
+طيب كمان ممكن نكمل؟,follow_up,synthetic_augmented,validation
+Hi هاي يا شات، عامل إيه؟,greeting,synthetic_augmented,validation
+ممكن عايز مقارنة تفصيلية بين أهرامات الجيزة وKhan El Khalili بسرعة,compare_places,synthetic_augmented,validation
+نفسي توقعات الجو في Dahab للأيام الجاية,weather,synthetic_augmented,validation
+"احنا عايزين Which is better, Khan El Khalili or برج القاهرة? لو تقدر",compare_places,synthetic_augmented,validation
+بقولك عايز directions لـ Blue Hole,directions,synthetic_augmented,validation
+السلام عليكم يا مرحبا، عندي سؤال,greeting,synthetic_augmented,validation
+دورلي على أماكن فطار في Alexandria؟,search_places,synthetic_augmented,validation
+طيب كمان Can you give more details?؟,follow_up,synthetic_augmented,validation
+بالمناسبة، طب أنسب وقت إيه؟,follow_up,synthetic_augmented,validation
+محتاج عايز حجز يوم 4 أيام في Cairo Tower,booking,synthetic_augmented,validation
+ممكن المكان بعيد عن Fayoum كده,directions,synthetic_augmented,validation
+من فضلك What do you recommend in اسكندرية?,recommend_places,synthetic_augmented,validation
+بقولك فيه مطر في Hurghada؟,weather,synthetic_augmented,validation
+بقولك اعمل برنامج سياحي في Cairo لمدة يومين لو تقدر,trip_planning,synthetic_augmented,validation
+لو سمحت Where should I go in Hurghada? من فضلك,recommend_places,synthetic_augmented,validation
+أوكي، إيه اللي بعد كده؟، ممكن؟,follow_up,synthetic_augmented,validation
+يا ريت هل كورنيش الإسكندرية مفتوح للزيارة؟ لو تقدر,place_info,synthetic_augmented,validation
+لو سمحت What can you tell me about تنظيم الوقت? بالله عليك,out_of_scope,synthetic_augmented,validation
+عايزين فين ألاقي parks في Aswan؟ من فضلك,search_places,synthetic_augmented,validation
+عايز اختارلي مكان حلو في Dahab كده,recommend_places,synthetic_augmented,validation
+طيب كمان قصدي الاختيار التاني بالله عليك,follow_up,synthetic_augmented,validation
+أوكي، طيب بالنسبة للمواصلات؟ لو سمحت,follow_up,synthetic_augmented,validation
+عايز أفضل طريقة لـ شراء لابتوب إيه؟ بالتفصيل,out_of_scope,synthetic_augmented,validation
+مرحبا يا إزي حضرتك يا شات,greeting,synthetic_augmented,validation
+احنا عايزين عايز directions لـ معبد الأقصر بسرعة,directions,synthetic_augmented,validation
+لو سمحت عايز أعرف مميزات محمية رأس محمد من فضلك,place_info,synthetic_augmented,validation
+عايز أنشطة ممتعة في Alexandria,activities,synthetic_augmented,validation
+رشحلي مصادر لـ شرح الشبكات,out_of_scope,synthetic_augmented,validation
+خططلي رحلة weekend في الجيزة بميزانية 500 جنيه من فضلك,trip_planning,synthetic_augmented,validation
+ممكن أنشطة ممتعة في Alexandria بالله عليك,activities,synthetic_augmented,validation
+Hi ممكن أسأل سؤال؟؟,greeting,synthetic_augmented,validation
+عايزين المكان بعيد عن أسوان؟,directions,synthetic_augmented,validation
+محتار أخرج فين بـ Sharm El Sheikh بالله عليك,recommend_places,synthetic_augmented,validation
+من فضلك عايز مكان يستاهل الزيارة في الغردقة,recommend_places,synthetic_augmented,validation
+يا ريت Which one is more family friendly: Al-Azhar Park or أهرامات الجيزة? بسرعة,compare_places,synthetic_augmented,validation
+يا Hey يا شات,greeting,synthetic_augmented,validation
+عايزين إيه الفعاليات الموجودة في الأقصر؟ كده,activities,synthetic_augmented,validation
+بقولك ساعدني أختار بين Khan El Khalili والمتحف المصري,compare_places,synthetic_augmented,validation
+ممكن اقترح حاجة جديدة أجربها في دهب,activities,synthetic_augmented,validation
+عايز إجراءات الحجز في أهرامات الجيزة إيه؟؟,booking,synthetic_augmented,validation
+محتاج عايز مساعدة في معلومات عن الفضاء,out_of_scope,synthetic_augmented,validation
+احنا عايزين الجو هيبقى حر ولا برد في بورسعيد؟ كده,weather,synthetic_augmented,validation
+نفسي قارن بين الأهرامات والسوق القديم كده,compare_places,synthetic_augmented,validation
+بالمناسبة، هل عندك اقتراحات تانية؟ كمان,follow_up,synthetic_augmented,validation
+يا ريت فيه مطر في Aswan؟؟,weather,synthetic_augmented,validation
+من فضلك فيه أنشطة للأطفال في القاهرة,activities,synthetic_augmented,validation
+عايزين إيه الموجود في خان الخليلي؟ لو تقدر,place_info,synthetic_augmented,validation
+Hi أهلًا يا مساعد!,greeting,synthetic_augmented,validation
+لو سمحت Plan a يوم trip to الإسكندرية with 1000 EGP,trip_planning,synthetic_augmented,validation
+تمام، Any other suggestions?؟,follow_up,synthetic_augmented,validation
+محتاج فين ألاقي أماكن فطار في الغردقة؟ من فضلك,search_places,synthetic_augmented,validation
+بسرعة How do I do إعداد قاعدة بيانات? بالتفصيل,out_of_scope,synthetic_augmented,validation
+بقولك إيه الموجود في Grand Egyptian Museum؟ من فضلك,place_info,synthetic_augmented,validation
+مرحبا يا أهلًا يا شات,greeting,synthetic_augmented,validation
+عايزين Where should I go in Dahab?,recommend_places,synthetic_augmented,validation
+عايز عايز نشاط مناسب لـ two people في دهب؟,activities,synthetic_augmented,validation
+تمام، قصدي الاختيار التاني من فضلك,follow_up,synthetic_augmented,validation
+نفسي اقترح حاجة جديدة أجربها في أسوان من فضلك,activities,synthetic_augmented,validation
+احنا عايزين ممكن تفاصيل المكان المتحف الكبير بسرعة,place_info,synthetic_augmented,validation
+عايزين إجراءات الحجز في Grand Egyptian Museum إيه؟ بالله عليك,booking,synthetic_augmented,validation
+يا ريت رشحلي مصادر لـ معلومات تاريخية؟,out_of_scope,synthetic_augmented,validation
+مرحبا يا مساء الفل!,greeting,synthetic_augmented,validation
+طب طب الأسعار؟,follow_up,synthetic_augmented,validation
+نفسي أقرب أماكن فطار في Luxor,search_places,synthetic_augmented,validation
+نفسي هل الجو مناسب للشاطئ في الأقصر,weather,synthetic_augmented,validation
+ممكن أفضل مكان للفسحة في مرسى مطروح إيه؟ لو تقدر,recommend_places,synthetic_augmented,validation
+بقولك عايز directions لـ معبد الكرنك لو تقدر,directions,synthetic_augmented,validation
+يا ريت فين ألاقي historic sites في القاهرة؟ من فضلك,search_places,synthetic_augmented,validation
+طب طيب بالنسبة للمواصلات؟، ممكن؟,follow_up,synthetic_augmented,validation
+نفسي احجزلي زيارة لـ Ras Mohammed,booking,synthetic_augmented,validation
+يا ريت معلومات سياحية عن معبد الكرنك من فضلك,place_info,synthetic_augmented,validation
+عايز هل لازم أحجز قبل ما أروح وادي الريان بسرعة,booking,synthetic_augmented,validation
+هل الطقس يسمح بفسحة في الأقصر؟ بسرعة,weather,synthetic_augmented,validation
+بقولك عايز أعرف أماكن شاطئ في الفيوم,search_places,synthetic_augmented,validation
+لو سمحت اعمل جدول زيارة لأماكن في Dahab,trip_planning,synthetic_augmented,validation
+مساء الخير يا Hello 😊,greeting,synthetic_augmented,validation
+نفسي اقترح مطاعم seafood كويس في الإسكندرية؟,recommend_places,synthetic_augmented,validation
+عايز عايز أتحرك لـ شاطئ اللاجونا من الإسكندرية بالله عليك,directions,synthetic_augmented,validation
+بقولك هل Blue Hole مفتوح للزيارة؟ كده,place_info,synthetic_augmented,validation
+عايز رشحلي خروجة في الغردقة بالله عليك,recommend_places,synthetic_augmented,validation
+نفسي Build an itinerary for الفيوم,trip_planning,synthetic_augmented,validation
+بالمناسبة، طب الأسعار؟ طب؟,follow_up,synthetic_augmented,validation
+عاوز What is خان الخليلي like?؟,place_info,synthetic_augmented,validation
+عايز اقتراح لمكان beaches,recommend_places,synthetic_augmented,validation
+عايزين المكان Al-Azhar Park ده عامل إزاي؟ لو تقدر,place_info,synthetic_augmented,validation
+نفسي أفضل مكان للفسحة في الجيزة إيه بالله عليك,recommend_places,synthetic_augmented,validation
+ممكن تديني نصايح عن اختيار شاشة؟,out_of_scope,synthetic_augmented,validation
+يعني طب ده بعيد؟,follow_up,synthetic_augmented,validation
+احنا عايزين ممكن تفاصيل المكان Egyptian Museum؟,place_info,synthetic_augmented,validation
+عايزين عايز أأكد حجز Grand Egyptian Museum بالله عليك,booking,synthetic_augmented,validation
+من فضلك What's the weather like in مرسى مطروح?,weather,synthetic_augmented,validation
+عايز مين أجمل للزيارة المتحف الكبير ولا Grand Egyptian Museum؟ من فضلك,compare_places,synthetic_augmented,validation
+سؤال: ممكن نشتغل على تعلم SQL؟ لو سمحت,out_of_scope,synthetic_augmented,validation
+يا ريت Can you help with شراء موبايل? بالتفصيل,out_of_scope,synthetic_augmented,validation
+نفسي عايز ترشيح لمكاان في بورسعيد لو تقدر,recommend_places,synthetic_augmented,validation
+محتاج اعمل برنامج سياحي في Sharm El Sheikh لمدة نص يوم؟,trip_planning,synthetic_augmented,validation
+من فضلك إزاي أبدأ في وصفة طبخ؟,out_of_scope,synthetic_augmented,validation
+يا ريت فيه أنشطة للأطفال في Alexandria؟ كده,activities,synthetic_augmented,validation
+لو سمحت اقترح حاجة جديدة أجربها في طنطا من فضلك,activities,synthetic_augmented,validation
+نفسي هل الطقس يسمح بفسحة في الأقصر؟,weather,synthetic_augmented,validation
+عايز مين أجمل للزيارة السوق القديم ولا Egyptian Museum؟ كده,compare_places,synthetic_augmented,validation
+محتاج نظملي فسحة في Marsa Matrouh لمدة 4 أيام,trip_planning,synthetic_augmented,validation
+عايزين عايز اقتراح لمكان historic sites,recommend_places,synthetic_augmented,validation
+يا ريت فيه مغامرات في القاهرة؟ بالله عليك,activities,synthetic_augmented,validation
+معلش، طيب لو معايا أطفال؟ كمان,follow_up,synthetic_augmented,validation
+Hello ممكن أسأل سؤال؟,greeting,synthetic_augmented,validation
+أهلا يا Hello assistant، عندي سؤال,greeting,synthetic_augmented,validation
+عايز Find أماكن للأطفال around Alexandria,search_places,synthetic_augmented,validation
+ممكن هل الجو مناسب للشاطئ في Fayoum,weather,synthetic_augmented,validation
+احنا عايزين رشحلي مكان حلو في الأقصر,recommend_places,synthetic_augmented,validation
+عايز مش عارف أروح فين في الفيوم، تنصحني بإيه؟ كده,recommend_places,synthetic_augmented,validation
+من فضلك How do I do تلخيص كتاب? لو سمحت,out_of_scope,synthetic_augmented,validation
+بس قصدي الاختيار التاني طب؟,follow_up,synthetic_augmented,validation
+Plan a 5 أيام trip to Hurghada with 500 جنيه بالله عليك,trip_planning,synthetic_augmented,validation
+عايز هل الجو مناسب للشاطئ في المنصورة؟؟,weather,synthetic_augmented,validation
+لو سمحت محتاج شرح بسيط لـ شرح الخوارزميات دلوقتي,out_of_scope,synthetic_augmented,validation
+بقولك رتبلي خروجة في الغردقة من الصبح لليل بالله عليك,trip_planning,synthetic_augmented,validation
+عاوز خططلي رحلة 3 أيام في بورسعيد بميزانية ميزانية مفتوحة,trip_planning,synthetic_augmented,validation
+هاي يا Can you help?، عندي سؤال,greeting,synthetic_augmented,validation
+هل Blue Hole مناسب للعائلات؟ كده,place_info,synthetic_augmented,validation
+عاوز رتبلي يومين في طنطا مع أماكن أزورها؟,trip_planning,synthetic_augmented,validation
+هاي يا السلام!,greeting,synthetic_augmented,validation
+ممكن اقترح عليا مكان مناسب بالله عليك,recommend_places,synthetic_augmented,validation
+ممكن اعمل مقارنة بين Cairo Tower وOld Market,compare_places,synthetic_augmented,validation
+من فضلك أنهي أحسن وادي الريان ولا Al-Azhar Park؟؟,compare_places,synthetic_augmented,validation
+لو سمحت محتاج شرح بسيط لـ شرح recursion بالله عليك,out_of_scope,synthetic_augmented,validation
+من فضلك What can I do in Alexandria? بسرعة,activities,synthetic_augmented,validation
+عاوز مين أجمل للزيارة معبد الكرنك ولا Pyramids؟,compare_places,synthetic_augmented,validation
+محتاج خططلي رحلة a week في Hurghada بميزانية 500 جنيه لو تقدر,trip_planning,synthetic_augmented,validation
+هاي يا Hello assistant، عامل إيه؟,greeting,synthetic_augmented,validation
+إيه الموجود في Ras Mohammed؟,place_info,synthetic_augmented,validation
+من فضلك الجو عامل إيه في الأقصر؟ بالله عليك,weather,synthetic_augmented,validation
+محتاج How can I book أهرامات الجيزة?,booking,synthetic_augmented,validation
+قارن بين Pyramids وEgyptian Museum,compare_places,synthetic_augmented,validation
+عايزين ابحث عن cafes بمنطقة أسوان لو تقدر,search_places,synthetic_augmented,validation
+نفسي عايز أعرف الطقس في الجيزة,weather,synthetic_augmented,validation
+ممكن محتاج شرح بسيط لـ إعداد سيرة ذاتية دلوقتي,out_of_scope,synthetic_augmented,validation
+هاي يا تحية طيبة؟,greeting,synthetic_augmented,validation
+عاوز احكيلي عن Grand Egyptian Museum كده,place_info,synthetic_augmented,validation
+ممكن احجزلي زيارة لـ Pyramids,booking,synthetic_augmented,validation
+ساعدني في أفضل طريقة لـ شراء موبايل إيه؟ من فضلك,out_of_scope,synthetic_augmented,validation
+عايزين إيه الموجود في السوق القديم؟ لو تقدر,place_info,synthetic_augmented,validation
+من فضلك Directions to Blue Hole بالله عليك,directions,synthetic_augmented,validation
+هاي يا إزي الدنيا، عندي سؤال,greeting,synthetic_augmented,validation
+أوكي، طيب لو معايا أطفال؟ بالله عليك,follow_up,synthetic_augmented,validation
+ممكن قارن المسافة والتكلفة بين Egyptian Museum وRas Mohammed,compare_places,synthetic_augmented,validation
+عاوز درجة الحرارة في بورسعيد النهارده كام؟ لو تقدر,weather,synthetic_augmented,validation
+من فضلك إيه الفعاليات الموجودة في القاهرة,activities,synthetic_augmented,validation
+بقولك اعمل plan يوم بيوم في الغردقة؟,trip_planning,synthetic_augmented,validation
+طيب Is there another option?,follow_up,synthetic_augmented,validation
+من فضلك Plan a نص يوم trip to طنطا with 2000 جنيه كده,trip_planning,synthetic_augmented,validation
+يا ريت هاتلي طريق الوصول لـ أهرامات الجيزة من فضلك,directions,synthetic_augmented,validation
+من فضلك المكان بعيد عن Cairo؟ لو تقدر,directions,synthetic_augmented,validation
+من فضلك احكيلي عن المتحف الكبير من فضلك,place_info,synthetic_augmented,validation
+لو سمحت ممكن نشتغل على كتابة CV؟ لو سمحت,out_of_scope,synthetic_augmented,validation
+هاي يا عامل إيه؟!,greeting,synthetic_augmented,validation
+أختار الأهرامات ولا كورنيش الإسكندرية للخروجة؟,compare_places,synthetic_augmented,validation
+عاوز قسملي أيام الرحلة في بورسعيد لو تقدر,trip_planning,synthetic_augmented,validation
+نفسي هل الطقس يسمح بفسحة في الجيزة؟ كده,weather,synthetic_augmented,validation
+عايز Which one is more family friendly: Pyramids or Khan El Khalili? كده,compare_places,synthetic_augmented,validation
+المسافة بين دهب والسوق القديم كام؟ من فضلك,directions,synthetic_augmented,validation
+عاوز عايز اقتراح لمكان shopping malls كده,recommend_places,synthetic_augmented,validation
+محتاج How can I book برج القاهرة?,booking,synthetic_augmented,validation
+يا ريت اعمل مقارنة بين معبد الأقصر ووادي الريان بسرعة,compare_places,synthetic_augmented,validation
+عاوز Find أماكن تاريخية around Dahab بالله عليك,search_places,synthetic_augmented,validation
+هل الطقس يسمح بفسحة في دهب؟,weather,synthetic_augmented,validation
+عاوز فين ألاقي museums في القاهرة كده,search_places,synthetic_augmented,validation
+لو سمحت محتاج أعرف طريقة الحجز في قلعة صلاح الدين من فضلك,booking,synthetic_augmented,validation
+ممكن رشحلي نشاط photography spots في اسكندرية بسرعة,activities,synthetic_augmented,validation
+من فضلك المسافة بين شرم الشيخ والأهرامات كام؟ بسرعة,directions,synthetic_augmented,validation
+عايزين What is Grand Egyptian Museum like? كده,place_info,synthetic_augmented,validation
+يا ريت اعمل جدول زيارة لأماكن في Dahab,trip_planning,synthetic_augmented,validation
+نفسي Build an itinerary for Dahab من فضلك,trip_planning,synthetic_augmented,validation
+عاوز أنهي أحسن Khan El Khalili ولا شاطئ اللاجونا؟,compare_places,synthetic_augmented,validation
+اعمل plan يوم بيوم في الجيزة لو تقدر,trip_planning,synthetic_augmented,validation
+يا ريت رشحلي مصادر لـ شرح API لو سمحت,out_of_scope,synthetic_augmented,validation
+لو سمحت هو قلعة صلاح الدين يستاهل الزيارة,place_info,synthetic_augmented,validation
+مرحبا يا إزيك يا شات,greeting,synthetic_augmented,validation
+لو سمحت ابحث عن shopping malls بمنطقة الجيزة,search_places,synthetic_augmented,validation
+لو سمحت قسملي أيام الرحلة في بورسعيد,trip_planning,synthetic_augmented,validation
+Hi إزي حضرتك، عامل إيه؟,greeting,synthetic_augmented,validation
+عايزين هل Karnak Temple مفتوح للزيارة؟؟,place_info,synthetic_augmented,validation
+يا ريت عايز directions لـ Bibliotheca Alexandrina,directions,synthetic_augmented,validation
+من فضلك عايز reservation في خان الخليلي لو تقدر,booking,synthetic_augmented,validation
+محتاج محتاج أعرف طريقة الحجز في أهرامات الجيزة كده,booking,synthetic_augmented,validation
+Plan a a week trip to Cairo with ميزانية مفتوحة بسرعة,trip_planning,synthetic_augmented,validation
+يا ريت Find parks around طنطا بسرعة,search_places,synthetic_augmented,validation
+ممكن عايز نشاط مناسب لـ أصحابي في طنطا,activities,synthetic_augmented,validation
+يا ريت هل Pyramids مناسب للعائلات؟؟,place_info,synthetic_augmented,validation
+ساعدني في ممكن تديني نصايح عن سعر الدولار؟,out_of_scope,synthetic_augmented,validation
+يا ريت رشحلي مكان حلو في Alexandria,recommend_places,synthetic_augmented,validation
+عاوز هو الأهرامات يستاهل الزيارة؟ بالله عليك,place_info,synthetic_augmented,validation
+عايز عايز أأكد حجز أهرامات الجيزة بسرعة,booking,synthetic_augmented,validation
+بقولك الجو عامل إيه في Luxor؟ بالله عليك,weather,synthetic_augmented,validation
+ممكن What's special about Blue Hole?,place_info,synthetic_augmented,validation
+عايز ازاي اروح ممشى أهل مصر,directions,synthetic_augmented,validation
+محتاج المكان بعيد عن الإسكندرية؟ من فضلك,directions,synthetic_augmented,validation
+يعني طب رشح حاجة أرخص,follow_up,synthetic_augmented,validation
+بالمناسبة، ممكن توسع الاختيارات؟,follow_up,synthetic_augmented,validation
+عايزين إيه تفاصيل معبد الأقصر؟؟,place_info,synthetic_augmented,validation
+بقولك إيه الموجود في مكتبة الإسكندرية؟ بسرعة,place_info,synthetic_augmented,validation
+عايز المكان بعيد عن شرم الشيخ؟ بالله عليك,directions,synthetic_augmented,validation
+لو سمحت Search for museums in شرم الشيخ لو تقدر,search_places,synthetic_augmented,validation
+فيه مطر في Luxor؟,weather,synthetic_augmented,validation
+طيب كمان طب ممكن حاجة أبسط؟؟,follow_up,synthetic_augmented,validation
+عايز عايز ترشيح لمكان في بورسعيد كده,recommend_places,synthetic_augmented,validation
+رشحلي خروجة في Luxor بسرعة,recommend_places,synthetic_augmented,validation
+بسرعة عندي سؤال بخصوص إعداد عرض تقديمي,out_of_scope,synthetic_augmented,validation
+محتاج اقترح عليا مكان مناسب كده,recommend_places,synthetic_augmented,validation
+عايزين حجز لعدد couple في أهرامات الجيزة بالله عليك,booking,synthetic_augmented,validation
+طب ممكن واحد تاني؟ طب؟,follow_up,synthetic_augmented,validation
+"Which is better, Khan El Khalili or Pyramids?",compare_places,synthetic_augmented,validation
+يا ريت محتار أخرج فين بـ المنصورة لو تقدر,recommend_places,synthetic_augmented,validation
+ممكن عايز حاجات تتعمل في مرسى مطروح,activities,synthetic_augmented,validation
+من فضلك إيه الفرق بين Grand Egyptian Museum وKarnak Temple؟ كده,compare_places,synthetic_augmented,validation
+محتاج ساعدني أختار بين برج القاهرة وPyramids,compare_places,synthetic_augmented,validation
+ممكن اعمل برنامج سياحي في Alexandria لمدة نص يوم,trip_planning,synthetic_augmented,validation
+عايزين المكان بعيد عن اسكندرية؟ كده,directions,synthetic_augmented,validation
+اختارلي واحد منهم بقى,follow_up,synthetic_augmented,validation
+How do I get to Blue Hole from الأقصر? بسرعة,directions,synthetic_augmented,validation
+عاوز Things to do in Dahab لو تقدر,activities,synthetic_augmented,validation
+من فضلك أنهي أحسن Pyramids ولا المتحف الكبير لو تقدر,compare_places,synthetic_augmented,validation
+طيب كمان طيب بالنسبة للمواصلات؟ بالله عليك,follow_up,synthetic_augmented,validation
+بقولك إيه أحسن مكان أروحه في أسوان؟,recommend_places,synthetic_augmented,validation
+عاوز Directions to شاطئ اللاجونا,directions,synthetic_augmented,validation
+توقعات الجو في شرم الشيخ للأيام الجاية لو تقدر,weather,synthetic_augmented,validation
+عاوز عايز itinerary لـ اسكندرية لمدة يوم بسرعة,trip_planning,synthetic_augmented,validation
+Where are the shopping malls in Cairo? بالله عليك,search_places,synthetic_augmented,validation
+محتاج أقرب أماكن هادية في القاهرة لو تقدر,search_places,synthetic_augmented,validation
+ممكن فيه حجز متاح لـ two people؟,booking,synthetic_augmented,validation
+"احنا عايزين Which is better, الأهرامات or شاطئ اللاجونا?",compare_places,synthetic_augmented,validation
+محتاج How can I reach Old Market? بالله عليك,directions,synthetic_augmented,validation
+لو سمحت أفضل مكان للفسحة في Marsa Matrouh إيه؟ من فضلك,recommend_places,synthetic_augmented,validation
+Activities in Aswan,activities,synthetic_augmented,validation
+مساء الخير يا Hello يا مساعد,greeting,synthetic_augmented,validation
+بقولك What do you recommend in اسكندرية?,recommend_places,synthetic_augmented,validation
+عايز What can you tell me about شراء سيارة? دلوقتي,out_of_scope,synthetic_augmented,validation
+يا ريت دورلي على أماكن تصوير في Aswan,search_places,synthetic_augmented,validation
+عايزين ألبس إيه لو رايح Marsa Matrouh؟ بسرعة,weather,synthetic_augmented,validation
+عاوز ابحث عن مطاعم seafood بمنطقة أسوان كده,search_places,synthetic_augmented,validation
+عاوز اختارلي مكان حلو في الفيوم من فضلك,recommend_places,synthetic_augmented,validation
+عاوز خط سير رحلة 5 أيام لـ Alexandria لو تقدر,trip_planning,synthetic_augmented,validation
+مساء الخير يا تحياتي، عندي سؤال,greeting,synthetic_augmented,validation
+بقولك ازاي اروح وادي الريان,directions,synthetic_augmented,validation
+مرحبا يا عامل إيه؟؟,greeting,synthetic_augmented,validation
+من فضلك قارن المسافة والتكلفة بين Karnak Temple وKhan El Khalili؟,compare_places,synthetic_augmented,validation
+من فضلك عايز أعرف أماكن أماكن مجانية في Sharm El Sheikh,search_places,synthetic_augmented,validation
+عايز أعرف مميزات Al-Azhar Park بسرعة,place_info,synthetic_augmented,validation
+بقولك Search for أماكن هادية in Luxor لو تقدر,search_places,synthetic_augmented,validation
+عاوز درجة الحرارة في القاهرة النهارده كام؟؟,weather,synthetic_augmented,validation
+عاوز طريق المتحف المصري من هنا,directions,synthetic_augmented,validation
+لو سمحت رشحلي نشاط مطاعم seafood في Hurghada لو تقدر,activities,synthetic_augmented,validation
+إجراءات الحجز في Bibliotheca Alexandrina إيه؟؟,booking,synthetic_augmented,validation
+ممكن الطريق لـ Pyramids من Cairo إيه؟؟,directions,synthetic_augmented,validation
+What can I do in Luxor? بالله عليك,activities,synthetic_augmented,validation
+أهلا يا بداية جديدة,greeting,synthetic_augmented,validation
+لو سمحت ممكن نتائج أماكن فخمة في Sharm El Sheikh بالله عليك,search_places,synthetic_augmented,validation
+عايزين Where should I go in اسكندرية? بالله عليك,recommend_places,synthetic_augmented,validation
+فيه أنشطة للأطفال في Alexandria؟ من فضلك,activities,synthetic_augmented,validation
+احنا عايزين عايز أعرف الطقس في Marsa Matrouh؟,weather,synthetic_augmented,validation
+يا ريت How do I do اقتراح فيلم?,out_of_scope,synthetic_augmented,validation
+بقولك أنشطة ممتعة في Sharm El Sheikh,activities,synthetic_augmented,validation
+احنا عايزين Book a table at Karnak Temple,booking,synthetic_augmented,validation
+نفسي فيه مغامرات في أسوان من فضلك,activities,synthetic_augmented,validation
+عايزين عايز أعرف مميزات مكتبة الإسكندرية من فضلك,place_info,synthetic_augmented,validation
+نفسي Weather in المنصورة,weather,synthetic_augmented,validation
+عايزين Weather in Hurghada بسرعة,weather,synthetic_augmented,validation
+عايز Can you help with تفسير مصطلح? لو سمحت,out_of_scope,synthetic_augmented,validation
+محتاج قارنلي المكانين من حيث السعر والزحمة كده,compare_places,synthetic_augmented,validation
+لو سمحت Which one is more family friendly: معبد الكرنك or المتحف الكبير?؟,compare_places,synthetic_augmented,validation
+لو سمحت How can I book Khan El Khalili?؟,booking,synthetic_augmented,validation
+Hello Good morning,greeting,synthetic_augmented,validation
+طيب طب الأسعار؟ من فضلك,follow_up,synthetic_augmented,validation
+عايزين الجو عامل إيه في اسكندرية؟؟,weather,synthetic_augmented,validation
+لو سمحت اعمللي خطة لـ مشكلة في ويندوز بالتفصيل,out_of_scope,synthetic_augmented,validation
+ممكن نظملي فسحة في Giza لمدة 3 days بسرعة,trip_planning,synthetic_augmented,validation
+Hello assistant، عندي سؤال,greeting,synthetic_augmented,validation
+يا ريت How can I reach معبد الكرنك? بسرعة,directions,synthetic_augmented,validation
+بقولك المكان Pyramids ده عامل إزاي؟,place_info,synthetic_augmented,validation
+نفسي Where are the quiet places in القاهرة? لو تقدر,search_places,synthetic_augmented,validation
+بقولك وريني الطريق لـ ممشى أهل مصر,directions,synthetic_augmented,validation
+احنا عايزين طريق أهرامات الجيزة من هنا,directions,synthetic_augmented,validation
+ممكن درجة الحرارة في Luxor النهارده كام؟ بالله عليك,weather,synthetic_augmented,validation
+احنا عايزين عايز أأكد حجز أهرامات الجيزة,booking,synthetic_augmented,validation
+من فضلك أنهي أحسن Ras Mohammed ولا وادي الريان؟؟,compare_places,synthetic_augmented,validation
+سؤال: عندي سؤال بخصوص شرح الذكاء الاصطناعي بالله عليك,out_of_scope,synthetic_augmented,validation
+عاوز Find أماكن للأطفال around Cairo؟,search_places,synthetic_augmented,validation
+بقولك إيه الفعاليات الموجودة في دهب؟ بسرعة,activities,synthetic_augmented,validation
+عايز إيه تفاصيل المتحف الكبير,place_info,synthetic_augmented,validation
+أوكي، Any other suggestions?، ممكن؟,follow_up,synthetic_augmented,validation
+يا ريت ساعدني أختار بين المتحف المصري والسوق القديم لو تقدر,compare_places,synthetic_augmented,validation
+اعمل خطة مذاكرة أسبوع,out_of_scope,synthetic_augmented,validation
+عايزين How do I get to Egyptian Museum from مرسى مطروح? بسرعة,directions,synthetic_augmented,validation
+بقولك What do you recommend in الإسكندرية? لو تقدر,recommend_places,synthetic_augmented,validation
+لو سمحت Plan my vacation in Giza,trip_planning,synthetic_augmented,validation
+عايزين فين ألاقي restaurants في Fayoum؟,search_places,synthetic_augmented,validation
+بقولك Can I reserve at كورنيش الإسكندرية?؟,booking,synthetic_augmented,validation
+يا ريت هو Ras Mohammed يستاهل الزيارة؟,place_info,synthetic_augmented,validation
+لو سمحت وريني الطريق لـ Bibliotheca Alexandrina,directions,synthetic_augmented,validation
+أهلا يا مساء الورد يا مساعد,greeting,synthetic_augmented,validation
+أهلا يا Can you help?، عندي سؤال,greeting,synthetic_augmented,validation
+يا ريت الجو الأسبوع ده في طنطا كده,weather,synthetic_augmented,validation
+إيه الفرق بين مكتبة الإسكندرية وKhan El Khalili لو تقدر,compare_places,synthetic_augmented,validation
+بقولك What can I do in اسكندرية?,activities,synthetic_augmented,validation
+بسرعة اشرحلي تسويق منتج,out_of_scope,synthetic_augmented,validation
+تحياتي؟,greeting,synthetic_augmented,validation
+بقولك عايز أتحرك لـ محمية رأس محمد من Luxor,directions,synthetic_augmented,validation
+من فضلك اعمل برنامج سياحي في Alexandria لمدة weekend لو تقدر,trip_planning,synthetic_augmented,validation
+يا ريت عايز برنامج يشمل أماكن فخمة في Giza من فضلك,trip_planning,synthetic_augmented,validation
+محتاج Can I reserve at معبد الأقصر? لو تقدر,booking,synthetic_augmented,validation
+عايز أختار خان الخليلي ولا المتحف المصري للخروجة؟ بسرعة,compare_places,synthetic_augmented,validation
+عاوز عايز حاجات تتعمل في شرم الشيخ بالله عليك,activities,synthetic_augmented,validation
+How can I book Al-Azhar Park? بسرعة,booking,synthetic_augmented,validation
+احنا عايزين أركب إيه عشان أروح Grand Egyptian Museum؟ بسرعة,directions,synthetic_augmented,validation
+لو سمحت ممكن تساعدني في حجز معبد الأقصر؟ بالله عليك,booking,synthetic_augmented,validation
+عايزين ألبس إيه لو رايح المنصورة؟,weather,synthetic_augmented,validation
+عايز عايز itinerary لـ بورسعيد لمدة نص يوم من فضلك,trip_planning,synthetic_augmented,validation
+ممكن عايز أعرف مميزات الأهرامات؟,place_info,synthetic_augmented,validation
+بقولك فيه مغامرات في Dahab؟ بسرعة,activities,synthetic_augmented,validation
+أهلا يا بداية جديدة 😊,greeting,synthetic_augmented,validation
+عاوز اقترح عليا مكان مناسب بالله عليك,recommend_places,synthetic_augmented,validation
+نفسي ممكن نتائج مطاعم في الغردقة؟ كده,search_places,synthetic_augmented,validation
+بقولك اعمل plan يوم بيوم في Marsa Matrouh بالله عليك,trip_planning,synthetic_augmented,validation
+لو سمحت Which one is more family friendly: Ras Mohammed or خان الخليلي?,compare_places,synthetic_augmented,validation
+محتاج Plan a 2 days trip to المنصورة with ميزانية متوسطة بالله عليك,trip_planning,synthetic_augmented,validation
+أوكي، What else? طب؟,follow_up,synthetic_augmented,validation
+محتاج هل Cairo Tower مفتوح للزيارة؟ كده,place_info,synthetic_augmented,validation
+لو سمحت اقترح فعاليات في اسكندريه من فضلك,activities,synthetic_augmented,validation
+What's special about Khan El Khalili?,place_info,synthetic_augmented,validation
+نفسي دورلي على museums في بورسعيد بالله عليك,search_places,synthetic_augmented,validation
+بقولك إيه الفعاليات الموجودة في Aswan؟؟,activities,synthetic_augmented,validation
+أوكي، مش فاهم، وضح,follow_up,synthetic_augmented,validation
+محتاج هل لازم أحجز قبل ما أروح أهرامات الجيزة؟ بالله عليك,booking,synthetic_augmented,validation
+ساعدني في محتاج شرح بسيط لـ شرح الذكاء الاصطناعي بالتفصيل,out_of_scope,synthetic_augmented,validation
+طب هل فيه حاجة قريبة؟,follow_up,synthetic_augmented,validation
+عايزين Book a table at Khan El Khalili بسرعة,booking,synthetic_augmented,validation
+احنا عايزين إيه الأنشطة اللي أقدر أعملها في القاهرة؟ بسرعة,activities,synthetic_augmented,validation
+تمام، ممكن واحد تاني؟ من فضلك,follow_up,synthetic_augmented,validation
+بسرعة اشرحلي خطة غذائية بالله عليك,out_of_scope,synthetic_augmented,validation
+يا ريت اقترح فعاليات في مرسى مطروح لو تقدر,activities,synthetic_augmented,validation
+عايز محتاج أعرف طريقة الحجز في السوق القديم؟,booking,synthetic_augmented,validation
+ممكن هل الجو مناسب للخروج في المنصورة؟ من فضلك,weather,synthetic_augmented,validation
+عاوز أقرب أماكن للعائلات في الجيزة لو تقدر,search_places,synthetic_augmented,validation
+لو سمحت ممكن نشتغل على كتابة إيميل؟,out_of_scope,synthetic_augmented,validation
+عايز What can you tell me about تنظيم الوقت? كمان,out_of_scope,synthetic_augmented,validation
+بس ممكن توسع الاختيارات؟,follow_up,synthetic_augmented,validation
+How do I do مشكلة في ويندوز? بالله عليك,out_of_scope,synthetic_augmented,validation
+مساء الخير يا يا مساعد,greeting,synthetic_augmented,validation
+محتاج What can I do in Marsa Matrouh?؟,activities,synthetic_augmented,validation
+لو سمحت ألبس إيه لو رايح Dahab؟ بسرعة,weather,synthetic_augmented,validation
+طيب كمان عايز اقتراح تاني طب؟,follow_up,synthetic_augmented,validation
+احنا عايزين وريني الطريق لـ Al-Azhar Park,directions,synthetic_augmented,validation
+لو سمحت Where are the parks in Marsa Matrouh? لو تقدر,search_places,synthetic_augmented,validation
+يا ريت Plan my vacation in مرسى مطروح بالله عليك,trip_planning,synthetic_augmented,validation
+يعني ممكن نكمل؟ من فضلك,follow_up,synthetic_augmented,validation
+محتاج عايز ترشيح لمكان في القاهرة كده,recommend_places,synthetic_augmented,validation
+من فضلك أنهي أحسن برج القاهرة ولا ممشى أهل مصر؟ بالله عليك,compare_places,synthetic_augmented,validation
+إيه الفعاليات الموجودة في Sharm El Sheikh كده,activities,synthetic_augmented,validation
+احنا عايزين مش عارف أروح فين في Aswan، تنصحني بإيه؟؟,recommend_places,synthetic_augmented,validation
+المكان بعيد عن الأقصر؟ لو تقدر,directions,synthetic_augmented,validation
+من فضلك إيه تفاصيل أهرامات الجيزة؟ بالله عليك,place_info,synthetic_augmented,validation

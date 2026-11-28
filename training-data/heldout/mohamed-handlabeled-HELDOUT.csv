@@ -1,0 +1,42 @@
+text,intent,source,split
+إيه أحلى أماكن للخروجات في إسكندرية؟,recommend_places,owner_hand_labeled,heldout
+فين ممكن أروح أغير جو؟,recommend_places,owner_hand_labeled,heldout
+عايز أفسح خطيبتي في مكان حلو,recommend_places,owner_hand_labeled,heldout
+رشحلي كافيه حلو في القاهرة,recommend_places,owner_hand_labeled,heldout
+هاتلي أماكن سياحية في أسوان,search_places,owner_hand_labeled,heldout
+شوفلي شواطئ في الساحل الشمالي,search_places,owner_hand_labeled,heldout
+عايز ألاقي مولات في التجمع,search_places,owner_hand_labeled,heldout
+هو برج القاهرة موجود فين؟,place_info,owner_hand_labeled,heldout
+هو فيه باركينج عند المكان؟,place_info,owner_hand_labeled,heldout
+قولي تفاصيل عن مكتبة إسكندرية,place_info,owner_hand_labeled,heldout
+المكان مناسب لكرسي متحرك؟,place_info,owner_hand_labeled,heldout
+أوصل للمعادي من وسط البلد إزاي؟,directions,owner_hand_labeled,heldout
+أروح برج القاهرة من التحرير إزاي؟,directions,owner_hand_labeled,heldout
+المسافة بين القاهرة والعين السخنة قد إيه؟,directions,owner_hand_labeled,heldout
+أقرب محطة مترو للمتحف إيه؟,directions,owner_hand_labeled,heldout
+احجزلي طاولة في مطعم بكرة,booking,owner_hand_labeled,heldout
+عايز أحجز تذاكر دخول للمتحف,booking,owner_hand_labeled,heldout
+عايز ألغي الحجز اللي عملته,booking,owner_hand_labeled,heldout
+الحجز بيكون من الموقع ولا من هناك؟,booking,owner_hand_labeled,heldout
+هنقضي يوم في الفيوم نروح فين بالترتيب؟,trip_planning,owner_hand_labeled,heldout
+أنا مسافر أسوان ٤ أيام أعمل إيه؟,trip_planning,owner_hand_labeled,heldout
+عايز أفسح الأطفال يوم كامل,trip_planning,owner_hand_labeled,heldout
+إيه الأنشطة اللي ممكن نعملها في دهب؟,activities,owner_hand_labeled,heldout
+فيه غطس في شرم الشيخ؟,activities,owner_hand_labeled,heldout
+إيه اللي ممكن أعمله في الأقصر؟,activities,owner_hand_labeled,heldout
+فيه أماكن للتسلق؟,activities,owner_hand_labeled,heldout
+قارنلي بين الفندقين دول,compare_places,owner_hand_labeled,heldout
+أختار ده ولا المكان التاني؟,compare_places,owner_hand_labeled,heldout
+إيه الأفضل لرحلة يوم واحد الفيوم ولا العين السخنة؟,compare_places,owner_hand_labeled,heldout
+أروح أنهي واحد لو معايا أطفال؟,compare_places,owner_hand_labeled,heldout
+فيه احتمال مطر في القاهرة بكرة؟,weather,owner_hand_labeled,heldout
+ألبس تقيل لو رايح سانت كاترين؟,weather,owner_hand_labeled,heldout
+هتمطر النهارده ولا لأ؟,weather,owner_hand_labeled,heldout
+فيه رياح جامدة على البحر؟,weather,owner_hand_labeled,heldout
+مساء الخير يا كبير,greeting,owner_hand_labeled,heldout
+السلام عليكم,greeting,owner_hand_labeled,heldout
+صباح الخير,greeting,owner_hand_labeled,heldout
+هو إنت مين؟,out_of_scope,owner_hand_labeled,heldout
+حللي المعادلة دي,out_of_scope,owner_hand_labeled,heldout
+اعمللي أكلة سهلة,out_of_scope,owner_hand_labeled,heldout
+عايز أشتغل من البيت,out_of_scope,owner_hand_labeled,heldout

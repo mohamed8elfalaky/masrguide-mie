@@ -1,0 +1,126 @@
+text,intent,source,split
+عايز أخرج في القاهرة فين؟,recommend_places,owner_hand_labeled,train
+رشحلي حتة حلوة أروحها النهارده,recommend_places,owner_hand_labeled,train
+نفسي أروح مكان جديد ومش تقليدي,recommend_places,owner_hand_labeled,train
+عاوز مكان أخرج فيه مع صحابي,recommend_places,owner_hand_labeled,train
+اقترح عليا أماكن حلوة في الجيزة,recommend_places,owner_hand_labeled,train
+عايز مكان هادي أقعد فيه شوية,recommend_places,owner_hand_labeled,train
+رشحلي مكان مناسب للعيلة,recommend_places,owner_hand_labeled,train
+عاوز خروجة حلوة ومش غالية,recommend_places,owner_hand_labeled,train
+فيه أماكن حلوة في شرم الشيخ؟,recommend_places,owner_hand_labeled,train
+إيه الأماكن اللي تستاهل الزيارة في الأقصر؟,recommend_places,owner_hand_labeled,train
+بص أنا زهقان وعايز أخرج أروح فين,recommend_places,owner_hand_labeled,train
+عايز مكان فيه مناظر حلوة وتصوير,recommend_places,owner_hand_labeled,train
+دورلي على مطاعم في الزمالك,search_places,owner_hand_labeled,train
+عايز ألاقي كافيه قريب مني,search_places,owner_hand_labeled,train
+فيه فنادق في الغردقة؟,search_places,owner_hand_labeled,train
+عايز أدور على متاحف في القاهرة,search_places,owner_hand_labeled,train
+ابحث عن مطاعم إيطالي في مصر الجديدة,search_places,owner_hand_labeled,train
+فين الأماكن اللي فيها ألعاب للأطفال؟,search_places,owner_hand_labeled,train
+عايز مكان أكل كشري في وسط البلد,search_places,owner_hand_labeled,train
+فيه حدائق عامة في مدينة نصر؟,search_places,owner_hand_labeled,train
+دور على أماكن تخييم في سينا,search_places,owner_hand_labeled,train
+هاتلي كل الكافيهات اللي في المعادي,search_places,owner_hand_labeled,train
+ابحثلي عن أماكن فيها بولينج,search_places,owner_hand_labeled,train
+المتحف المصري بيفتح الساعة كام؟,place_info,owner_hand_labeled,train
+قولي معلومات عن وادي الريان,place_info,owner_hand_labeled,train
+إيه نظام الدخول للأهرامات؟,place_info,owner_hand_labeled,train
+المكان ده مناسب للأطفال ولا لأ؟,place_info,owner_hand_labeled,train
+عايز أعرف مواعيد قصر عابدين,place_info,owner_hand_labeled,train
+الشاطئ ده رملي ولا صخري؟,place_info,owner_hand_labeled,train
+هو المكان بيبقى زحمة يوم الجمعة؟,place_info,owner_hand_labeled,train
+فيه حمامات جوه المكان؟,place_info,owner_hand_labeled,train
+المكان ده بيقفل الساعة كام؟,place_info,owner_hand_labeled,train
+هو مسموح بالتصوير هناك؟,place_info,owner_hand_labeled,train
+احكيلي عن تاريخ قلعة صلاح الدين,place_info,owner_hand_labeled,train
+عايز أعرف أسعار تذاكر المتحف,place_info,owner_hand_labeled,train
+أروح إزاي للأهرامات من رمسيس؟,directions,owner_hand_labeled,train
+هو المكان بعيد عن محطة المترو؟,directions,owner_hand_labeled,train
+أركب إيه عشان أروح الزمالك؟,directions,owner_hand_labeled,train
+ممكن تقولي الطريق لحد مكتبة إسكندرية؟,directions,owner_hand_labeled,train
+المكان ده قريب من محطة القطر؟,directions,owner_hand_labeled,train
+أوصل هناك بالمواصلات إزاي؟,directions,owner_hand_labeled,train
+لو أنا في مدينة نصر أروح التجمع إزاي؟,directions,owner_hand_labeled,train
+أروح المطار من وسط البلد إزاي؟,directions,owner_hand_labeled,train
+فيه مواصلات مباشرة للمكان ده؟,directions,owner_hand_labeled,train
+أمشي من هنا ولا أركب؟,directions,owner_hand_labeled,train
+الطريق بياخد وقت قد إيه بالعربية؟,directions,owner_hand_labeled,train
+عايز أحجز فندق في الغردقة,booking,owner_hand_labeled,train
+ينفع أحجز تذكرة للأهرامات أونلاين؟,booking,owner_hand_labeled,train
+عايز أحجز رحلة سفاري,booking,owner_hand_labeled,train
+فيه حجز متاح يوم الخميس؟,booking,owner_hand_labeled,train
+ممكن أحجز غرفتين في الفندق؟,booking,owner_hand_labeled,train
+إزاي أأكد الحجز بتاعي؟,booking,owner_hand_labeled,train
+عايز أحجز رحلة لمدة ٣ أيام,booking,owner_hand_labeled,train
+ممكن أعدل ميعاد الحجز؟,booking,owner_hand_labeled,train
+فيه أماكن فاضية للحجز النهارده؟,booking,owner_hand_labeled,train
+احجزلي رحلة نيلية لشخصين,booking,owner_hand_labeled,train
+عايز حجز لشخص وطفلين,booking,owner_hand_labeled,train
+أعمل إيه في إسكندرية يومين؟,trip_planning,owner_hand_labeled,train
+ظبطلي برنامج رحلة ٣ أيام في القاهرة,trip_planning,owner_hand_labeled,train
+عايز جدول خروجات في شرم لمدة أسبوع,trip_planning,owner_hand_labeled,train
+خططلي رحلة عائلية في الأقصر,trip_planning,owner_hand_labeled,train
+عايز أزور كذا مكان في يوم واحد,trip_planning,owner_hand_labeled,train
+اعمللي برنامج سياحي رخيص في دهب,trip_planning,owner_hand_labeled,train
+رتبلي خروجة من الصبح لحد بالليل,trip_planning,owner_hand_labeled,train
+عايز رحلة شهر عسل في مصر,trip_planning,owner_hand_labeled,train
+خططلي ويك إند في الساحل,trip_planning,owner_hand_labeled,train
+قسملي الأماكن على يومين عشان ما نتعبش,trip_planning,owner_hand_labeled,train
+اعمل برنامج فيه مطاعم وأماكن سياحية,trip_planning,owner_hand_labeled,train
+عايز أزور القاهرة بأقل ميزانية,trip_planning,owner_hand_labeled,train
+فيه إيه نعمله في الغردقة غير البحر؟,activities,owner_hand_labeled,train
+ينفع أركب خيل هناك؟,activities,owner_hand_labeled,train
+إيه الأنشطة المناسبة للأطفال في المكان ده؟,activities,owner_hand_labeled,train
+عايز أجرب سفاري في الصحرا,activities,owner_hand_labeled,train
+ممكن نعمل كاياك فين؟,activities,owner_hand_labeled,train
+فيه ألعاب مائية في المكان؟,activities,owner_hand_labeled,train
+فيه رحلات بالبالون هناك؟,activities,owner_hand_labeled,train
+عايز نشاط حلو أنا وصحابي,activities,owner_hand_labeled,train
+هل ممكن نركب عجل في المنطقة دي؟,activities,owner_hand_labeled,train
+إيه أحسن نشاط وقت الغروب؟,activities,owner_hand_labeled,train
+عايز أجرّب حاجة مختلفة ومغامرة,activities,owner_hand_labeled,train
+أنهي أحسن دهب ولا شرم؟,compare_places,owner_hand_labeled,train
+القاهرة أحلى ولا إسكندرية للخروجة؟,compare_places,owner_hand_labeled,train
+إيه الفرق بين المتحف المصري والمتحف الكبير؟,compare_places,owner_hand_labeled,train
+أنهي أرخص في المصاريف الغردقة ولا الساحل؟,compare_places,owner_hand_labeled,train
+مين أحسن للعائلات، دهب ولا الغردقة؟,compare_places,owner_hand_labeled,train
+قارن بين المكانين من ناحية الزحمة,compare_places,owner_hand_labeled,train
+أنهي شاطئ أحسن فيهم؟,compare_places,owner_hand_labeled,train
+الفرق في الأسعار بينهم كبير؟,compare_places,owner_hand_labeled,train
+أنهي مكان مناسب أكتر لشهر العسل؟,compare_places,owner_hand_labeled,train
+قارنلي بين الاتنين من ناحية الأنشطة,compare_places,owner_hand_labeled,train
+أنهي فيهم المناظر أحلى؟,compare_places,owner_hand_labeled,train
+الدنيا عاملة إيه في إسكندرية النهارده؟,weather,owner_hand_labeled,train
+الجو في دهب هيبقى برد بالليل؟,weather,owner_hand_labeled,train
+درجة الحرارة في الغردقة كام؟,weather,owner_hand_labeled,train
+الجو مناسب للبحر يوم الجمعة؟,weather,owner_hand_labeled,train
+هتبقى فيه رياح في الساحل؟,weather,owner_hand_labeled,train
+الطقس في أسوان الأسبوع ده عامل إيه؟,weather,owner_hand_labeled,train
+فيه شبورة على طريق إسكندرية؟,weather,owner_hand_labeled,train
+الجو حر في الأقصر دلوقتي؟,weather,owner_hand_labeled,train
+درجة الحرارة بالليل هتنزل؟,weather,owner_hand_labeled,train
+هل الجو مناسب لرحلة سفاري؟,weather,owner_hand_labeled,train
+الطقس بكرة في شرم عامل إيه؟,weather,owner_hand_labeled,train
+إزيك يا صاحبي,greeting,owner_hand_labeled,train
+هاي,greeting,owner_hand_labeled,train
+صباح الفل,greeting,owner_hand_labeled,train
+أهلا بيك,greeting,owner_hand_labeled,train
+عامل إيه؟,greeting,owner_hand_labeled,train
+هاي يا بوت,greeting,owner_hand_labeled,train
+إزيك عامل إيه,greeting,owner_hand_labeled,train
+يا مساء النور,greeting,owner_hand_labeled,train
+أهلا وسهلا,greeting,owner_hand_labeled,train
+مسا مسا,greeting,owner_hand_labeled,train
+بقولك يا معلم,greeting,owner_hand_labeled,train
+أخبارك إيه,greeting,owner_hand_labeled,train
+اشرحلي قانون نيوتن,out_of_scope,owner_hand_labeled,train
+عايز أتعلم بايثون,out_of_scope,owner_hand_labeled,train
+اكتبلي شعر عن الحب,out_of_scope,owner_hand_labeled,train
+إيه أحسن موبايل أشتريه؟,out_of_scope,owner_hand_labeled,train
+عايز أعمل CV,out_of_scope,owner_hand_labeled,train
+مين كسب ماتش الأهلي امبارح؟,out_of_scope,owner_hand_labeled,train
+ساعدني أكتب إيميل للشغل,out_of_scope,owner_hand_labeled,train
+إزاي أتعلم إنجليزي؟,out_of_scope,owner_hand_labeled,train
+احكيلي نكتة,out_of_scope,owner_hand_labeled,train
+اشرحلي الذكاء الاصطناعي,out_of_scope,owner_hand_labeled,train
+كام سعر الدولار النهارده؟,out_of_scope,owner_hand_labeled,train

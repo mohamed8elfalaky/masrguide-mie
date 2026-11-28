@@ -1,0 +1,103 @@
+text,intent_mie,source,split
+عندي 3000 جنيه ويومين، رتبلي خروجة انا واصحابي,plan_trip,instinct_hand_written,heldout
+I have 3000 EGP and two days. Plan a trip for me and my friends.,plan_trip,instinct_hand_written,heldout
+عايز اقضي 3 ايام في اسوان مش عايز اصرف اكتر من 5000,plan_trip,instinct_hand_written,heldout
+نفسي اسافر الاقصر اسبوع ، ايه البرنامج؟,plan_trip,instinct_hand_written,heldout
+help me organise a weekend in Siwa,plan_trip,instinct_hand_written,heldout
+لو سمحت جهزلي برنامج لرحلة عائلية الى الغردقة لمدة اربعة ايام,plan_trip,instinct_hand_written,heldout
+خروجة يوم واحد في القاهرة الاسلامية,plan_trip,instinct_hand_written,heldout
+plan 2 days in alexandria 2500 egp,plan_trip,instinct_hand_written,heldout
+محتاج خطة سفر لشرم الشيخ تلات ليالي,plan_trip,instinct_hand_written,heldout
+i wanna go dahab for 5 days whats the itinerary,plan_trip,instinct_hand_written,heldout
+قسملي رحلة الفيوم على يومين وفيها اكل ومواصلات,plan_trip,instinct_hand_written,heldout
+سفرية لاسكندرية بميزانية 2000 جنيه ليومين,plan_trip,instinct_hand_written,heldout
+غير اليوم التاني وخليه ارخص,edit_plan,instinct_hand_written,heldout
+Change the second day and reduce the cost,edit_plan,instinct_hand_written,heldout
+الخطة غالية عليا، قللها,edit_plan,instinct_hand_written,heldout
+replace day 1 with something cheaper,edit_plan,instinct_hand_written,heldout
+ممكن تبدل اليوم التالت,edit_plan,instinct_hand_written,heldout
+make the trip more affordable please,edit_plan,instinct_hand_written,heldout
+اوفر لي في تكلفة اليوم الاول,edit_plan,instinct_hand_written,heldout
+can you swap the last day for another one,edit_plan,instinct_hand_written,heldout
+عايز اماكن تاريخية في الاسكندرية,discover,instinct_hand_written,heldout
+I want to visit historical destinations in Alexandria,discover,instinct_hand_written,heldout
+ايه الاماكن الدينية في القاهرة,discover,instinct_hand_written,heldout
+اقترح علي شواطئ حلوة في مطروح,discover,instinct_hand_written,heldout
+any safari spots near Fayoum?,discover,instinct_hand_written,heldout
+وريني حاجات مجانية اعملها في اسوان,discover,instinct_hand_written,heldout
+best diving places in the Red Sea,discover,instinct_hand_written,heldout
+فيه اماكن مش معروفة في مصر,discover,instinct_hand_written,heldout
+اماكن علاج طبيعي في مصر,discover,instinct_hand_written,heldout
+what should i see in Luxor,discover,instinct_hand_written,heldout
+فين نروح في بورسعيد,discover,instinct_hand_written,heldout
+recommend some museums in Cairo,discover,instinct_hand_written,heldout
+قارن بين سيوة والفيوم لرحلة 3 ايام,compare,instinct_hand_written,heldout
+Compare Siwa and Fayoum for a three-day vacation,compare,instinct_hand_written,heldout
+اسوان ولا الاقصر احسن,compare,instinct_hand_written,heldout
+"which is better, Alexandria or Port Said?",compare,instinct_hand_written,heldout
+الفرق بين الغردقة وشرم الشيخ ايه,compare,instinct_hand_written,heldout
+Luxor vs Aswan for tourists,compare,instinct_hand_written,heldout
+هل ازور المنيا ولا اسيوط,compare,instinct_hand_written,heldout
+ازاي اروح الاهرامات من الزقازيق,get_there,instinct_hand_written,heldout
+how do I get to Karnak Temple from Cairo,get_there,instinct_hand_written,heldout
+بكام الاتوبيس من القاهرة لاسوان,get_there,instinct_hand_written,heldout
+انا في طنطا وعايز اروح قلعة قايتباي,get_there,instinct_hand_written,heldout
+how far is Siwa from Cairo,get_there,instinct_hand_written,heldout
+فين اركن عربيتي جنب المتحف المصري,get_there,instinct_hand_written,heldout
+is there a train from Cairo to Luxor,get_there,instinct_hand_written,heldout
+البنزين لحد معبد ابو سمبل من اسوان هيبقى كام,get_there,instinct_hand_written,heldout
+كم من الوقت يستغرق الوصول للقلعة من القاهرة,get_there,instinct_hand_written,heldout
+directions to Abu Simbel from Aswan,get_there,instinct_hand_written,heldout
+اكل ايه جنب الاهرامات,food,instinct_hand_written,heldout
+where can I eat near the Egyptian Museum,food,instinct_hand_written,heldout
+عايز مطعم سمك قريب من قلعة قايتباي,food,instinct_hand_written,heldout
+recommend a kebab place close to Khan el-Khalili,food,instinct_hand_written,heldout
+هفطر فين جنب الحسين,food,instinct_hand_written,heldout
+any good seafood restaurants in Alexandria,food,instinct_hand_written,heldout
+مطاعم كويسة في الاقصر,food,instinct_hand_written,heldout
+فيه مكان عشا رومانسي جنب النيل,food,instinct_hand_written,heldout
+كام هتكلف الرحلة دي,budget,instinct_hand_written,heldout
+how much will this trip cost me in total,budget,instinct_hand_written,heldout
+هل 3000 جنيه تكفي لرحلة يومين في الاسكندرية,budget,instinct_hand_written,heldout
+احسب لي المصاريف,budget,instinct_hand_written,heldout
+estimate the total expenses please,budget,instinct_hand_written,heldout
+يعني اجهز كام فلوس للرحلة,budget,instinct_hand_written,heldout
+احكيلي عن قلعة صلاح الدين,place_info,instinct_hand_written,heldout
+what are the opening hours of the Egyptian Museum,place_info,instinct_hand_written,heldout
+بكام تذكرة معبد الكرنك,place_info,instinct_hand_written,heldout
+tell me about Karnak Temple,place_info,instinct_hand_written,heldout
+المتحف المصري الكبير بيفتح امتى,place_info,instinct_hand_written,heldout
+is the Citadel worth visiting,place_info,instinct_hand_written,heldout
+ايه اللي يتشاف في دير سانت كاترين,place_info,instinct_hand_written,heldout
+how long does the pyramids visit take,place_info,instinct_hand_written,heldout
+اقرب مستشفى للاهرامات,nearby_help,instinct_hand_written,heldout
+i need a pharmacy near the Citadel,nearby_help,instinct_hand_written,heldout
+فين صيدلية قريبة من الكرنك,nearby_help,instinct_hand_written,heldout
+emergency hospital close to Khan el Khalili,nearby_help,instinct_hand_written,heldout
+محتاج دكتور جنب المتحف المصري,nearby_help,instinct_hand_written,heldout
+الجو عامل ايه في اسوان النهاردة,weather,instinct_hand_written,heldout
+will it be hot in Luxor tomorrow,weather,instinct_hand_written,heldout
+هتمطر في اسكندرية الاسبوع الجاي,weather,instinct_hand_written,heldout
+best season to visit Siwa weather wise,weather,instinct_hand_written,heldout
+اهلا بيك,greet_help,instinct_hand_written,heldout
+hello there,greet_help,instinct_hand_written,heldout
+انت بتعمل ايه بالظبط,greet_help,instinct_hand_written,heldout
+شكرا ليك يا صديقي,greet_help,instinct_hand_written,heldout
+what can you help me with,greet_help,instinct_hand_written,heldout
+صباح النور,greet_help,instinct_hand_written,heldout
+قولي نكتة,other,instinct_hand_written,heldout
+who is the best football player,other,instinct_hand_written,heldout
+احجزلي فندق في الغردقة وادفع,other,instinct_hand_written,heldout
+what is the capital of France,other,instinct_hand_written,heldout
+ازاي اعمل كشري في البيت,other,instinct_hand_written,heldout
+سعر الدولار انهاردة كام,other,instinct_hand_written,heldout
+write me a poem,other,instinct_hand_written,heldout
+book a flight for me,other,instinct_hand_written,heldout
+ايه اخبار الماتش,other,instinct_hand_written,heldout
+عايز ازور المتحف المصري الكبير ازاي اوصله من اسكندرية,get_there,instinct_hand_written,heldout
+خطط لي رحلة سياحة دينية 3 ايام,plan_trip,instinct_hand_written,heldout
+family trip with restaurants and transportation,plan_trip,instinct_hand_written,heldout
+ممكن تعملي جدول لزيارة سيوه,plan_trip,instinct_hand_written,heldout
+ya3ni a3mel eh fi aswan,discover,instinct_hand_written,heldout
+ezay arou7 siwa men el 2ahera,get_there,instinct_hand_written,heldout
+3ayez a3mel trip lel gouna 3 ayam,plan_trip,instinct_hand_written,heldout
