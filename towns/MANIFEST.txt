@@ -1,6 +1,6 @@
 source: OpenStreetMap via Overpass API (place=city|town|village|hamlet|suburb|neighbourhood)
 license: ODbL 1.0, (c) OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 fetched: 2026-11-28
-rows: 3674 (17 of 27 governorates; PARTIAL), verified: false for every row
+rows: 4220 (27 governorates, uneven coverage), verified: false for every row
 note: gharbia query matched other areas; those rows were removed (bbox filter) and ids de-duplicated across files
-ba161cfca37b030f6ea281f4a6ad39041cd5b342d8b4a2ae23700d9a72077451  egypt_towns_osm_partial.csv
+2e8e4d103e38e446ebe0a071777342e7acdfa37d8f8140c3aac8adeaa1a1ad04  egypt_towns_osm.csv
