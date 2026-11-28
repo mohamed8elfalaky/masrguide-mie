@@ -1,0 +1,53 @@
+# Corpus sources registry
+# One entry per public source. A fetcher runs ONLY when:
+#   - robots.txt allows it AND the site's terms allow reuse, AND
+#   - the license is recorded here.
+# No login-gated scraping, no paid sources. Ever.
+# Status values: planned | active | blocked (with reason) | done
+
+sources:
+  - id: masrguide-core
+    name: MasrGuide verified core (our own 617 places + 464 services)
+    license: MasrGuide verified core — compiled from cited public sources (see source URL per record)
+    url: https://github.com/mohamed8elfalaky/masrguide
+    status: active
+    notes: Live data-v2.js, exported 2026-11-28. verified=true. The seed every other source is cross-checked against.
+
+  - id: wikipedia
+    name: Wikipedia (en + ar) — Egypt tourism articles
+    license: CC BY-SA 4.0
+    url: https://en.wikipedia.org
+    robots: https://en.wikipedia.org/robots.txt
+    status: planned
+    notes: Article text + infobox (coordinates, hours, prices where stated). Use the Action API / dumps, respect rate limits.
+
+  - id: wikidata
+    name: Wikidata — Egypt places, coordinates (P625), categories, official sites
+    license: CC0
+    url: https://www.wikidata.org
+    robots: https://www.wikidata.org/robots.txt
+    status: planned
+    notes: SPARQL queries by governorate + P625 coordinates. CC0, no attribution needed (cite the Q-id anyway).
+
+  - id: osm
+    name: OpenStreetMap — places, restaurants, hotels, services (Overpass API)
+    license: ODbL (Open Database License) — attribution required
+    url: https://www.openstreetmap.org
+    robots: https://www.openstreetmap.org/robots.txt
+    status: planned
+    notes: Overpass queries per governorate, free, no key. Keep osmId + tags. Phones only from phone/contact:phone tags.
+
+  - id: ministry
+    name: Government / ministry open pages (tourism, antiquities, ticket lists)
+    license: Per-page (record the page's own terms; if unclear, treat as all-rights-reserved and use facts only with citation, no copying)
+    url: https://www.mot.gov.eg
+    robots: https://www.mot.gov.eg/robots.txt
+    status: planned
+    notes: Ticket-price PDFs and official hours. Prices/hours ONLY where the page states them. Check robots.txt + terms per page before fetching.
+
+# Sources that were checked and REJECTED (do not re-add without a new decision):
+rejected:
+  - name: alazharpark.com
+    reason: Domain expired / hijacked (serves a dating-scam page). Never cite.
+  - name: cairotower.net
+    reason: Expired / parked. Never cite.

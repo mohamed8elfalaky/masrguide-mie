@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+corpus/corpus.json
+node_modules/
+.DS_Store
