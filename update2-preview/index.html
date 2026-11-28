@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MasrGuide | Smart Tourism Platform for Egypt — مصر جايد</title>
+<meta name="description" content="MasrGuide | Smart Tourism Platform for Egypt: دليلك الشامل للسياحة في مصر. أماكن حقيقية، صور وطرق وصول، أسعار تذاكر، خدمات قريبة، ومخطط رحلات ذكي.">
+<meta name="theme-color" content="#5b3a1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MasrGuide">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3.4">
+<script src="i18n-v2.js?v=3.5"></script>
+<script src="data-v2.js?v=3.4"></script>
+<script src="nearby-services.js?v=3.2"></script>
+</head>
+<body>
+<!-- [PREVIEW BUILD] Always-visible label so nobody confuses this static preview with the live app. Fixed at the top (never covers the chatbot button bottom-left or the gold pill bottom-right). -->
+<div id="preview-badge" dir="rtl">معاينة — Preview &nbsp;•&nbsp; نسخة تجريبية — ليست النسخة الحية</div>
+<style>
+/* [FIX lock-gate] neutral splash: logo only, visible from the first paint
+   until the appLock state is known. The [hidden] rule in styles.css wins
+   over display, so hiding it via .hidden works. */
+#lock-splash{position:fixed;inset:0;z-index:200;background:#f7f1e5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+#lock-splash[hidden]{display:none}
+#lock-splash .ls-logo{font-family:Cairo,Inter,sans-serif;font-size:28px;font-weight:800;color:#5b3a1e;line-height:1.1}
+#lock-splash .ls-sub{font-family:Cairo,Inter,sans-serif;font-size:13px;color:#8a6d3b}
+#lock-splash .ls-spin{width:28px;height:28px;border-radius:50%;border:3px solid #e7c65a;border-top-color:#5b3a1e;animation:lockspin 1s linear infinite}
+#lock-splash .ls-retry{font-family:Cairo,Inter,sans-serif;font-size:15px;font-weight:700;color:#fff;background:#5b3a1e;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+@keyframes lockspin{to{transform:rotate(360deg)}}
+</style>
+<!-- ===== شاشة انتظار القفل (شعار فقط حتى يُعرف وضع القفل) ===== -->
+<div id="lock-splash">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+    <svg viewBox="0 0 64 64" aria-hidden="true" style="width:76px;height:76px"><circle cx="50" cy="13" r="4.5" fill="#e7c65a"/><polygon points="10,50 22,30 34,50" fill="#a8821f"/><polygon points="24,50 40,14 40,50" fill="#e7c65a"/><polygon points="40,14 56,50 40,50" fill="#c9a227"/><rect x="8" y="50" width="48" height="2.5" fill="#5b3a1e"/></svg>
+    <div class="ls-logo">MasrGuide</div>
+    <div class="ls-sub">Explore Egypt</div>
+  </div>
+  <div class="ls-spin" aria-hidden="true"></div>
+  <button id="lock-retry" type="button" class="ls-retry" hidden onclick="window.MG_lockRetry &amp;&amp; window.MG_lockRetry()">🔄 إعادة المحاولة / Retry</button>
+</div>
+
+<!-- ===== شاشة اختيار اللغة (أول شاشة) ===== -->
+<section id="lang-screen" class="lang-screen hidden">
+  <div class="lang-card">
+    <div class="lang-logo"><svg class="logo-mark logo-mark-lg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="50" cy="13" r="4.5" fill="#e7c65a"/><polygon points="10,50 22,30 34,50" fill="#a8821f"/><polygon points="24,50 40,14 40,50" fill="#e7c65a"/><polygon points="40,14 56,50 40,50" fill="#c9a227"/><rect x="8" y="50" width="48" height="2.5" fill="#5b3a1e"/></svg></div>
+    <h1>MasrGuide</h1>
+    <p class="lang-sub">مصر جايد &nbsp;•&nbsp; Smart Tourism Platform for Egypt</p>
+    <p class="lang-q" data-i18n="chooseLang">اختر لغتك / Choose your language</p>
+    <div class="lang-btns" id="lang-btns"><!-- filled by app.js from MG_LANGS --></div>
+    <p class="lang-foot" data-i18n="langFoot">يمكنك تغيير اللغة في أي وقت من أعلى الصفحة</p>
+  </div>
+</section>
+
+<!-- ===== التطبيق ===== -->
+<div id="lock-screen" hidden></div>
+<div id="app" class="hidden">
+  <header class="topbar" dir="ltr">
+    <a class="brand" href="#/home">
+      <span class="brand-mark" id="brand-mark"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="50" cy="13" r="4.5" fill="#e7c65a"/><polygon points="10,50 22,30 34,50" fill="#a8821f"/><polygon points="24,50 40,14 40,50" fill="#e7c65a"/><polygon points="40,14 56,50 40,50" fill="#c9a227"/><rect x="8" y="50" width="48" height="2.5" fill="#5b3a1e"/></svg></span>
+      <span class="brand-text"><b id="brand-name">MasrGuide</b><small>Explore Egypt</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="#/home" data-nav="home" data-i18n="navHome">الرئيسية</a>
+      <a href="#/category/all" data-nav="explore" data-i18n="navExplore">استكشف</a>
+      <a href="#/trips" data-nav="trips" data-i18n="navTrips">رحلتي</a>
+      <a href="#/favorites" data-nav="favorites" data-i18n="navFav">المفضلة ♥</a>
+      <a href="#/account" data-nav="account" data-i18n="navAccount">حسابي</a>
+    </nav>
+    <div class="top-actions">
+      <button class="bell-btn" type="button" onclick="MG.showNotifications()" data-i18n-aria="notifications" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg><span class="bell-dot"></span></button>
+      <button class="lang-pill" type="button" onclick="MG.showLangScreen()" title="Language / اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="lang-label">العربية</span><span class="chev">▾</span></button>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <footer class="footer">
+    <p><b>MasrGuide — مصر جايد</b> • <span data-i18n="footNote">دليلك للسياحة في مصر — الأسعار تقريبية، تأكد قبل الزيارة.</span></p>
+    <p class="foot-small" id="foot-coverage"></p>
+    <p class="foot-small"><a href="#/credits" data-i18n="photoCredits">حقوق الصور / Photo credits</a></p>
+  </footer>
+
+  <nav id="bottom-nav" class="bottom-nav" aria-label="main">
+    <a href="#/home" data-bnav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg><span data-i18n="navHome">الرئيسية</span></a>
+    <a href="#/category/all" data-bnav="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="navExplore">استكشف</span></a>
+    <a href="#/trips" data-bnav="trips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12.5 21 3.5l-6.5 17-4.5-6.5z"/><path d="M21 3.5 10 14"/></svg><span data-i18n="navTrips">رحلتي</span></a>
+    <a href="#/favorites" data-bnav="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9z"/></svg><span data-i18n="navFav">المفضلة</span></a>
+    <a href="#/services" data-bnav="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span data-i18n="services">الخدمات</span></a>
+    <a href="#/account" data-bnav="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span data-i18n="navAccount">حسابي</span></a>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js?v=3.9"></script>
+</body>
+</html>
