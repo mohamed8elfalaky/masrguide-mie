@@ -138,7 +138,13 @@ const EXTRA_I18N = {
      entry alone cannot override the shipped label — the button below uses
      the NEW bdEditInputs key instead, which exists only here. */
   bdCreateAgain:{ar:'عدّل المدخلات',en:'Edit inputs'},
-  bdEditInputs:{ar:'عدّل المدخلات',en:'Edit inputs'}
+  bdEditInputs:{ar:'عدّل المدخلات',en:'Edit inputs'},
+  /* [Update 2 item A] saved-trip share link (local data only). */
+  shTripShare:{ar:'🔗 مشاركة الرحلة',en:'🔗 Share trip'},
+  shTripCopied:{ar:'تم نسخ رابط الرحلة ✓',en:'Trip link copied ✓'},
+  shTripCopyManual:{ar:'انسخ الرابط يدويًا:',en:'Copy the link manually:'},
+  shTripInvalid:{ar:'رابط مشاركة غير صالح',en:'Invalid share link'},
+  shTripImported:{ar:'تم فتح الرحلة المشتركة',en:'Shared trip opened'}
 };
 
 /* ---------- i18n ---------- */
@@ -1755,7 +1761,7 @@ function showNotifications(){
 function navKeyFor(hash){
   if(hash==="#/home" || hash==="" || hash==="#") return "home";
   if(hash.indexOf("#/category")===0 || hash.indexOf("#/place")===0) return "explore";
-  if(hash.indexOf("#/trips")===0 || hash.indexOf("#/trip/")===0 || hash.indexOf("#/planner")===0) return "trips";
+  if(hash.indexOf("#/trips")===0 || hash.indexOf("#/trip/")===0 || hash.indexOf("#/trip-shared")===0 || hash.indexOf("#/planner")===0) return "trips";
   if(hash.indexOf("#/favorites")===0) return "favorites";
   if(hash.indexOf("#/account")===0) return "account";
   if(hash.indexOf("#/services")===0) return "services";
@@ -1802,6 +1808,7 @@ function route(){
   if(parts[0]==="place") return renderPlace(parts[1]);
   if(parts[0]==="planner") return renderPlanner();
   if(parts[0]==="trips") return renderTrips();
+  if(parts[0]==="trip-shared") return renderSharedTrip(parts[1] || "");
   if(parts[0]==="trip" && parts[2]==="map") return renderTripMap(parts[1], +(parts[3]||1));
   if(parts[0]==="trip" && parts[2]==="edit") return renderTripEdit(parts[1]);
   if(parts[0]==="trip" && parts[2]==="day") return renderTripDay(parts[1], +(parts[3]||1));
@@ -3114,7 +3121,12 @@ function refreshDayMeals(tr, dayNum){
 function dayMealsHTML(tr, dayNum){
   var meals = dayMealsFor(tr, dayNum);
   if(!meals || !meals.length) return "";
-  if(meals.some(function(m){ return m.loading; })){
+  if(meals.some(function(m){ return m.loading; }) || !restaurantsData()){
+    /* Also refresh when the dataset has not landed yet even though the
+       stored meals are settled (e.g. a shared trip opened in a fresh
+       browser: the cuisine selects render with only "any" and cuisine
+       labels fall back to raw ids until restaurants.js arrives). The
+       re-render makes the reopened day view identical to the creator's. */
     mealsAfterLoad(function(){
       refreshDayMeals(tr, dayNum);
       var h = String(location.hash || "");
@@ -4316,6 +4328,117 @@ function tripFromPlan(plan){
   };
 }
 
+/* ---------- saved-trip share link (Update 2, item A) ----------
+   A saved trip is shared as a SELF-CONTAINED link: the trip (id, title,
+   dates, days with place ids + times, meals, services, cuisine) is
+   JSON-encoded in the URL hash (#/trip-shared/<base64url>). The preview
+   is local-data-only, so localStorage cannot cross browsers — the link
+   itself carries the trip, and a second signed-in (stub) user in a
+   DIFFERENT browser context opens it and sees the identical trip
+   (same id, same places, same meals, same map — the map renders from
+   the same stops + bundled coords). Import is localStorage-only and
+   never overwrites an existing trip with the same id: a stored trip
+   wins (the user may have edited it after sharing). The payload is
+   validated (object, string id, days array of stops with string
+   placeIds); unknown place ids are dropped at render time by the
+   existing day/map renderers ("unavailable", never invented). */
+function tripSharePayload(tr){
+  return { id: tr.id, title: tr.title, city: tr.city || "", coverPlaceId: tr.coverPlaceId || "",
+    startDate: tr.startDate, endDate: tr.endDate,
+    days: (tr.days || []).map(function(d){ return { date: d.date, title: d.title || "",
+      stops: (d.stops || []).map(function(s){ return { placeId: s.placeId, time: s.time }; }),
+      meals: d.meals || [] }; }),
+    dayServices: tr.dayServices || null, cuisinePref: tr.cuisinePref || "any",
+    source: tr.source || "planner", v: 1 };
+}
+function tripB64Encode(str){
+  var bin = unescape(encodeURIComponent(str));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function tripB64Decode(b64url){
+  var b64 = String(b64url || "").replace(/-/g, "+").replace(/_/g, "/");
+  while(b64.length % 4) b64 += "=";
+  return decodeURIComponent(escape(atob(b64)));
+}
+function encodeTripPayload(tr){
+  try{ return tripB64Encode(JSON.stringify(tripSharePayload(tr))); }catch(e){ return ""; }
+}
+function decodeTripPayload(b64url){
+  try{
+    var o = JSON.parse(tripB64Decode(b64url));
+    if(!o || typeof o.id !== "string" || !o.id || !Array.isArray(o.days)) return null;
+    if(!o.days.every(function(d){ return d && Array.isArray(d.stops)
+      && d.stops.every(function(s){ return s && typeof s.placeId === "string"; }); })) return null;
+    return o;
+  }catch(e){ return null; }
+}
+function tripShareURL(tr){
+  var enc = encodeTripPayload(tr);
+  if(!enc) return "";
+  return location.href.split("#")[0] + "#/trip-shared/" + enc;
+}
+function importSharedTrip(payload){
+  if(!payload) return null;
+  var trips = getTrips();
+  var existing = trips.find(function(x){ return x.id === payload.id; });
+  if(existing) return existing;
+  var tr = { id: payload.id, title: payload.title, city: payload.city || "",
+    coverPlaceId: payload.coverPlaceId || "", startDate: payload.startDate, endDate: payload.endDate,
+    days: payload.days, dayServices: payload.dayServices || null,
+    cuisinePref: payload.cuisinePref || "any",
+    createdAt: Date.now(), sample: false, source: payload.source || "shared", sharedVia: "link", v: 1 };
+  trips.push(tr); saveTrips(trips);
+  return tr;
+}
+function renderSharedTrip(enc){
+  var payload = decodeTripPayload(enc || "");
+  if(!payload){ toast(t("shTripInvalid")); location.hash = "#/trips"; return; }
+  var tr = importSharedTrip(payload);
+  if(!tr){ toast(t("shTripInvalid")); location.hash = "#/trips"; return; }
+  toast(t("shTripImported"));
+  location.hash = "#/trip/" + tr.id + "/day/1";
+}
+function shareTrip(id){
+  var tr = null;
+  getTrips().forEach(function(x){ if(x.id === id) tr = x; });
+  if(!tr) return Promise.resolve(false);
+  var url = tripShareURL(tr);
+  if(!url) return Promise.resolve(false);
+  var msg = document.getElementById("trip-share-msg");
+  function showCopied(){ if(msg) msg.textContent = t("shTripCopied"); toast(t("shTripCopied")); }
+  function showManual(){ if(msg) msg.textContent = t("shTripCopyManual") + " " + url; toast(t("shTripCopyManual")); }
+  function legacyCopy(){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var okc = false;
+      try{ okc = document.execCommand("copy"); }catch(e){ okc = false; }
+      document.body.removeChild(ta);
+      return !!okc;
+    }catch(e){ return false; }
+  }
+  function copyFallback(){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(url).then(function(){ showCopied(); return true; }, function(){
+        if(legacyCopy()){ showCopied(); return true; }
+        showManual(); return false;
+      });
+    }
+    if(legacyCopy()){ showCopied(); return Promise.resolve(true); }
+    showManual(); return Promise.resolve(false);
+  }
+  if(navigator.share){
+    return navigator.share({ title: typeof tr.title === "string" ? tr.title : L(tr.title),
+      text: (typeof tr.title === "string" ? tr.title : L(tr.title)) + " — " + tr.startDate + " → " + tr.endDate,
+      url: url }).then(function(){ return true; }, function(err){
+      if(err && err.name === "AbortError") return false;
+      return copyFallback();
+    });
+  }
+  return copyFallback();
+}
+
 /* ---------- saved outings: today + friends -> #/trips (2026-11-28) ----------
    An outing (3 suggestions + 1 alternative) saves as a ONE-DAY trip in the
    same versioned store as planner trips (mg_trips_v1): place IDs only,
@@ -4865,6 +4988,8 @@ function renderTripDay(id, day){
     + dayMealsHTML(tr, day)
     + '<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-teal" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/map/'+day+'\'">🗺 '+t("viewMap")+'</button>'
     + '<button class="btn btn-ghost" type="button" onclick="location.hash=\'#/trip/'+tr.id+'/edit\'">✏️ '+t("svEditTrip")+'</button>'
+    + '<button class="btn btn-ghost" type="button" onclick="MG.shareTrip(\''+tr.id+'\')">🔗 '+t("shTripShare")+'</button>'
+    + '<span id="trip-share-msg" class="muted small" style="align-self:center"></span>'
     + '<button class="btn btn-ghost" type="button" onclick="MG.delTrip(\''+tr.id+'\')">'+t("deleteTrip")+'</button></div>'
     + '</section></div>';
   $("#view").innerHTML = html;
@@ -6178,7 +6303,7 @@ return {
   buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs,
   todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayGenerate,
   friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
-  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay,
+  delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip,
   mealToggle, mealCuisine, setMealCuisine,
   tripRemoveStopUI, tripMoveStopUI, tripAddStopUI, tripAddDayUI, tripRemoveDayUI, tripSetStartUI, tripAddFilter,
   optimizeDay, subscribePlan, submitCheckout, checkoutMethodChanged, toggleAdVideo, botToggle, botStart, botAddToPlanner, planMenuGo,
@@ -6188,6 +6313,8 @@ return {
   _setAds: (a)=>{ ads = a || []; },
   _trips: ()=>listTrips(), _sampleTrip: buildSampleTrip,
   _saveOuting: saveOuting, _tripFromOuting: tripFromOuting, _outingSavedId: outingSavedId, _findTrip: findTrip, _tripsKey: TRIPS_KEY,
+  _tripShareURL: tripShareURL, _encodeTripPayload: encodeTripPayload, _decodeTripPayload: decodeTripPayload,
+  _importSharedTrip: importSharedTrip, _renderSharedTrip: renderSharedTrip, _tripSharePayload: tripSharePayload,
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
