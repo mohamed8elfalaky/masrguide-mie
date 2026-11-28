@@ -226,6 +226,16 @@ let catClicks = LS.get("catClicks", {});
 let bookings = LS.get("bookings", []);
 let plans = LS.get("plans", []);
 let tripSel = new Set(LS.get("tripSel", []));
+let tripSelKeepForBuild = false;
+/* [FIX determinism — owner report, Preview 4] bot handoff flag:
+   botAddToPlanner() sets this so the NEXT build keeps the bot plan's
+   places as seeds (an explicit user action: "add this plan to the
+   planner"). The flag is consumed by buildAutoTrip(), NOT by
+   renderPlanner(): one navigation can fire several hashchange events,
+   and a flag consumed on open would be gone before the build runs.
+   Any other planner open starts with an EMPTY picker — a plan must
+   depend only on its inputs, never on leftover picks from earlier
+   sessions or actions. */
 let editingId = null;
 let _rate = 5;
 let _adSeen = new Set();
@@ -3717,6 +3727,15 @@ function packingFor(type, cats){
   function L2(o){ return o[lang]||o.en||o.ar||[]; }
 }
 function renderPlanner(){
+  /* [FIX determinism — owner report, Preview 4] Fresh planner session:
+     clear leftover picks (persisted tripSel from earlier sessions or
+     actions). The picker is an input of THIS session only — the user
+     checks places here, visible in the pick list below the form, and
+     they seed the build. The bot handoff is the one exception: it sets
+     tripSelKeepForBuild before navigating here, and the flag is consumed
+     by buildAutoTrip() (not here — one navigation can fire several
+     hashchange events, and consuming on open would lose the seeds). */
+  if(!tripSelKeepForBuild && tripSel.size){ tripSel.clear(); LS.set("tripSel", []); }
   const govs = todayGovList();
   const govOpts = '<option value="auto">'+esc(t("bdGovAuto"))+'</option>' + govs.map(g=>'<option value="'+esc(g.ar)+'">'+esc(L(g))+'</option>').join("");
   const typeOpts = Object.keys(BUILDER_TYPES).map(id=>'<option value="'+id+'">'+esc(t(BUILDER_TYPES[id].label))+'</option>').join("");
@@ -4130,10 +4149,15 @@ function builderPickGov(govAr){
 }
 /* UI handler for the big Create button. The builder is deterministic: the
    same inputs always build the same trip, so there is no re-roll and no
-   "Create again". If the deterministic trip was already saved (same inputs
-   -> same id), render the STORED trip — reopening #/planner with the same
-   inputs shows the same trip and map, and a co-creator with the same inputs
-   gets the same id and the same content. */
+   "Create again". [FIX determinism — owner report, Preview 4] A new build
+   ALWAYS renders the FRESH build result from its inputs. It must never
+   show stored content: an earlier build of the same inputs may have been
+   saved and then edited, imported from a share link, or built by an older
+   version — none of that is an input. Stored trips are shown only by
+   REOPENING them (#/trips, #/trip/:id), never by building. Seeds come
+   only from the current planner session's picker (renderPlanner clears
+   leftover picks on open); the picker is visible, so the user knows the
+   picks are an input. */
 function buildAutoTrip(){
   const type = (($("#bd-type") || {}).value) || "outing";
   const companions = (($("#bd-comp") || {}).value) || "solo";
@@ -4148,49 +4172,21 @@ function buildAutoTrip(){
     budgetCap: budgetRaw === "" ? null : +budgetRaw, gov, startDate, cuisinePref,
     seedIds: [...tripSel] });
   window._lastBuilder = res;
+  /* [FIX determinism] the bot-handoff flag is consumed by the build, not
+     by the planner open (see tripSelKeepForBuild): after this build the
+     next planner open starts with an empty picker. */
+  tripSelKeepForBuild = false;
   if(res.ok){
-    const detId = tripFromBuilder(res).id;
-    window._lastBuilderTripId = detId;
-    /* getTrips() is the raw store: listTrips() would inject the sample
-       trip into an empty store — never do that from a build. */
-    const stored = getTrips().find(function(x){ return x.id === detId; });
-    if(stored){
-      window._lastBuilder = builderResFromStored(stored, res);
-      buildAutoTripRender(window._lastBuilder);
-      return;
-    }
+    window._lastBuilderTripId = tripFromBuilder(res).id;
   }
   buildAutoTripRender(res);
 }
-/* Rebuild a builder-result view from a SAVED builder trip (same
-   deterministic id => same content). Costs are recomputed from the stored
-   stops with the current visitor column; the governorate comes from the
-   first stop's place, never from the stored title. Data-gap notes are
-   re-derived from the stored content so a degraded trip still says so
-   honestly. fromStored marks the stored path (used by tests). */
-function builderResFromStored(tr, res){
-  const dayLists = (tr.days || []).map(function(d){ return d.stops.map(function(s){ return s.placeId; }); });
-  const first = dayLists[0] && dayLists[0][0] ? getPlace(dayLists[0][0]) : null;
-  const gov = first ? first.gov : res.gov;
-  const priceOf = function(p){ return res.visitor === "foreign" ? p.priceForeign : p.priceEg; };
-  let perPersonKnown = 0, unknownCount = 0, total = 0;
-  dayLists.forEach(function(list){ total += list.length; list.forEach(function(pid){
-    const p = getPlace(pid); if(!p) return;
-    const pr = priceOf(p); if(pr == null) unknownCount++; else perPersonKnown += pr;
-  }); });
-  const notes = [];
-  if(res.requestedDays > 1 && !builderServicesInGov(gov.ar, "hotel").length) notes.push("bdDayTripOnly");
-  if(!builderServicesInGov(gov.ar, "restaurant").length) notes.push("bdNoRestaurant");
-  if(total < res.requestedDays * BUILDER_PER_DAY) notes.push("bdShortPool");
-  return { ok: true, type: res.type, companions: res.companions, people: res.people,
-    visitor: res.visitor, budgetCap: res.budgetCap, gov: gov, days: dayLists.length,
-    requestedDays: res.requestedDays, dayLists: dayLists, dayServices: tr.dayServices || [],
-    perPersonKnown: perPersonKnown, groupKnown: perPersonKnown * res.people,
-    unknownCount: unknownCount,
-    budgetOk: res.budgetCap == null || perPersonKnown * res.people <= res.budgetCap,
-    notes: notes, startDate: tr.startDate, stableKey: res.stableKey,
-    cuisinePref: res.cuisinePref || tr.cuisinePref || "any", fromStored: true };
-}
+/* [FIX determinism — owner report, Preview 4] builderResFromStored was
+   REMOVED with the stored-trip substitution: it had no caller outside
+   buildAutoTrip, and no test referenced it. Stored trips are shown only
+   by reopening them (#/trips, #/trip/:id), which render the stored trip
+   directly — there is no builder-result view rebuilt from stored data
+   any more. */
 /* "Create again" is now "edit inputs": the builder is deterministic, so
    re-rolling is gone — scroll back to the builder form and focus the type
    select so the user changes an input instead. */
@@ -5975,6 +5971,11 @@ function botAddToPlanner(){
   const plan = bot.plan; if(!plan) return;
   plan.placeIds.forEach(function(id){ tripSel.add(id); });
   LS.set("tripSel", [...tripSel]);
+  /* [FIX determinism] explicit user action ("add this bot plan to the
+     planner"): these seeds survive the next planner open. Without the
+     flag, renderPlanner() clears leftover picks — so a bot plan added
+     in an earlier session can never silently seed a later build. */
+  tripSelKeepForBuild = true;
   toast(t("botAdded"));
   location.hash = "#/planner";
   setTimeout(function(){ try{ buildAutoTrip(); }catch(e){} }, 150);
