@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MasrGuide — معاينة الإدارة (Preview)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="preview-badge">معاينة Preview — صفحة إدارة تجريبية • بيانات محلية فقط، لا Firebase ولا تغيير حقيقي</div>
+
+<!-- ================= Login (stub admin sign-in only) ================= -->
+<div id="login-view" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">🇪🇬 MasrGuide</div>
+    <h1>لوحة تحكم الإدارة — معاينة</h1>
+    <p class="muted">دخول تجريبي — جلسة محلية فقط على هذا الجهاز. لا Firebase، لا حساب حقيقي، ولا كلمة مرور حقيقية.</p>
+    <label>البريد الإلكتروني</label>
+    <input id="login-email" type="email" dir="ltr" value="admin@masrguide.preview" autocomplete="username">
+    <label>كلمة المرور (تجريبية — أي قيمة مقبولة)</label>
+    <input id="login-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+    <button id="btn-login" class="btn primary block">دخول</button>
+    <p class="tiny muted">الحساب التجريبي: admin@masrguide.preview — الدخول من هذا النموذج فقط، ولا يوجد حساب إداري حقيقي هنا.</p>
+    <div id="login-msg" class="msg" hidden></div>
+  </div>
+</div>
+
+<!-- ================= App shell ================= -->
+<div id="app-view" hidden>
+  <aside id="sidebar">
+    <div class="side-head">
+      <b>🇪🇬 MasrGuide</b><span class="muted small">لوحة الإدارة — معاينة</span>
+      <button id="btn-menu-close" class="icon-btn" aria-label="close">✕</button>
+    </div>
+    <div class="side-user">
+      <span id="user-email" dir="ltr"></span>
+      <span id="user-role" class="badge">إداري • Admin</span>
+      <button id="btn-logout" class="btn small">تسجيل الخروج</button>
+    </div>
+    <nav id="nav">
+      <button data-sec="dashboard" class="active">📊 <span>لوحة المعلومات</span></button>
+      <div class="nav-group">المستخدمون والصلاحيات</div>
+      <button data-sec="users">👥 <span>الحسابات</span></button>
+      <div class="nav-group">الرحلات</div>
+      <button data-sec="trips">🧳 <span>رحلات المستخدمين</span></button>
+      <div class="nav-group">التقارير</div>
+      <button data-sec="reports">📈 <span>التقارير</span></button>
+    </nav>
+    <div class="side-foot">
+      <span class="tiny muted">معاينة Preview — بيانات محلية فقط</span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header class="topbar">
+      <button id="btn-menu" class="icon-btn" aria-label="menu">☰</button>
+      <h2 id="sec-title">📊 لوحة المعلومات</h2>
+    </header>
+    <div id="sec-help" class="sec-help muted small"></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="sec-dashboard" class="sec"></section>
+    <section id="sec-users" class="sec" hidden></section>
+    <section id="sec-trips" class="sec" hidden></section>
+    <section id="sec-reports" class="sec" hidden></section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -579,9 +579,6 @@ body.route-home .plan-menu.open{display:block}
 .ml-day .ml-row select{margin-inline-start:auto}
 @media (max-width:700px){ .ml-rest{padding-inline-start:0} .ml-rest-line{min-width:0} }
 
-/* [Update 2 item C] admin preview: role badge on the mock-account rows. */
-.ap-role{display:inline-block;background:#efe6d0;color:#5b3a1e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
-
 /* [PREVIEW BUILD] Always-visible "Preview" label (top bar). Fixed above
    every screen (splash, language screen, gate, app). It sits at the very
    top so it never covers the chatbot button (bottom-left) or the gold

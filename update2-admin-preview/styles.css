@@ -1,0 +1,79 @@
+/* MasrGuide admin preview — styles matching the live masrguide-admin site
+   (read-only reference: ~/workspace/masrguide-admin/styles.css).
+   Same variables, dark sidebar, topbar, cards, tables, badges, buttons.
+   Plus the Preview badge (amber bar, always visible, top). */
+:root{
+  --primary:#0e7490; --accent:#b45309; --bg:#f1f5f9; --card:#fff;
+  --text:#0f172a; --muted:#64748b; --border:#e2e8f0;
+  --ok:#059669; --warn:#d97706; --bad:#dc2626; --info:#2563eb;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;padding-top:30px}
+a{color:var(--primary)}
+.muted{color:var(--muted)} .small{font-size:.85em} .tiny{font-size:.8em}
+[hidden]{display:none !important}
+
+/* Preview badge — always visible, Arabic + English, top. */
+#preview-badge{position:fixed;top:0;left:0;right:0;height:30px;line-height:30px;background:#b45309;color:#fff;text-align:center;font-size:13px;font-weight:700;z-index:9999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+@media print{ #preview-badge{display:none} body{padding-top:0} }
+
+/* Login */
+.login-wrap{min-height:calc(100vh - 30px);display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;width:100%;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.login-logo{font-size:22px;font-weight:800;margin-bottom:6px}
+.login-card h1{font-size:20px;margin:0 0 8px}
+.login-card label{display:block;margin:12px 0 4px;font-weight:600}
+.msg{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#92400e}
+.msg.err{background:#fee2e2;color:#991b1b} .msg.ok{background:#d1fae5;color:#065f46}
+
+/* Shell */
+#app-view{display:flex;min-height:calc(100vh - 30px)}
+#sidebar{width:250px;background:#0f172a;color:#e2e8f0;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:30px;height:calc(100vh - 30px)}
+.side-head{padding:16px;border-bottom:1px solid #1e293b;font-size:17px}
+.side-head .muted{color:#94a3b8;display:block;margin-top:2px}
+.side-user{padding:12px 16px;border-bottom:1px solid #1e293b;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#nav{flex:1;padding:10px;overflow-y:auto}
+#nav button{display:flex;width:100%;text-align:start;background:none;border:none;color:#e2e8f0;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;font-family:inherit}
+#nav button:hover{background:#1e293b}
+#nav button.active{background:var(--primary);color:#fff}
+.nav-group{padding:12px 10px 4px;color:#94a3b8;font-size:.8em}
+.side-foot{padding:12px 16px;border-top:1px solid #1e293b}
+#main{flex:1;min-width:0;padding:0 18px 30px}
+.topbar{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--border);margin-bottom:14px}
+.topbar h2{margin:0;font-size:19px}
+.sec-help{margin-bottom:12px}
+#toast{position:fixed;bottom:16px;inset-inline-start:16px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:8px;z-index:1000}
+
+/* Components (same as the admin site) */
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-size:.8em}
+.badge.warn{background:#fef3c7;color:#92400e} .badge.ok{background:#d1fae5;color:#065f46}
+.badge.bad{background:#fee2e2;color:#991b1b}
+.btn{border:1px solid var(--border);background:#fff;color:var(--text);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px;font-family:inherit}
+.btn:hover{background:#f8fafc}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.block{width:100%;margin-top:14px}
+.btn.small{padding:4px 10px;font-size:.85em}
+.icon-btn{border:none;background:none;font-size:18px;cursor:pointer;color:var(--text)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:start;vertical-align:top}
+th{background:#f8fafc;font-size:.9em}
+.table-wrap{overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h3{margin-top:0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.stat b{font-size:24px;display:block}
+.stat span{color:var(--muted);font-size:.9em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.role-user{background:#e0f2fe;color:#075985}
+.role-company{background:#fef3c7;color:#92400e}
+.role-admin{background:#ede9fe;color:#5b21b6}
+@media (max-width:700px){
+  /* Sidebar sits on the inline-start side (right in RTL): hide it
+     off-screen to the right, slide in when .open. */
+  #sidebar{position:fixed;inset-inline-start:0;top:30px;bottom:0;z-index:900;transform:translateX(100%);transition:transform .2s}
+  #sidebar.open{transform:none}
+  #app-view{display:block}
+  #main{padding:0 12px 30px}
+}
