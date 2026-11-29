@@ -2858,7 +2858,15 @@ function mealsEnsure(){
       if(p && typeof p.then === "function"){
         return Promise.race([
           p.then(function(){ var r = restaurantsData(); if(r) _mealsGaveUp = false; return r; },
-                 function(){ return null; }),
+                 /* A fast load FAILURE (script error) is a give-up too:
+                    without this, _mealsGaveUp stayed false and every meals
+                    UI (bot food, outing card, planner rows, bot plan rows)
+                    kept "جارٍ تحميل المطاعم…" forever — the error/retry
+                    only ever appeared on the 8s timeout. Only set it
+                    when the restaurants data is still absent (a towns.js
+                    failure with restaurants.js already loaded is not a
+                    meals failure). */
+                 function(){ if(!restaurantsData()) _mealsGaveUp = true; return null; }),
           new Promise(function(res){
             setTimeout(function(){
               if(!restaurantsData()) _mealsGaveUp = true;
