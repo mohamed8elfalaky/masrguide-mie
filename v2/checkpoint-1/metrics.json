@@ -1,0 +1,1927 @@
+{
+  "generated": "2026-11-29T13:59:03.049Z",
+  "claim_labels": "V = measured on held-out with numbers in this file; M = unmeasured/guess (flagged in LOG.md)",
+  "method": "Canonical harness ~/workspace/mie-training/eval/harness.js; fresh engine state per row; E.extract(text) -> E.classify(masked); p<0.35 -> other. Baseline = prototype n-model (11 chunks). v1 = training/model-v1.json. No training on held-out; nothing pushed; ~/workspace/mie-training untouched.",
+  "dialect_corpus_source": {
+    "url": "https://raw.githubusercontent.com/mohamed8elfalaky/masrguide-mie/data/dialect-corpus/eval-HELDOUT.csv",
+    "branch": "data",
+    "local_copy": "~/workspace/mie-v2/eval-HELDOUT.csv",
+    "lines": 10081,
+    "rows": 10080,
+    "sha256": "dbd9744be6f61d53eb0a70999e7beb9029ab7cdc1a7e7fcaa1d4701c36686160"
+  },
+  "evals": {
+    "baseline_owner41": {
+      "model": "baseline",
+      "set": "owner41",
+      "csv": "mohamed-handlabeled-HELDOUT.csv",
+      "goldSchema": "owner",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 31,
+        "total": 41,
+        "accuracy": 0.7560975609756098
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 0,
+        "of_those_correct_after_gate": 0,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "31/41 = 0.7560975609756098",
+        "gated_rows_that_would_have_been_correct_without_gate": 0,
+        "gated_rows_that_would_have_been_wrong_without_gate": 0
+      },
+      "perIntent": {
+        "activities": {
+          "support": 4,
+          "correct": 1,
+          "accuracy": 0.25
+        },
+        "booking": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "compare": {
+          "support": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "discover": {
+          "support": 7,
+          "correct": 6,
+          "accuracy": 0.8571428571428571
+        },
+        "edit_plan": {
+          "support": 0,
+          "correct": 0,
+          "accuracy": null
+        },
+        "get_there": {
+          "support": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "greet_help": {
+          "support": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "other": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "place_info": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "plan_trip": {
+          "support": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "weather": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "confusion": {
+        "discover": {
+          "discover": 6,
+          "get_there": 1
+        },
+        "place_info": {
+          "place_info": 3,
+          "discover": 1
+        },
+        "get_there": {
+          "get_there": 4
+        },
+        "booking": {
+          "other": 1,
+          "booking": 3
+        },
+        "plan_trip": {
+          "plan_trip": 3
+        },
+        "activities": {
+          "activities": 1,
+          "weather": 1,
+          "discover": 2
+        },
+        "compare": {
+          "compare": 2,
+          "edit_plan": 1,
+          "get_there": 1
+        },
+        "weather": {
+          "weather": 3,
+          "other": 1
+        },
+        "greet_help": {
+          "greet_help": 3
+        },
+        "other": {
+          "greet_help": 1,
+          "other": 3
+        }
+      }
+    },
+    "baseline_instinct102": {
+      "model": "baseline",
+      "set": "instinct102",
+      "csv": "instinct-handtest-102-HELDOUT.csv",
+      "goldSchema": "mie",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 90,
+        "total": 102,
+        "accuracy": 0.8823529411764706
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 1,
+        "of_those_correct_after_gate": 0,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "91/102 = 0.8921568627450981",
+        "gated_rows_that_would_have_been_correct_without_gate": 1,
+        "gated_rows_that_would_have_been_wrong_without_gate": 0
+      },
+      "perIntent": {
+        "activities": {
+          "support": 0,
+          "correct": 0,
+          "accuracy": null
+        },
+        "budget": {
+          "support": 6,
+          "correct": 6,
+          "accuracy": 1
+        },
+        "compare": {
+          "support": 7,
+          "correct": 7,
+          "accuracy": 1
+        },
+        "discover": {
+          "support": 13,
+          "correct": 11,
+          "accuracy": 0.8461538461538461
+        },
+        "edit_plan": {
+          "support": 8,
+          "correct": 8,
+          "accuracy": 1
+        },
+        "food": {
+          "support": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "get_there": {
+          "support": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666
+        },
+        "greet_help": {
+          "support": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334
+        },
+        "nearby_help": {
+          "support": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "other": {
+          "support": 9,
+          "correct": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "place_info": {
+          "support": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "plan_trip": {
+          "support": 16,
+          "correct": 16,
+          "accuracy": 1
+        },
+        "weather": {
+          "support": 4,
+          "correct": 4,
+          "accuracy": 1
+        }
+      },
+      "confusion": {
+        "plan_trip": {
+          "plan_trip": 16
+        },
+        "edit_plan": {
+          "edit_plan": 8
+        },
+        "discover": {
+          "discover": 11,
+          "activities": 1,
+          "weather": 1
+        },
+        "compare": {
+          "compare": 7
+        },
+        "get_there": {
+          "get_there": 11,
+          "food": 1
+        },
+        "food": {
+          "food": 6,
+          "discover": 2
+        },
+        "budget": {
+          "budget": 6
+        },
+        "place_info": {
+          "place_info": 6,
+          "discover": 1,
+          "other": 1
+        },
+        "nearby_help": {
+          "nearby_help": 4,
+          "food": 1
+        },
+        "weather": {
+          "weather": 4
+        },
+        "greet_help": {
+          "greet_help": 5,
+          "other": 1
+        },
+        "other": {
+          "other": 6,
+          "place_info": 1,
+          "discover": 1,
+          "food": 1
+        }
+      }
+    },
+    "baseline_synthetic3000": {
+      "model": "baseline",
+      "set": "synthetic3000",
+      "csv": "synthetic_augmented-15600-test.csv",
+      "goldSchema": "owner",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 2995,
+        "total": 3000,
+        "accuracy": 0.9983333333333333
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 0,
+        "of_those_correct_after_gate": 0,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "2995/3000 = 0.9983333333333333",
+        "gated_rows_that_would_have_been_correct_without_gate": 0,
+        "gated_rows_that_would_have_been_wrong_without_gate": 0
+      },
+      "perIntent": {
+        "activities": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "booking": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "compare": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "discover": {
+          "support": 500,
+          "correct": 500,
+          "accuracy": 1
+        },
+        "edit_plan": {
+          "support": 250,
+          "correct": 249,
+          "accuracy": 0.996
+        },
+        "get_there": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "greet_help": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "other": {
+          "support": 250,
+          "correct": 246,
+          "accuracy": 0.984
+        },
+        "place_info": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "plan_trip": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "weather": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        }
+      },
+      "confusion": {
+        "discover": {
+          "discover": 500
+        },
+        "place_info": {
+          "place_info": 250
+        },
+        "plan_trip": {
+          "plan_trip": 250
+        },
+        "get_there": {
+          "get_there": 250
+        },
+        "weather": {
+          "weather": 250
+        },
+        "greet_help": {
+          "greet_help": 250
+        },
+        "edit_plan": {
+          "edit_plan": 249,
+          "discover": 1
+        },
+        "other": {
+          "other": 246,
+          "plan_trip": 1,
+          "place_info": 2,
+          "greet_help": 1
+        },
+        "booking": {
+          "booking": 250
+        },
+        "activities": {
+          "activities": 250
+        },
+        "compare": {
+          "compare": 250
+        }
+      }
+    },
+    "baseline_dialect10080": {
+      "model": "baseline",
+      "set": "dialect10080",
+      "csv": "eval-HELDOUT.csv",
+      "goldSchema": "mie",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 6002,
+        "total": 10080,
+        "accuracy": 0.5954365079365079
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 1041,
+        "of_those_correct_after_gate": 13,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "6238/10080 = 0.6188492063492064",
+        "gated_rows_that_would_have_been_correct_without_gate": 249,
+        "gated_rows_that_would_have_been_wrong_without_gate": 792
+      },
+      "perIntent": {
+        "activities": {
+          "support": 720,
+          "correct": 2,
+          "accuracy": 0.002777777777777778
+        },
+        "booking": {
+          "support": 720,
+          "correct": 552,
+          "accuracy": 0.7666666666666667
+        },
+        "budget": {
+          "support": 720,
+          "correct": 217,
+          "accuracy": 0.3013888888888889
+        },
+        "compare": {
+          "support": 720,
+          "correct": 345,
+          "accuracy": 0.4791666666666667
+        },
+        "discover": {
+          "support": 720,
+          "correct": 415,
+          "accuracy": 0.5763888888888888
+        },
+        "edit_plan": {
+          "support": 720,
+          "correct": 323,
+          "accuracy": 0.4486111111111111
+        },
+        "food": {
+          "support": 720,
+          "correct": 591,
+          "accuracy": 0.8208333333333333
+        },
+        "get_there": {
+          "support": 720,
+          "correct": 455,
+          "accuracy": 0.6319444444444444
+        },
+        "greet_help": {
+          "support": 720,
+          "correct": 662,
+          "accuracy": 0.9194444444444444
+        },
+        "nearby_help": {
+          "support": 720,
+          "correct": 311,
+          "accuracy": 0.43194444444444446
+        },
+        "other": {
+          "support": 720,
+          "correct": 595,
+          "accuracy": 0.8263888888888888
+        },
+        "place_info": {
+          "support": 720,
+          "correct": 585,
+          "accuracy": 0.8125
+        },
+        "plan_trip": {
+          "support": 720,
+          "correct": 570,
+          "accuracy": 0.7916666666666666
+        },
+        "weather": {
+          "support": 720,
+          "correct": 379,
+          "accuracy": 0.5263888888888889
+        }
+      },
+      "confusion": {
+        "plan_trip": {
+          "plan_trip": 570,
+          "other": 78,
+          "edit_plan": 5,
+          "get_there": 8,
+          "place_info": 21,
+          "compare": 23,
+          "discover": 2,
+          "greet_help": 5,
+          "budget": 6,
+          "food": 1,
+          "nearby_help": 1
+        },
+        "edit_plan": {
+          "edit_plan": 323,
+          "plan_trip": 108,
+          "place_info": 95,
+          "other": 60,
+          "get_there": 98,
+          "compare": 23,
+          "greet_help": 10,
+          "food": 3
+        },
+        "discover": {
+          "activities": 143,
+          "discover": 415,
+          "food": 4,
+          "place_info": 73,
+          "other": 81,
+          "edit_plan": 3,
+          "greet_help": 1
+        },
+        "compare": {
+          "compare": 345,
+          "place_info": 132,
+          "greet_help": 7,
+          "plan_trip": 27,
+          "get_there": 84,
+          "other": 105,
+          "edit_plan": 15,
+          "discover": 1,
+          "food": 3,
+          "weather": 1
+        },
+        "get_there": {
+          "get_there": 455,
+          "place_info": 61,
+          "discover": 22,
+          "other": 114,
+          "compare": 38,
+          "nearby_help": 9,
+          "greet_help": 7,
+          "food": 11,
+          "edit_plan": 3
+        },
+        "food": {
+          "food": 591,
+          "discover": 77,
+          "greet_help": 9,
+          "other": 35,
+          "place_info": 4,
+          "compare": 4
+        },
+        "budget": {
+          "other": 117,
+          "budget": 217,
+          "place_info": 148,
+          "food": 3,
+          "plan_trip": 140,
+          "compare": 50,
+          "get_there": 6,
+          "greet_help": 14,
+          "edit_plan": 19,
+          "discover": 6
+        },
+        "place_info": {
+          "place_info": 585,
+          "other": 75,
+          "edit_plan": 5,
+          "greet_help": 13,
+          "food": 9,
+          "get_there": 3,
+          "compare": 24,
+          "discover": 3,
+          "plan_trip": 2,
+          "weather": 1
+        },
+        "nearby_help": {
+          "nearby_help": 311,
+          "other": 203,
+          "food": 78,
+          "discover": 46,
+          "get_there": 7,
+          "place_info": 32,
+          "compare": 28,
+          "edit_plan": 5,
+          "greet_help": 9,
+          "booking": 1
+        },
+        "weather": {
+          "weather": 379,
+          "place_info": 210,
+          "other": 86,
+          "compare": 12,
+          "greet_help": 20,
+          "food": 2,
+          "edit_plan": 4,
+          "get_there": 3,
+          "nearby_help": 1,
+          "discover": 3
+        },
+        "greet_help": {
+          "greet_help": 662,
+          "place_info": 22,
+          "other": 21,
+          "edit_plan": 15
+        },
+        "booking": {
+          "booking": 552,
+          "other": 68,
+          "compare": 17,
+          "place_info": 52,
+          "food": 7,
+          "plan_trip": 19,
+          "discover": 1,
+          "edit_plan": 3,
+          "greet_help": 1
+        },
+        "activities": {
+          "place_info": 334,
+          "other": 206,
+          "discover": 62,
+          "edit_plan": 6,
+          "compare": 58,
+          "food": 13,
+          "activities": 2,
+          "greet_help": 34,
+          "nearby_help": 2,
+          "get_there": 3
+        },
+        "other": {
+          "other": 595,
+          "greet_help": 100,
+          "edit_plan": 17,
+          "place_info": 8
+        }
+      }
+    },
+    "v1_owner41": {
+      "model": "v1",
+      "set": "owner41",
+      "csv": "mohamed-handlabeled-HELDOUT.csv",
+      "goldSchema": "owner",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 27,
+        "total": 41,
+        "accuracy": 0.6585365853658537
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 5,
+        "of_those_correct_after_gate": 0,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "30/41 = 0.7317073170731707",
+        "gated_rows_that_would_have_been_correct_without_gate": 3,
+        "gated_rows_that_would_have_been_wrong_without_gate": 2
+      },
+      "perIntent": {
+        "activities": {
+          "support": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "booking": {
+          "support": 4,
+          "correct": 4,
+          "accuracy": 1
+        },
+        "compare": {
+          "support": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "discover": {
+          "support": 7,
+          "correct": 4,
+          "accuracy": 0.5714285714285714
+        },
+        "get_there": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "greet_help": {
+          "support": 3,
+          "correct": 3,
+          "accuracy": 1
+        },
+        "other": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        },
+        "place_info": {
+          "support": 4,
+          "correct": 2,
+          "accuracy": 0.5
+        },
+        "plan_trip": {
+          "support": 3,
+          "correct": 1,
+          "accuracy": 0.3333333333333333
+        },
+        "weather": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "confusion": {
+        "discover": {
+          "discover": 4,
+          "get_there": 1,
+          "other": 2
+        },
+        "place_info": {
+          "place_info": 2,
+          "discover": 2
+        },
+        "get_there": {
+          "get_there": 3,
+          "other": 1
+        },
+        "booking": {
+          "booking": 4
+        },
+        "plan_trip": {
+          "other": 2,
+          "plan_trip": 1
+        },
+        "activities": {
+          "activities": 2,
+          "weather": 1,
+          "discover": 1
+        },
+        "compare": {
+          "compare": 2,
+          "plan_trip": 1,
+          "get_there": 1
+        },
+        "weather": {
+          "weather": 3,
+          "compare": 1
+        },
+        "greet_help": {
+          "greet_help": 3
+        },
+        "other": {
+          "compare": 1,
+          "other": 3
+        }
+      }
+    },
+    "v1_instinct102": {
+      "model": "v1",
+      "set": "instinct102",
+      "csv": "instinct-handtest-102-HELDOUT.csv",
+      "goldSchema": "mie",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 65,
+        "total": 102,
+        "accuracy": 0.6372549019607843
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 11,
+        "of_those_correct_after_gate": 1,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "70/102 = 0.6862745098039216",
+        "gated_rows_that_would_have_been_correct_without_gate": 6,
+        "gated_rows_that_would_have_been_wrong_without_gate": 5
+      },
+      "perIntent": {
+        "activities": {
+          "support": 0,
+          "correct": 0,
+          "accuracy": null
+        },
+        "booking": {
+          "support": 0,
+          "correct": 0,
+          "accuracy": null
+        },
+        "budget": {
+          "support": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666
+        },
+        "compare": {
+          "support": 7,
+          "correct": 4,
+          "accuracy": 0.5714285714285714
+        },
+        "discover": {
+          "support": 13,
+          "correct": 8,
+          "accuracy": 0.6153846153846154
+        },
+        "edit_plan": {
+          "support": 8,
+          "correct": 0,
+          "accuracy": 0
+        },
+        "food": {
+          "support": 8,
+          "correct": 6,
+          "accuracy": 0.75
+        },
+        "get_there": {
+          "support": 12,
+          "correct": 9,
+          "accuracy": 0.75
+        },
+        "greet_help": {
+          "support": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334
+        },
+        "nearby_help": {
+          "support": 5,
+          "correct": 4,
+          "accuracy": 0.8
+        },
+        "other": {
+          "support": 9,
+          "correct": 6,
+          "accuracy": 0.6666666666666666
+        },
+        "place_info": {
+          "support": 8,
+          "correct": 3,
+          "accuracy": 0.375
+        },
+        "plan_trip": {
+          "support": 16,
+          "correct": 13,
+          "accuracy": 0.8125
+        },
+        "weather": {
+          "support": 4,
+          "correct": 3,
+          "accuracy": 0.75
+        }
+      },
+      "confusion": {
+        "plan_trip": {
+          "plan_trip": 13,
+          "budget": 2,
+          "other": 1
+        },
+        "edit_plan": {
+          "budget": 3,
+          "other": 5
+        },
+        "discover": {
+          "discover": 8,
+          "other": 2,
+          "food": 1,
+          "activities": 1,
+          "nearby_help": 1
+        },
+        "compare": {
+          "plan_trip": 2,
+          "compare": 4,
+          "discover": 1
+        },
+        "get_there": {
+          "get_there": 9,
+          "food": 1,
+          "nearby_help": 1,
+          "other": 1
+        },
+        "food": {
+          "food": 6,
+          "discover": 1,
+          "other": 1
+        },
+        "budget": {
+          "budget": 4,
+          "other": 1,
+          "edit_plan": 1
+        },
+        "place_info": {
+          "place_info": 3,
+          "other": 3,
+          "food": 2
+        },
+        "nearby_help": {
+          "nearby_help": 4,
+          "food": 1
+        },
+        "weather": {
+          "weather": 3,
+          "other": 1
+        },
+        "greet_help": {
+          "greet_help": 5,
+          "other": 1
+        },
+        "other": {
+          "other": 6,
+          "booking": 2,
+          "food": 1
+        }
+      }
+    },
+    "v1_synthetic3000": {
+      "model": "v1",
+      "set": "synthetic3000",
+      "csv": "synthetic_augmented-15600-test.csv",
+      "goldSchema": "owner",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 2999,
+        "total": 3000,
+        "accuracy": 0.9996666666666667
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 1,
+        "of_those_correct_after_gate": 1,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "2998/3000 = 0.9993333333333333",
+        "gated_rows_that_would_have_been_correct_without_gate": 0,
+        "gated_rows_that_would_have_been_wrong_without_gate": 1
+      },
+      "perIntent": {
+        "activities": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "booking": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "compare": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "discover": {
+          "support": 500,
+          "correct": 500,
+          "accuracy": 1
+        },
+        "edit_plan": {
+          "support": 250,
+          "correct": 249,
+          "accuracy": 0.996
+        },
+        "get_there": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "greet_help": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "other": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "place_info": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "plan_trip": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        },
+        "weather": {
+          "support": 250,
+          "correct": 250,
+          "accuracy": 1
+        }
+      },
+      "confusion": {
+        "discover": {
+          "discover": 500
+        },
+        "place_info": {
+          "place_info": 250
+        },
+        "plan_trip": {
+          "plan_trip": 250
+        },
+        "get_there": {
+          "get_there": 250
+        },
+        "weather": {
+          "weather": 250
+        },
+        "greet_help": {
+          "greet_help": 250
+        },
+        "edit_plan": {
+          "edit_plan": 249,
+          "discover": 1
+        },
+        "other": {
+          "other": 250
+        },
+        "booking": {
+          "booking": 250
+        },
+        "activities": {
+          "activities": 250
+        },
+        "compare": {
+          "compare": 250
+        }
+      }
+    },
+    "v1_dialect10080": {
+      "model": "v1",
+      "set": "dialect10080",
+      "csv": "eval-HELDOUT.csv",
+      "goldSchema": "mie",
+      "threshold": 0.35,
+      "overall": {
+        "correct": 3757,
+        "total": 10080,
+        "accuracy": 0.372718253968254
+      },
+      "mappableOnly": null,
+      "gate_effect": {
+        "rows_forced_to_other_by_p_lt_0_35": 3050,
+        "of_those_correct_after_gate": 36,
+        "accuracy_if_gate_removed_rawIntent_vs_gold": "4483/10080 = 0.44474206349206347",
+        "gated_rows_that_would_have_been_correct_without_gate": 762,
+        "gated_rows_that_would_have_been_wrong_without_gate": 2288
+      },
+      "perIntent": {
+        "activities": {
+          "support": 720,
+          "correct": 11,
+          "accuracy": 0.015277777777777777
+        },
+        "booking": {
+          "support": 720,
+          "correct": 626,
+          "accuracy": 0.8694444444444445
+        },
+        "budget": {
+          "support": 720,
+          "correct": 158,
+          "accuracy": 0.21944444444444444
+        },
+        "compare": {
+          "support": 720,
+          "correct": 224,
+          "accuracy": 0.3111111111111111
+        },
+        "discover": {
+          "support": 720,
+          "correct": 266,
+          "accuracy": 0.36944444444444446
+        },
+        "edit_plan": {
+          "support": 720,
+          "correct": 74,
+          "accuracy": 0.10277777777777777
+        },
+        "food": {
+          "support": 720,
+          "correct": 524,
+          "accuracy": 0.7277777777777777
+        },
+        "get_there": {
+          "support": 720,
+          "correct": 260,
+          "accuracy": 0.3611111111111111
+        },
+        "greet_help": {
+          "support": 720,
+          "correct": 384,
+          "accuracy": 0.5333333333333333
+        },
+        "nearby_help": {
+          "support": 720,
+          "correct": 260,
+          "accuracy": 0.3611111111111111
+        },
+        "other": {
+          "support": 720,
+          "correct": 488,
+          "accuracy": 0.6777777777777778
+        },
+        "place_info": {
+          "support": 720,
+          "correct": 174,
+          "accuracy": 0.24166666666666667
+        },
+        "plan_trip": {
+          "support": 720,
+          "correct": 159,
+          "accuracy": 0.22083333333333333
+        },
+        "weather": {
+          "support": 720,
+          "correct": 149,
+          "accuracy": 0.20694444444444443
+        }
+      },
+      "confusion": {
+        "plan_trip": {
+          "other": 322,
+          "budget": 192,
+          "plan_trip": 159,
+          "greet_help": 14,
+          "compare": 6,
+          "get_there": 7,
+          "food": 9,
+          "edit_plan": 4,
+          "discover": 2,
+          "nearby_help": 5
+        },
+        "edit_plan": {
+          "other": 367,
+          "budget": 122,
+          "greet_help": 53,
+          "nearby_help": 19,
+          "plan_trip": 48,
+          "place_info": 3,
+          "food": 31,
+          "edit_plan": 74,
+          "discover": 2,
+          "get_there": 1
+        },
+        "discover": {
+          "activities": 138,
+          "discover": 266,
+          "other": 233,
+          "food": 39,
+          "edit_plan": 5,
+          "nearby_help": 24,
+          "greet_help": 12,
+          "weather": 2,
+          "place_info": 1
+        },
+        "compare": {
+          "compare": 224,
+          "other": 336,
+          "nearby_help": 24,
+          "get_there": 63,
+          "place_info": 3,
+          "greet_help": 12,
+          "discover": 8,
+          "food": 26,
+          "plan_trip": 10,
+          "budget": 8,
+          "weather": 1,
+          "edit_plan": 5
+        },
+        "get_there": {
+          "get_there": 260,
+          "other": 318,
+          "food": 52,
+          "discover": 29,
+          "nearby_help": 35,
+          "compare": 5,
+          "greet_help": 12,
+          "edit_plan": 9
+        },
+        "food": {
+          "food": 524,
+          "discover": 71,
+          "other": 107,
+          "booking": 1,
+          "edit_plan": 3,
+          "nearby_help": 2,
+          "greet_help": 12
+        },
+        "budget": {
+          "other": 380,
+          "budget": 158,
+          "nearby_help": 35,
+          "edit_plan": 16,
+          "plan_trip": 50,
+          "discover": 20,
+          "greet_help": 30,
+          "place_info": 6,
+          "food": 24,
+          "booking": 1
+        },
+        "place_info": {
+          "other": 343,
+          "place_info": 174,
+          "food": 81,
+          "nearby_help": 46,
+          "edit_plan": 10,
+          "greet_help": 33,
+          "discover": 15,
+          "weather": 9,
+          "plan_trip": 8,
+          "activities": 1
+        },
+        "nearby_help": {
+          "nearby_help": 260,
+          "food": 71,
+          "discover": 46,
+          "other": 298,
+          "greet_help": 27,
+          "edit_plan": 13,
+          "compare": 5
+        },
+        "weather": {
+          "weather": 149,
+          "greet_help": 55,
+          "other": 359,
+          "food": 29,
+          "edit_plan": 20,
+          "nearby_help": 72,
+          "activities": 1,
+          "place_info": 6,
+          "discover": 27,
+          "compare": 1,
+          "booking": 1
+        },
+        "greet_help": {
+          "other": 193,
+          "greet_help": 384,
+          "edit_plan": 100,
+          "compare": 42,
+          "place_info": 1
+        },
+        "booking": {
+          "booking": 626,
+          "nearby_help": 5,
+          "other": 66,
+          "food": 8,
+          "plan_trip": 5,
+          "greet_help": 4,
+          "edit_plan": 1,
+          "budget": 3,
+          "discover": 2
+        },
+        "activities": {
+          "food": 94,
+          "other": 443,
+          "edit_plan": 12,
+          "weather": 15,
+          "discover": 20,
+          "nearby_help": 79,
+          "activities": 11,
+          "greet_help": 41,
+          "place_info": 3,
+          "booking": 2
+        },
+        "other": {
+          "other": 488,
+          "greet_help": 147,
+          "edit_plan": 85
+        }
+      }
+    }
+  },
+  "reproduction_check": {
+    "note": "All six previously-stored result JSONs in ~/workspace/mie-training/eval/ reproduce EXACTLY (overall, per-intent, and per-row predicted/gold): baseline-owner41 31/41, baseline-instinct102 90/102, baseline-synthetic3000 2995/3000, v1-owner41 27/41, v1-instinct102 65/102, v1-synthetic3000 2999/3000. (V)",
+    "stored_files_compared": [
+      "baseline-owner41.json",
+      "baseline-instinct102.json",
+      "baseline-synthetic3000.json",
+      "model-v1-owner41.json",
+      "model-v1-instinct102.json",
+      "model-v1-synthetic3000.json"
+    ]
+  },
+  "leakage_verification": {
+    "method": "norm() loaded directly from ~/workspace/mie-training/prototype/mie.js; exact normalised-text equality of every big271k row vs all held-out (13,223 rows incl. dialect 10,080) and all train (12,725 rows). (V)",
+    "total_big271k_rows": 271599,
+    "heldout_rows_checked": 13223,
+    "train_rows_checked": 12725,
+    "norm_match": {
+      "total_dropped": 97,
+      "heldout_leak_rows": 3,
+      "train_conflict_rows": 94,
+      "distinct_normalised_phrases": 7,
+      "phrases": [
+        {
+          "normalised": "ازيك عامل ايه",
+          "count": 23,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "ازيك عامل ايه",
+            "إزيك عامل إيه",
+            "إزيك عامل إيه؟",
+            "إزيك عامل إيه ؟",
+            "إزيك عامل إيه ??",
+            "ازيك عامل ايه؟",
+            "إزيك عامل إيه?",
+            "ازيك عامل إيه ؟",
+            "ازيك عامل ايه?",
+            "إزيك عامل ايه ??",
+            "ازيك عامل إيه",
+            "إزيك عامل ايه?",
+            "ازيك عامل ايه ??",
+            "إزيك عامل ايه",
+            "ازيك عامل إيه؟",
+            "إزيك عامل ايه ؟",
+            "ازيك عامل ايه ؟",
+            "ازيك عامل إيه ??",
+            "ازيك عامل إيه?",
+            "إزيك عامل ايه؟",
+            "إزيك عامل إيه ?",
+            "إزيك عامل إيه??",
+            "إزيك عامل ايه ?"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "mohamed-handlabeled-train.csv",
+              "row": 110,
+              "text": "إزيك عامل إيه"
+            }
+          ]
+        },
+        {
+          "normalised": "يا ازيك عامل ايه",
+          "count": 21,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "يا إزيك عامل إيه؟",
+            "يا إزيك عامل إيه",
+            "يا ازيك عامل ايه ؟",
+            "يا إزيك عامل إيه ؟",
+            "يا ازيك عامل إيه",
+            "يا إزيك عامل ايه",
+            "يا إزيك عامل إيه?",
+            "يا ازيك عامل ايه",
+            "يا إزيك عامل ايه?",
+            "يا ازيك عامل ايه?",
+            "يا إزيك عامل إيه ??",
+            "يا إزيك عامل ايه ؟",
+            "يا ازيك عامل إيه ??",
+            "يا ازيك عامل إيه ؟",
+            "يا إزيك عامل ايه ??",
+            "يا ازيك عامل إيه؟",
+            "يا ازيك عامل إيه?",
+            "يا ازيك عامل ايه ??",
+            "يا إزيك عامل ايه؟",
+            "يا إزيك عامل إيه ?",
+            "يا ازيك عامل ايه؟"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "synthetic_augmented-15600-train.csv",
+              "row": 8886,
+              "text": "يا إزيك عامل إيه؟"
+            }
+          ]
+        },
+        {
+          "normalised": "عايز وصفه مكرونه",
+          "count": 19,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "عايز وصفه مكرونة",
+            "عايز وصفة مكرونة ؟",
+            "عايز وصفة مكرونة ??",
+            "عايز وصفة مكرونة",
+            "عايز وصفه مكرونه ??",
+            "عايز وصفه مكرونة ??",
+            "عايز وصفة مكرونه?",
+            "عايز وصفة مكرونة?",
+            "عايز وصفة مكرونه",
+            "عايز وصفه مكرونه ؟",
+            "عايز وصفه مكرونه?",
+            "عايز وصفه مكرونه",
+            "عايز وصفة مكرونة؟",
+            "عايز وصفه مكرونة?",
+            "عايز وصفه مكرونه؟",
+            "عايز وصفه مكرونة؟",
+            "عايز وصفه مكرونة ؟",
+            "عايز وصفة مكرونه ??",
+            "عايز وصفة مكرونه ؟"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "synthetic_augmented-15600-train.csv",
+              "row": 4836,
+              "text": "عايز وصفة مكرونة"
+            }
+          ]
+        },
+        {
+          "normalised": "احكيلي نكته",
+          "count": 12,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "احكيلي نكتة",
+            "احكيلي نكته ??",
+            "احكيلي نكتة ??",
+            "احكيلي نكتة؟",
+            "احكيلي نكته",
+            "احكيلي نكتة?",
+            "احكيلي نكته ؟",
+            "احكيلي نكتة ؟",
+            "احكيلي نكته؟",
+            "احكيلي نكته?",
+            "احكيلي نكتة ?",
+            "احكيلي نكتة? ?"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "mohamed-handlabeled-train.csv",
+              "row": 124,
+              "text": "احكيلي نكتة"
+            },
+            {
+              "file": "synthetic_augmented-15600-train.csv",
+              "row": 7395,
+              "text": "احكيلي نكتة"
+            }
+          ]
+        },
+        {
+          "normalised": "عايز وصفه كيك",
+          "count": 11,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "عايز وصفة كيك?",
+            "عايز وصفة كيك ??",
+            "عايز وصفة كيك",
+            "عايز وصفة كيك ؟",
+            "عايز وصفه كيك ؟",
+            "عايز وصفة كيك؟",
+            "عايز وصفه كيك ??",
+            "عايز وصفه كيك",
+            "عايز وصفه كيك?",
+            "عايز وصفة كيك ?",
+            "عايز وصفه كيك؟"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "synthetic_augmented-15600-train.csv",
+              "row": 2952,
+              "text": "عايز وصفة كيك"
+            }
+          ]
+        },
+        {
+          "normalised": "tell me a joke",
+          "count": 8,
+          "reasons": [
+            "train-label-conflict"
+          ],
+          "rawVariants": [
+            "tell me a joke?",
+            "tell me a joke؟",
+            "tell me a joke",
+            "tell me a joke ؟",
+            "tell me a joke ??",
+            "tell me a joke ?",
+            "tell me a joke? ?",
+            "tell me a joke??"
+          ],
+          "collides_heldout": null,
+          "collides_train": [
+            {
+              "file": "synthetic_augmented-15600-train.csv",
+              "row": 2256,
+              "text": "Tell me a joke"
+            }
+          ]
+        },
+        {
+          "normalised": "سعر الدولار انهارده كام",
+          "count": 3,
+          "reasons": [
+            "heldout-leak"
+          ],
+          "rawVariants": [
+            "سعر الدولار انهاردة كام",
+            "سعر الدولار انهاردة كام ؟",
+            "سعر الدولار انهاردة كام؟"
+          ],
+          "collides_heldout": [
+            {
+              "file": "instinct-handtest-102-HELDOUT.csv",
+              "row": 93,
+              "text": "سعر الدولار انهاردة كام"
+            }
+          ],
+          "collides_train": null
+        }
+      ]
+    },
+    "raw_exact_match": {
+      "heldout_exact_rows": 1,
+      "train_exact_rows": 5,
+      "total_exact_rows": 6,
+      "note": "Raw (unnormalised) exact-string matching gives 1 held-out + 5 train = 6 rows — exactly the branch LEAKAGE_REPORT figure. It misses punctuation/diacritic variants that norm() collapses (e.g. ؟, ة->ه, إ->ا, ى->ي). The model sees normalised text, so norm() is the correct criterion. (V)"
+    },
+    "clean_file_check": {
+      "clean_file": "fallback/big271k-clean.jsonl",
+      "clean_lines": 271502,
+      "expected_kept": 271502,
+      "matches_expected_count": true,
+      "clean_rows_still_colliding_with_drop_norms": 0,
+      "clean_colliding_examples": [],
+      "raw_minus_clean_total": 97,
+      "raw_minus_clean_matches_drop_set_exactly": true,
+      "rows_in_clean_not_in_raw": [],
+      "raw_minus_clean_by_text": [
+        {
+          "text": "ازيك عامل ايه",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke?",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه؟",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke ؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه ؟",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكته ??",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه ??",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة ??",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك?",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة؟",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل ايه؟",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكته",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة?",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke ??",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونة",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك ??",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل ايه ؟",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكته ؟",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه ؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونة ؟",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة ؟",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل إيه ؟",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل ايه?",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه ??",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل إيه",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه?",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل إيه",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل ايه ??",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل إيه؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك ؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونة ??",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل ايه",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه?",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكته؟",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل ايه",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونة",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل ايه?",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل ايه?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونه ??",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل ايه ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه كيك ؟",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل إيه ??",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه ??",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكته?",
+          "count": 1
+        },
+        {
+          "text": "ازيك عامل إيه?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونة ??",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل ايه ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونه?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونة?",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونه",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل إيه ??",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة ?",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل إيه ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونه ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه كيك ??",
+          "count": 1
+        },
+        {
+          "text": "سعر الدولار انهاردة كام",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونه?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونه",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه ?",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke ?",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل ايه ??",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل إيه؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه كيك",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونة؟",
+          "count": 1
+        },
+        {
+          "text": "احكيلي نكتة? ?",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل إيه?",
+          "count": 1
+        },
+        {
+          "text": "سعر الدولار انهاردة كام ؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونة?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه كيك?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونه؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونة؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة كيك ?",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke? ?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه مكرونة ؟",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل ايه ??",
+          "count": 1
+        },
+        {
+          "text": "tell me a joke??",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونه ??",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل إيه??",
+          "count": 1
+        },
+        {
+          "text": "سعر الدولار انهاردة كام؟",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل ايه؟",
+          "count": 1
+        },
+        {
+          "text": "إزيك عامل ايه ?",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفة مكرونه ؟",
+          "count": 1
+        },
+        {
+          "text": "يا إزيك عامل إيه ?",
+          "count": 1
+        },
+        {
+          "text": "يا ازيك عامل ايه؟",
+          "count": 1
+        },
+        {
+          "text": "عايز وصفه كيك؟",
+          "count": 1
+        }
+      ]
+    },
+    "verdict": "FACTS.md 97 is CORRECT (3 held-out + 94 train, 7 distinct normalised phrases). Branch LEAKAGE_REPORT 6 is WRONG as a drop count: it used raw exact-string matching. Correct drop = 97 -> 271,502 usable. Dialect corpus (10,080) contributed ZERO additional collisions. (V)"
+  },
+  "files_written": [
+    "~/workspace/mie-v2/eval/baseline-owner41.json",
+    "~/workspace/mie-v2/eval/baseline-owner41.md",
+    "~/workspace/mie-v2/eval/baseline-instinct102.json",
+    "~/workspace/mie-v2/eval/baseline-instinct102.md",
+    "~/workspace/mie-v2/eval/baseline-synthetic3000.json",
+    "~/workspace/mie-v2/eval/baseline-synthetic3000.md",
+    "~/workspace/mie-v2/eval/baseline-dialect10080.json",
+    "~/workspace/mie-v2/eval/baseline-dialect10080.md",
+    "~/workspace/mie-v2/eval/v1-owner41.json",
+    "~/workspace/mie-v2/eval/v1-owner41.md",
+    "~/workspace/mie-v2/eval/v1-instinct102.json",
+    "~/workspace/mie-v2/eval/v1-instinct102.md",
+    "~/workspace/mie-v2/eval/v1-synthetic3000.json",
+    "~/workspace/mie-v2/eval/v1-synthetic3000.md",
+    "~/workspace/mie-v2/eval/v1-dialect10080.json",
+    "~/workspace/mie-v2/eval/v1-dialect10080.md",
+    "~/workspace/mie-v2/eval/leakage.json",
+    "~/workspace/mie-v2/eval-HELDOUT.csv",
+    "~/workspace/mie-v2/leakage-check.js",
+    "~/workspace/mie-v2/run-evals.sh",
+    "~/workspace/mie-v2/checkpoint-1/metrics.json",
+    "~/workspace/mie-v2/checkpoint-1/LOG.md"
+  ]
+}
