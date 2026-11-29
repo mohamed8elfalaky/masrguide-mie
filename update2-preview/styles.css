@@ -280,6 +280,7 @@ table.tickets th{background:var(--brown-2);color:#fff}
 .day-plan h4{margin:0 0 6px}
 /* Automatic trip builder: honest-note callouts + service stops on a day view. */
 .bd-note{background:#fff7e0;border:1px solid #ecd27a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}
+.bd-adj{display:inline-block;background:#eef6f8;border:1px solid #bcd8de;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-size:12px;color:#0e7490;white-space:nowrap}
 .day-services{margin-top:12px}
 .pack-list{columns:2;column-gap:20px}
 .pack-list li{break-inside:avoid;margin-bottom:6px}
