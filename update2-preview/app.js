@@ -62,6 +62,12 @@ const EXTRA_I18N = {
   auSignIn:{ar:'تسجيل الدخول',en:'Sign in'},
   auGoogle:{ar:'المتابعة عبر Google (تجريبي — معاينة فقط)',en:'Continue with Google (preview stub)'},
   auTestUser:{ar:'المتابعة كمستخدم تجريبي',en:'Continue as test user'},
+  auGoogleReal:{ar:'المتابعة عبر Google',en:'Continue with Google'},
+  auRegister:{ar:'إنشاء حساب جديد',en:'Create a new account'},
+  auRealNote:{ar:'تسجيل دخول حقيقي عبر Firebase — يُنشأ حسابك عند التسجيل لأول مرة.',en:'Real sign-in via Firebase — your account is created when you register for the first time.'},
+  auEmailInUse:{ar:'هذا البريد مسجَّل بالفعل — جرّب تسجيل الدخول.',en:'This email is already registered — try signing in.'},
+  auWrongCreds:{ar:'البريد أو كلمة المرور غير صحيحة.',en:'Wrong email or password.'},
+  auAuthFailed:{ar:'تعذّر تسجيل الدخول — حاول مجدداً.',en:'Sign-in failed — try again.'},
   auNote:{ar:'معاينة فقط — لا يتم إنشاء حساب حقيقي ولا يُرسَل أي شيء إلى أي مكان.',en:'Preview only — no real account is created and nothing is sent anywhere.'},
   auBadEmail:{ar:'أدخل بريداً إلكترونياً صحيحاً.',en:'Enter a valid email address.'},
   auShortPass:{ar:'كلمة المرور 6 أحرف على الأقل.',en:'Password must be at least 6 characters.'},
@@ -364,19 +370,60 @@ function authPreviewAfterSignIn(){
   if(authPreviewBooted) route();
   else bootMain();
 }
-function authPreviewSignIn(email, provider){
+/* [PREVIEW update2 real-auth] Real mode is ON when the shared MGAuth flag is
+   on (?auth=real or localStorage mg_auth_real === '1'). The flag OFF path is
+   the stub gate, unchanged. */
+function authPreviewRealMode(){
+  try{ return !!(window.MGAuth && window.MGAuth.isRealAuth && window.MGAuth.isRealAuth()); }catch(e){ return false; }
+}
+function authRealErrText(err){
+  const code = (err && err.code) || "";
+  if(code === "auth/email-already-in-use") return t("auEmailInUse");
+  if(code === "auth/wrong-password" || code === "auth/user-not-found" || code === "auth/invalid-credential" || code === "auth/invalid-email") return t("auWrongCreds");
+  if(code === "auth/weak-password") return t("auShortPass");
+  if(code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return ""; /* user closed the popup: no error */
+  if(code === "auth/popup-blocked") return t("auAuthFailed");
+  return (err && err.message) ? String(err.message) : t("auAuthFailed");
+}
+function authPreviewRealSignedIn(res, provider){
+  /* After a REAL sign-in: record the account, open the preview session,
+     then proceed. bootMain re-runs initFirebase() as the real user (it
+     early-returned while signed out), so Firestore loads after sign-in. */
+  const user = res && res.user;
+  if(!user) return;
+  try{
+    if(window.MGAuth) window.MGAuth.upsertAccount({ uid: user.uid, email: user.email, name: user.displayName || "", role: res.admin && res.admin.role, provider: provider });
+  }catch(e){}
+  authPreviewSignIn(user.email, provider, true); /* skip the stub upsert: the real uid record above is the account */
+  authPreviewAfterSignIn();
+  try{ initFirebase().then(function(){ if(gateState === "open"){ render(); } }); }catch(e){}
+}
+function authPreviewSignIn(email, provider, skipUpsert){
   const s = { email: String(email || '').trim().toLowerCase(), provider: provider || 'email', at: Date.now() };
   try{ localStorage.setItem(AUTH_PREVIEW_SESSION_KEY, JSON.stringify(s)); }catch(e){}
   /* [PREVIEW update2 B3] account upsert (ONE minimal hook): every sign-in is
      recorded by the shared MGAuth module so it appears in the admin preview's
      Accounts list (local mock store mg_accounts_v1; Firestore mg_users in
-     real mode). Guarded — the app still works if auth.js failed to load. */
+     real mode). Guarded — the app still works if auth.js failed to load.
+     skipUpsert (real mode): the caller already upserted with the REAL
+     Firebase uid — a second upsert here would create a spurious second
+     record keyed by the stub uid. */
+  if(skipUpsert) return s;
   try{ if(window.MGAuth) window.MGAuth.upsertAccount({ uid: window.MGAuth.stubUid(s.email), email: s.email, provider: s.provider }); }catch(e){}
   return s;
 }
 function authPreviewSignOut(){
-  try{ localStorage.removeItem(AUTH_PREVIEW_SESSION_KEY); }catch(e){}
-  renderAuthGateScreen();
+  /* [PREVIEW update2 real-auth] In real mode sign out of Firebase FIRST,
+     then show the gate — otherwise the resume check in renderAuthGateScreen
+     would see the still-signed-in user and sign them straight back in. */
+  const done = function(){
+    try{ localStorage.removeItem(AUTH_PREVIEW_SESSION_KEY); }catch(e){}
+    renderAuthGateScreen();
+  };
+  try{
+    if(authPreviewRealMode() && window.MGAuth){ window.MGAuth.signOut().then(done, done); return; }
+  }catch(e){}
+  done();
 }
 function authGateScreenHTML(){
   return '<div class="lang-screen"><div class="lang-card auth-card">'
@@ -389,13 +436,29 @@ function authGateScreenHTML(){
     + '<input id="auth-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••">'
     + '<button class="btn btn-teal" type="submit">' + esc(t('auSignIn')) + '</button>'
     + '</form>'
-    + '<button class="btn auth-google" type="button" onclick="window.MG_authGoogle()">' + esc(t('auGoogle')) + '</button>'
-    + '<button class="auth-link" type="button" onclick="window.MG_authTestUser()">' + esc(t('auTestUser')) + '</button>'
+    + '<button class="btn auth-google" type="button" onclick="window.MG_authGoogle()">' + esc(t(authPreviewRealMode() ? 'auGoogleReal' : 'auGoogle')) + '</button>'
+    + (authPreviewRealMode()
+      ? '<button class="btn" type="button" onclick="window.MG_authRegister()">' + esc(t('auRegister')) + '</button>'
+      : '<button class="auth-link" type="button" onclick="window.MG_authTestUser()">' + esc(t('auTestUser')) + '</button>')
     + '<p id="auth-msg" class="msg err"></p>'
-    + '<p class="muted small auth-note">' + esc(t('auNote')) + '</p>'
+    + '<p class="muted small auth-note">' + esc(t(authPreviewRealMode() ? 'auRealNote' : 'auNote')) + '</p>'
     + '</div></div>';
 }
 function renderAuthGateScreen(){
+  /* [PREVIEW update2 real-auth] Real mode: a redirect result or a persisted
+     Firebase session (page reloaded after a real sign-in) signs the user
+     straight in instead of showing the gate again. Stub mode renders the
+     gate immediately, unchanged. */
+  if(authPreviewRealMode() && window.MGAuth && window.MGAuth.resumeRealSession){
+    window.MGAuth.resumeRealSession().then(function(res){
+      if(res && res.user){ authPreviewRealSignedIn(res, 'google'); return; }
+      renderAuthGateScreenInner();
+    }).catch(function(){ renderAuthGateScreenInner(); });
+    return;
+  }
+  renderAuthGateScreenInner();
+}
+function renderAuthGateScreenInner(){
   authPreviewRememberReturn();
   hideSplash();
   const v = document.getElementById('view');
@@ -419,16 +482,58 @@ function authPreviewSubmit(){
   const pass = ((pw && pw.value) || '');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr(t('auBadEmail')); return false; }
   if(pass.length < 6){ showErr(t('auShortPass')); return false; }
+  if(authPreviewRealMode()){
+    /* [PREVIEW update2 real-auth] Real email sign-in via MGAuth (no stub). */
+    showErr('');
+    window.MGAuth.signInWithEmail(email, pass).then(function(res){
+      authPreviewRealSignedIn(res, 'email');
+    }).catch(function(err){ showErr(authRealErrText(err)); });
+    return true;
+  }
   authPreviewSignIn(email, 'email');
   authPreviewAfterSignIn();
   return true;
 }
 function authPreviewGoogle(){
+  if(authPreviewRealMode()){
+    /* [PREVIEW update2 real-auth] Real Google sign-in via MGAuth (popup,
+       redirect fallback). The stub test-user path is NOT used here. */
+    const msg = document.getElementById('auth-msg');
+    window.MGAuth.signInWithGoogle().then(function(res){
+      if(!res || !res.user) return; /* redirect flow: the result arrives on the next load */
+      authPreviewRealSignedIn(res, 'google');
+    }).catch(function(err){
+      const txt = authRealErrText(err);
+      if(msg) msg.textContent = txt;
+    });
+    return;
+  }
   /* Preview stub: no Google popup, no account — signs in the test user. */
   authPreviewSignIn(AUTH_PREVIEW_TEST_EMAIL, 'google');
   authPreviewAfterSignIn();
 }
+function authPreviewRegister(){
+  /* [PREVIEW update2 real-auth] Real-mode only: create an account with
+     email + password (MGAuth.signUpWithEmail → createUserWithEmailAndPassword).
+     The button only exists on the real-mode gate, so this never runs in
+     stub mode. */
+  if(!authPreviewRealMode()) return false;
+  const em = document.getElementById('auth-email');
+  const pw = document.getElementById('auth-pass');
+  const msg = document.getElementById('auth-msg');
+  const showErr = (txt)=>{ if(msg) msg.textContent = txt; };
+  const email = ((em && em.value) || '').trim();
+  const pass = ((pw && pw.value) || '');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr(t('auBadEmail')); return false; }
+  if(pass.length < 6){ showErr(t('auShortPass')); return false; }
+  showErr('');
+  window.MGAuth.signUpWithEmail(email, pass).then(function(res){
+    authPreviewRealSignedIn(res, 'email');
+  }).catch(function(err){ showErr(authRealErrText(err)); });
+  return true;
+}
 function authPreviewTestUser(){
+  if(authPreviewRealMode()) return; /* no test-user bypass in real mode */
   authPreviewSignIn(AUTH_PREVIEW_TEST_EMAIL, 'email');
   authPreviewAfterSignIn();
 }
@@ -579,6 +684,23 @@ function initFirebase(){
          splash-retry dead end. No Firebase import is attempted here. */
       lockKnown = true; gatePending = false; return;
     }
+    if(authPreviewRealMode()){
+      /* [PREVIEW update2 item 6] Real mode: NEVER sign in anonymously and
+         NEVER read Firestore while signed out. Ask MGAuth whether a real
+         user is already signed in (resumeRealSession never creates a user
+         and never signs in anonymously); if not, return early with NO
+         Firebase import at all — the bundled data-v2.js is the data source
+         (617 places). After a real sign-in, authPreviewRealSignedIn()
+         re-runs initFirebase(), so this early return must NOT memoize:
+         lockInitPromise is reset to null. lockKnown = true lets boot()
+         proceed to the sign-in gate with bundled data. */
+      let realUser = null;
+      try{
+        const res = (window.MGAuth && window.MGAuth.resumeRealSession) ? await window.MGAuth.resumeRealSession() : null;
+        realUser = res && res.user;
+      }catch(e){ realUser = null; }
+      if(!realUser){ lockInitPromise = null; lockKnown = true; gatePending = false; return; }
+    }
     const appMod = await withTimeout(dynImport("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"), 8000);
     const fsMod = await withTimeout(dynImport("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"), 8000);
     const app = (appMod.getApps && appMod.getApps().length) ? appMod.getApp() : appMod.initializeApp(cfg);
@@ -600,8 +722,15 @@ async function gateCheck(){
         anonymous user across calls in one page session, so re-signing in
         on every gateCheck would be redundant (and would wipe a uid that a
         test seam set). The live failure for a disabled provider is the
-        Auth SDK error auth/operation-not-allowed. */
-  if(!gateAuthed){
+        Auth SDK error auth/operation-not-allowed.
+        [PREVIEW update2 item 6] Real mode: NEVER sign in anonymously —
+        the whole branch is skipped. The device gate below uses the device
+        id (gateEffectiveId) instead of a Firebase uid; the real user's
+        identity is enforced by MGAuth + the Firestore rules
+        (isMgRealSignedIn), not by this gate. */
+  if(authPreviewRealMode()){
+    /* no anonymous sign-in in real mode — see the comment above */
+  } else if(!gateAuthed){
     try{
       const authMod = await dynImport('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
       const auth = authMod.getAuth(); // default app (already initialized in initFirebase)
@@ -7482,6 +7611,7 @@ window.MG_gatePass = gateSubmitPasscode;
 window.MG_gateCode = gateSubmitCode;
 window.MG_authSubmit = authPreviewSubmit;
 window.MG_authGoogle = authPreviewGoogle;
+window.MG_authRegister = authPreviewRegister;
 window.MG_authTestUser = authPreviewTestUser;
 window.MG_lockRetry = lockRetry; /* [FIX lock-gate] splash retry button */
 window.MG_t = k => t(k);
