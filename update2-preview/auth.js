@@ -385,6 +385,33 @@ function upsertAccount(user){
   });
 }
 
+/* Delete a registered account (admin Delete, Update 2 Preview 4).
+   Removes the record from the LOCAL mock store (localStorage
+   mg_accounts_v1) and, in REAL mode only, deletes the Firestore
+   mg_users/{uid} doc. The Auth user and the mg_admins grant (if any)
+   are NOT removed here — deleting those is a separate admin action
+   (the Auth user needs the Firebase console / Admin SDK). A Firestore
+   failure never fails the local delete (it is logged and the local
+   record stands deleted). Returns a Promise<boolean>: true when the
+   account was removed from at least one store. */
+function deleteAccount(uid){
+  uid = String(uid || "");
+  if(!uid) return Promise.resolve(false);
+  var all = localAccounts();
+  var hadLocal = !!all[uid];
+  if(hadLocal){
+    delete all[uid];
+    try{ global.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(all)); }catch(e){}
+  }
+  if(!isRealAuth()) return Promise.resolve(hadLocal);
+  return loadFirebase().then(function(fb){
+    return fb.fsMod.deleteDoc(fb.fsMod.doc(fb.db, COLLS.users, uid));
+  }).then(function(){ return true; }).catch(function(err){
+    try{ if(global.console && global.console.warn) global.console.warn("MGAuth.deleteAccount (Firestore) failed:", err); }catch(e){}
+    return hadLocal;
+  });
+}
+
 var MGAuth = {
   OWNER_EMAIL: OWNER_EMAIL, OWNER_UID: OWNER_UID, COLLS: COLLS,
   REAL_FLAG_KEY: REAL_FLAG_KEY, STUB_SESSION_KEY: STUB_SESSION_KEY,
@@ -397,7 +424,7 @@ var MGAuth = {
   isAnonymousUser: isAnonymousUser, userProviders: userProviders, isBlockedUserDoc: isBlockedUserDoc,
   signInWithGoogle: signInWithGoogle, signInWithEmail: signInWithEmail, signUpWithEmail: signUpWithEmail, signOut: signOut,
   getRedirectResult: getRedirectResult, resumeRealSession: resumeRealSession, onAuthStateChanged: onAuthStateChanged,
-  ACCOUNTS_KEY: ACCOUNTS_KEY, upsertAccount: upsertAccount, getLocalAccounts: getLocalAccounts,
+  ACCOUNTS_KEY: ACCOUNTS_KEY, upsertAccount: upsertAccount, deleteAccount: deleteAccount, getLocalAccounts: getLocalAccounts,
   __setFirebaseMock: __setFirebaseMock
 };
 

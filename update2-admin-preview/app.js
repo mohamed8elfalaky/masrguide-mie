@@ -128,6 +128,8 @@ function signInWithGoogleReal(){
 
 /* ---------- accounts (mock + local overrides + upserted sign-ins, B3) ---------- */
 var MG_ACCOUNTS_KEY = (window.MGAuth ? window.MGAuth.ACCOUNTS_KEY : "mg_accounts_v1");
+var DELETED_KEY = "admin_preview_v1_deleted"; /* mock accounts the admin deleted (local only) */
+function deletedMockIds(){ var v = lsGet(DELETED_KEY, []); return Array.isArray(v) ? v : []; }
 function upsertedAccounts(){
   if(window.MGAuth && window.MGAuth.getLocalAccounts) return window.MGAuth.getLocalAccounts();
   var all = lsGet(MG_ACCOUNTS_KEY, {}) || {};
@@ -136,7 +138,8 @@ function upsertedAccounts(){
 function overrides(){ return lsGet(ACCOUNTS_KEY, {}) || {}; }
 function accounts(){
   var ov = overrides();
-  var list = MOCK_ACCOUNTS.map(function(a){
+  var del = deletedMockIds();
+  var list = MOCK_ACCOUNTS.filter(function(a){ return del.indexOf(a.id) < 0; }).map(function(a){
     return { id: a.id, name: a.name, email: a.email, role: a.role,
       blocked: (a.id in ov) ? !!ov[a.id] : !!a.blocked };
   });
@@ -172,6 +175,51 @@ function toggleBlock(id){
   renderUsers();
   renderDashboard();
   return true;
+}
+/* The owner (Mohamed) cannot be deleted or demoted — ever. Guarded by
+   email AND uid, and by the stored / display role (checkAdmin owner
+   branch). The Delete button is also hidden on the owner row; this is
+   the defense-in-depth refusal if deleteAccount is called directly. */
+function isOwnerAccount(a){
+  if(!a) return false;
+  var email = String(a.email || "").trim().toLowerCase();
+  var ownerEmail = String((window.MGAuth && window.MGAuth.OWNER_EMAIL) || "mo.elfalaky7@gmail.com").toLowerCase();
+  var ownerUid = (window.MGAuth && window.MGAuth.OWNER_UID) || "rKUGHi6NZpRoKDBTPqeZamu8uWF2";
+  if(email && email === ownerEmail) return true;
+  if(a.id && a.id === ownerUid) return true;
+  if(a.role === "owner" || a.displayRole === "owner") return true;
+  return false;
+}
+/* Admin Delete (Update 2 Preview 4): remove a registered account.
+   Upserted accounts go through MGAuth.deleteAccount (local
+   mg_accounts_v1 + Firestore mg_users/{uid} in real mode); mock
+   accounts are recorded in a local deleted set so they stay gone.
+   The owner is NEVER deleted (isOwnerAccount refuses). Returns a
+   Promise<boolean>. The confirm lives in the button handler, not
+   here, so tests can call this directly. */
+function deleteAccount(id){
+  var cur = accounts().find(function(a){ return a.id === id; });
+  if(!cur) return Promise.resolve(false);
+  if(isOwnerAccount(cur)) return Promise.resolve(false);
+  if(cur.upserted){
+    if(window.MGAuth && window.MGAuth.deleteAccount){
+      return window.MGAuth.deleteAccount(id).then(function(ok){
+        if(ok){ renderUsers(); renderDashboard(); }
+        return !!ok;
+      });
+    }
+    /* Fallback (auth.js without deleteAccount): local store only. */
+    var all = lsGet(MG_ACCOUNTS_KEY, {}) || {};
+    if(!all[id]) return Promise.resolve(false);
+    delete all[id];
+    lsSet(MG_ACCOUNTS_KEY, all);
+    renderUsers(); renderDashboard();
+    return Promise.resolve(true);
+  }
+  var del = deletedMockIds();
+  if(del.indexOf(id) < 0){ del.push(id); lsSet(DELETED_KEY, del); }
+  renderUsers(); renderDashboard();
+  return Promise.resolve(true);
 }
 function roleLabel(role){
   if(role === "owner") return "مالك • Owner";
@@ -277,11 +325,27 @@ function renderUsers(){
           + '<td>' + (a.blocked ? '<span class="badge bad">⛔ محظور • Blocked</span>' : '<span class="badge ok">✓ نشط • Active</span>') + '</td>'
           + '<td>' + esc(a.lastLoginAt ? fmtDate(a.lastLoginAt) : "—") + '</td>'
           + '<td><button class="btn small ' + (a.blocked ? 'primary' : 'danger') + '" data-ap-toggle="' + esc(a.id) + '">'
-          + (a.blocked ? 'إلغاء الحظر • Allow' : 'حظر • Block') + '</button></td></tr>';
+          + (a.blocked ? 'إلغاء الحظر • Allow' : 'حظر • Block') + '</button>'
+          + (a.displayRole === "owner" ? '' : ' <button class="btn small danger" data-ap-delete="' + esc(a.id) + '">حذف • Delete</button>')
+          + '</td></tr>';
       }).join("") + '</table></div></div>';
     document.querySelectorAll("[data-ap-toggle]").forEach(function(b){
       b.onclick = function(){
         if(toggleBlock(b.getAttribute("data-ap-toggle"))) toast("تم الحفظ محلياً • Saved locally");
+      };
+    });
+    /* Admin Delete: confirm first; the owner row has no Delete button
+       at all, and deleteAccount refuses the owner even if called
+       directly. */
+    document.querySelectorAll("[data-ap-delete]").forEach(function(b){
+      b.onclick = function(){
+        var id = b.getAttribute("data-ap-delete");
+        var a = accounts().find(function(x){ return x.id === id; });
+        if(!a) return;
+        if(!window.confirm("هل أنت متأكد من حذف هذا الحساب؟\n" + (a.name || "") + " • " + a.email)) return;
+        deleteAccount(id).then(function(ok){
+          if(ok) toast("تم حذف الحساب • Account deleted");
+        });
       };
     });
   });
@@ -380,13 +444,13 @@ else boot();
 
 /* Test seams (jsdom / Playwright). */
 window.MG_ADMIN_PREVIEW = {
-  accounts: accounts, toggleBlock: toggleBlock, savedTrips: savedTrips,
+  accounts: accounts, toggleBlock: toggleBlock, deleteAccount: deleteAccount, isOwnerAccount: isOwnerAccount, savedTrips: savedTrips,
   analyticsCounts: analyticsCounts, signIn: signIn, signOut: signOut,
   isSignedIn: isSignedIn, showSection: showSection,
   checkAdmin: function(user){ return window.MGAuth ? window.MGAuth.checkAdmin(user, mockGetAdminDoc) : Promise.resolve(null); },
   get adminRes(){ return adminRes; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
   displayRoleFor: displayRoleFor, roleLabel: roleLabel,
   upsertedAccounts: upsertedAccounts,
-  keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY, mgAccounts: MG_ACCOUNTS_KEY }
+  keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY, mgAccounts: MG_ACCOUNTS_KEY, deleted: DELETED_KEY }
 };
 })();
