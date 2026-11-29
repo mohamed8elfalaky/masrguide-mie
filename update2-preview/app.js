@@ -143,6 +143,23 @@ const EXTRA_I18N = {
   mlRetry:{ar:"↻ إعادة المحاولة",en:"↻ Retry"},
   mlFoodMore:{ar:"➕ خيارات أخرى",en:"➕ More options"},
   mlFoodNoMore:{ar:"لا توجد مطاعم أخرى قريبة مسجّلة.",en:"No more restaurants recorded nearby."},
+  /* [Update 2 item 4 — device location] Food mode asks for GPS right
+     away when the user enters the flow (owner 03:46); get-there asks
+     only on its "use my location" tap. The position stays in the
+     browser (never stored, never sent). */
+  botUseLoc:{ar:"📍 استخدم موقعي",en:"📍 Use my location"},
+  botLocPrompt:{ar:"بالضغط هنا سيطلب المتصفح موقع جهازك ليجد أقرب الأماكن إليك. موقعك يبقى في المتصفح فقط — لا يُحفظ ولا يُرسل لأي مكان.",en:"Tapping here asks the browser for your device location to find the nearest places. Your location stays in the browser only — it is never stored or sent anywhere."},
+  botLocDenied:{ar:"تعذّر الوصول إلى موقع جهازك (الإذن مرفوض أو الموقع غير متاح) — يمكنك اختيار المكان يدوياً من القائمة.",en:"Could not access your device location (permission denied or unavailable) — you can pick the place manually from the list."},
+  botLocTimeout:{ar:"انتهت مهلة تحديد الموقع — يمكنك اختيار المكان يدوياً من القائمة.",en:"Location timed out — you can pick the place manually from the list."},
+  botLocOutside:{ar:"موقعك الحالي خارج مصر — سأستخدم الاختيار اليدوي بدلاً من ذلك.",en:"Your current location is outside Egypt — I will use the manual pick instead."},
+  botLocUnsupported:{ar:"متصفحك لا يدعم تحديد الموقع — يمكنك اختيار المكان يدوياً من القائمة.",en:"Your browser does not support location — you can pick the place manually from the list."},
+  botLocFrom:{ar:"من موقعك الحالي (تقريبي)",en:"From your current location (approximate)"},
+  botLocAccuracy:{ar:"دقة الموقع: ± {m} م",en:"Location accuracy: ± {m} m"},
+  botLocFoodNear:{ar:"أقرب المطاعم إلى موقعك",en:"Nearest restaurants to your location"},
+  botLocAsking:{ar:"جارٍ تحديد موقعك…",en:"Locating your device…"},
+  botLocApprox:{ar:"الموقع تقريبي",en:"Location approximate"},
+  botLocNoTown:{ar:"تعذّر تحديد أقرب مدينة لموقعك — يمكنك اختيار المحافظة يدوياً.",en:"Could not find the nearest town to your location — you can pick the governorate manually."},
+  botLocDistNote:{ar:"مسافة مباشرة من موقعك (تقريبي) — ليست مسافة قيادة",en:"Straight-line distance from your location (approximate) — not a driving distance"},
   /* [Update 2 item D] export + data sources (code-only). */
   exExportJSON:{ar:"⬇ تصدير JSON",en:"⬇ Export JSON"},
   exPrint:{ar:"🖨 طباعة",en:"🖨 Print"},
@@ -6513,6 +6530,127 @@ function gtAnswerHTML(placeId, govId, town){
   return h;
 }
 
+/* Nearest town (towns.js, 4,220 rows) to a device position, by
+   straight-line distance. Returns {town, govId, distKm} or null when the
+   towns dataset is not loaded. The town is the finest origin the data
+   has — the answer still labels the start approximate. */
+function gtNearestTown(loc){
+  var d = townsData();
+  if(!d || !(d.towns || []).length) return null;
+  var best = null, bestD = Infinity;
+  (d.towns || []).forEach(function(tw){
+    if(tw.lat == null || tw.lon == null) return;
+    var dd = gtHaversineKm(loc.lat, loc.lng, tw.lat, tw.lon);
+    if(dd < bestD){ bestD = dd; best = tw; }
+  });
+  if(!best) return null;
+  return {town: best, govId: best.govId, distKm: bestD};
+}
+
+/* The getting-there answer from a DEVICE position (Update 2, item 4).
+   Same four sections as gtAnswerHTML, but the origin is the device:
+   (a) nearest departure hub by straight-line distance from the device
+   (the town's coords are never used as the origin); (b) the distance is
+   the straight-line device->place distance, labelled approximate — no
+   driving time is shown (there is no OSRM leg from a device position,
+   and inventing one would be wrong); (c) the distance-derived costs
+   (white-taxi fare, car fuel) use the device distance with the same
+   Cairo-tariff rule as the manual flow; the bus/microbus/train fares
+   are the ROUTE fares for the device's governorate -> the place's
+   governorate (they depend on the route, not on the capital), exactly
+   as in the manual flow; (d) parking + transport text are place-based,
+   unchanged. The start is labelled "من موقعك الحالي (تقريبي)" with the
+   nearest town and the accuracy, never a named governorate/city. */
+function gtAnswerHTMLDevice(placeId, loc, near){
+  var p = getPlace(placeId);
+  var d = getThereData();
+  if(!p || !d) return '<div class="panel gt-answer"><p class="muted">' + esc(t("gtNoData")) + '</p></div>';
+  var gov = gtGovById(near.govId);
+  var placeGovId = gtPlaceGovId(p);
+  var townName = near.town ? (lang==="ar" ? (near.town.nameAr||near.town.nameEn) : (near.town.nameEn||near.town.nameAr)) : "?";
+  var govName = gov ? L({ar:gov.nameAr, en:gov.nameEn}) : "?";
+  var distKm = (p.lat != null && p.lng != null) ? havKm(loc, {lat: p.lat, lng: p.lng}) : null;
+  var h = '<div class="panel gt-answer"><h3>🗺️ ' + esc(placeText(p,"name")) + '</h3>'
+    + '<p class="muted small">' + esc(t("gtFrom")) + ': ' + esc(botText("botLocFrom")) + ' — ' + esc(townName) + ' (' + esc(govName) + ')'
+    + (loc.accuracy != null ? ' • ' + esc(botText("botLocAccuracy").replace("{m}", String(loc.accuracy))) : '') + '</p>';
+  /* (a) nearest departure point */
+  h += '<h4>' + esc(t("gtDeparture")) + '</h4>';
+  if(!gov){
+    h += '<p>?</p>';
+  } else {
+    var dep = gtNearestHub(gov, {lat: loc.lat, lon: loc.lng});
+    if(dep.fallback){
+      h += '<p>🏛️ <b>' + esc(L({ar:dep.capital.nameAr, en:dep.capital.nameEn})) + '</b> — ' + esc(t("gtCapitalFallback")) + '</p>';
+    } else {
+      h += '<p>📍 <b>' + esc(L({ar:dep.hub.nameAr, en:dep.hub.nameEn})) + '</b> (' + esc(L({ar:dep.city.nameAr, en:dep.city.nameEn})) + ') — ' + (dep.hub.verified ? esc(t("gtVerified")) : esc(t("gtUnverified"))) + '</p>';
+      if(dep.distKm!=null) h += '<p class="muted small">' + esc(t("gtDirectDist")) + ': ' + esc(gtFmtKm(dep.distKm)) + '</p>';
+    }
+  }
+  /* (b) distance from the device position (straight-line, approximate) */
+  h += '<h4>' + esc(t("gtDistance")) + '</h4>';
+  if(distKm != null){
+    h += '<p><b>' + esc(gtFmtKm(distKm)) + '</b> <span class="muted small">(' + esc(t("gtApprox")) + ' — ' + esc(botText("botLocDistNote")) + ')</span></p>';
+  } else {
+    h += '<p>?</p>';
+  }
+  /* (c) costs by mode */
+  function costRow(label, valHtml){ return '<div class="gt-cost"><span>' + esc(label) + '</span><b>' + valHtml + '</b></div>'; }
+  function approx(basis){ return ' <span class="muted small">(' + esc(t("gtApprox")) + (basis ? ' — ' + esc(basis) : '') + ')</span>'; }
+  function range(c){ return fmt(c.lowEgp) + '–' + fmt(c.highEgp) + ' ' + t("egp"); }
+  h += '<h4>' + esc(t("gtCosts")) + '</h4>';
+  var sameGov = !!(placeGovId && near.govId === placeGovId);
+  var taxiApplies = !!(distKm != null && (near.govId === "cairo" || placeGovId === "cairo"));
+  var taxiFare = taxiApplies ? Math.round(15 + 4 * Math.max(0, distKm - 1)) : null;
+  function gtTaxiValue(){
+    if(taxiFare == null) return '?';
+    return '≈ ' + fmt(taxiFare) + ' ' + t("egp") + approx(t("gtTaxiBasis"));
+  }
+  if(sameGov){
+    var fuel = distKm != null ? Math.round(distKm*8/100*22.25) : null;
+    h += costRow(t("gtCarFuel"), fuel!=null ? fmt(fuel) + ' ' + t("egp") + approx(t("gtFuelBasis")) : '?');
+    h += costRow(t("gtBus"), '?');
+    h += costRow(t("gtMicrobus"), '?');
+    h += costRow(t("gtTrain"), '?');
+    h += costRow(t("gtTaxi"), gtTaxiValue());
+    h += '<p class="muted small">' + esc(t("gtLocalFaresNote")) + '</p>';
+  } else {
+    var pair = null;
+    (d.interGovernorate||[]).forEach(function(x){ if(x.from===near.govId && x.to===placeGovId) pair = x; });
+    if(!pair){
+      h += costRow(t("gtCarFuel"), '?') + costRow(t("gtBus"), '?') + costRow(t("gtMicrobus"), '?') + costRow(t("gtTrain"), '?') + costRow(t("gtTaxi"), gtTaxiValue());
+    } else {
+      var c = pair.cost;
+      h += costRow(t("gtCarFuel"), fmt(c.car.fuelEgp) + ' ' + t("egp") + approx(c.car.basis));
+      h += costRow(t("gtBus"), range(c.intercityBus) + approx(c.intercityBus.basis));
+      h += costRow(t("gtMicrobus"), range(c.microbus) + approx(c.microbus.basis));
+      h += costRow(t("gtTrain"), c.train ? range(c.train) + approx(c.train.basis) : '?');
+      h += costRow(t("gtTaxi"), gtTaxiValue());
+    }
+  }
+  h += '<p class="muted small">' + (taxiFare == null ? esc(t("gtTaxiNoTariff")) + '<br>' : '') + esc(t("gtUberWhy")) + '<br>' + esc(t("gtGtWhy")) + '</p>';
+  /* (d) nearest parking + transport text (place-based, unchanged) */
+  var pa = null;
+  (d.placeAccess||[]).forEach(function(x){ if(x.placeId===placeId) pa = x; });
+  h += '<h4>' + esc(t("gtParking")) + '</h4>';
+  if(pa){
+    if(pa.transportText) h += '<p>' + esc(L(pa.transportText)) + '</p>';
+    if(pa.parkingStatus==="no-parking-mapped-within-5km"){
+      h += '<p class="muted">' + esc(t("gtNoParking")) + '</p>';
+    } else if(pa.nearestParking){
+      var np = pa.nearestParking;
+      h += '<p>🅿️ <b>' + esc(np.name || "?") + '</b> — ' + (np.distanceM!=null ? esc(gtFmtDistM(np.distanceM)) : "?")
+        + '<br><span class="muted small">' + esc(t("gtFee")) + ': ' + esc(np.fee!=null ? np.fee : "?")
+        + ' • ' + esc(t("gtCapacity")) + ': ' + esc(np.capacity!=null ? np.capacity : "?") + '</span></p>';
+    } else {
+      h += '<p>?</p>';
+    }
+  } else {
+    h += '<p>?</p>';
+  }
+  h += gtOsmAttrHTML() + '</div>';
+  return h;
+}
+
 /* ---------- getting-there page (#/get-there, #/get-there/<placeId>) ---------- */
 var gtState = {govId:"", town:null, placeId:"", townQuery:"", placeQuery:""};
 var gtTownFiltered = [];
@@ -6671,7 +6809,9 @@ function botAskGtGov(){
   botSay(esc(t("gtBotQGov")));
   var d = getThereData();
   var opts = (d ? d.governorates : []).map(function(g){ return '<option value="' + g.id + '">' + esc(L({ar:g.nameAr, en:g.nameEn})) + '</option>'; }).join("");
-  botSetInput('<select id="bot-gt-gov">' + opts + '</select><button type="button" class="btn btn-teal btn-block" data-bot-act="gt-gov-go">✓ ' + esc(botText("botContinue")) + '</button>'
+  botSetInput('<p class="muted small">📍 ' + esc(botText("botLocPrompt")) + '</p>'
+    + '<button type="button" class="btn btn-teal btn-block" data-bot-act="gt-loc">' + esc(botText("botUseLoc")) + '</button>'
+    + '<select id="bot-gt-gov" style="margin-top:6px">' + opts + '</select><button type="button" class="btn btn-teal btn-block" data-bot-act="gt-gov-go">✓ ' + esc(botText("botContinue")) + '</button>'
     + '<div class="bot-chips" style="margin-top:6px"><button type="button" class="bot-chip" data-bot-act="gt-skip-origin">' + esc(t("gtSkip")) + '</button></div>');
 }
 function botAskGtTown(){
@@ -6686,12 +6826,32 @@ function botAskGtTown(){
   botSetInput('<p class="muted small">' + esc(t("gtGovCaveat")) + '</p><select id="bot-gt-town">' + opts + '</select><button type="button" class="btn btn-teal btn-block" data-bot-act="gt-town-go">✓ ' + esc(botText("botContinue")) + '</button>'
     + '<div class="bot-chips" style="margin-top:6px"><button type="button" class="bot-chip" data-bot-act="gt-skip-origin">' + esc(t("gtSkip")) + '</button></div>');
 }
+/* The "use my location" tap in get-there mode (at the governorate
+   step). On success the device position becomes the START POINT: the
+   nearest town is found, and the answer is rendered from the device
+   (gtAnswerHTMLDevice) — the manual gov/town pick is skipped. On any
+   failure the manual governorate select stays on screen, unchanged. */
+function botGtUseLocation(){
+  botSay(esc(botText("botUseLoc")), "user");
+  botRequestLocation(function(loc){
+    var near = gtNearestTown(loc);
+    if(!near){ botSay(esc(botText("botLocNoTown"))); return; }
+    bot.deviceLoc = loc;
+    bot.answers.gt = bot.answers.gt || {};
+    bot.answers.gt.govId = near.govId; bot.answers.gt.town = near.town;
+    bot.answers.gt.deviceLoc = loc; bot.answers.gt.deviceNear = near;
+    botGtShowAnswer();
+  }, function(reason){
+    botSay(esc(botLocFailText(reason)));
+  });
+}
 function botGtShowAnswer(){
   var a = bot.answers.gt || {};
   bot.step = "gt-answer";
   botSetInput("");
   botTypingThen(function(){
-    botSay(gtAnswerHTML(a.placeId, a.govId, a.town));
+    if(a.deviceLoc && a.deviceNear) botSay(gtAnswerHTMLDevice(a.placeId, a.deviceLoc, a.deviceNear));
+    else botSay(gtAnswerHTML(a.placeId, a.govId, a.town));
     botSetInput('<button type="button" class="btn btn-teal btn-block" data-bot-act="restart">↺ ' + esc(botText("botStartOver")) + '</button>');
   }, 300);
 }
@@ -6728,7 +6888,7 @@ function botToggle(){
    my trips) were removed from the home screen; ONE gold pill button
    (opposite side from the bot FAB, same bottom row) opens this small
    menu instead. The pill shows the visible label t("pmPill")
-   ("خروجة أو رحلة") + a white circle with the compass; its accessible
+   ("نظّم رحلتك") + a white circle with the compass; its accessible
    name stays t("pmFab") ("خروجاتي"). The button shows on the home
    route only (body.route-home, set in route()).
    Menu items use the flows' own i18n titles for today (tdTitle) and trips
@@ -6822,6 +6982,10 @@ function botSetInput(html){
 function botStart(){
   bot.answers = { types: [] }; bot.plan = null; bot.started = true; bot.step = "lang";
   bot.foodShown = null; bot.foodPlaceId = null; bot.foodErrorEl = null;
+  /* [Update 2 item 4] the device position lives ONLY in memory, in this
+     object — it is never written to localStorage, a share link or a trip.
+     Restarting the bot forgets it. */
+  bot.deviceLoc = null; bot.foodOrigin = null;
   const m = botMsgsEl(); if(m) m.innerHTML = "";
   botSay(esc(botText("botWelcome")));
   botAskMode();
@@ -7008,19 +7172,229 @@ function botSetLang(code){
 /* ---------- meals in the bot (MasrGuide Update 2 Preview 1, worker C) ----------
    APPLIES AFTER worker B: anchored on B's mode-go chip
    '<button type="button" class="bot-chip" data-bot-act="mode-go">'+esc(t("gtBotGo"))+'</button>'.
-   Adds a third chip "عايز أكل قريب من مكان" (mode-food) -> place select ->
-   top 3 nearest restaurants from the restaurants dataset (name, cuisine or
-   "?", distance, directions). Guided only — no free-text NLP is built.
+   Adds a third chip "عايز أكل قريب من مكان" (mode-food). Owner 03:46:
+   the flow asks for GPS right away (botFoodStart) and lists the 3
+   nearest restaurants to the device position; the place select is only
+   the fallback when location is denied / unavailable / times out.
+   Guided only — no free-text NLP is built.
    NEVER touches mountBot() or .bot-fab. Insert these two functions right
    before `function botPanelClick(e){`. The chip + the botPanelClick
    branches are applied by apply-meals-bot.py. */
+/* ---------- device location (Update 2, item 4 — owner 2026-11-29) ----
+   navigator.geolocation, asked ONLY on a USER TAP (never on page load,
+   never on bot open, never automatically). The position stays IN THE
+   BROWSER ONLY: it lives in bot.deviceLoc (memory, cleared by botStart)
+   and is never written to localStorage, never sent in any request, never
+   logged, never put in a share link or a saved trip (those carry place
+   ids only). The call has its own timeout (_locTimeoutMs, default 10s):
+   the browser's timeout option alone is not enough — a stuck provider
+   must fall back to the manual pick with a clear message, not spin
+   forever. Test seam: setLocTimeout(ms). */
+var _locTimeoutMs = 10000;
+function setLocTimeout(ms){ _locTimeoutMs = Math.max(0, +ms || 0); }
+/* Egypt, roughly: lat 22.0–31.7, lng 24.7–36.9. A position outside it is
+   refused plainly (no distances computed from outside Egypt). */
+function botLocInEgypt(lat, lng){
+  return lat >= 22.0 && lat <= 31.7 && lng >= 24.7 && lng <= 36.9;
+}
+function botRequestLocation(ok, fail){
+  if(!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function"){ fail("unsupported"); return; }
+  var done = false;
+  var timer = setTimeout(function(){ if(done) return; done = true; fail("timeout"); }, _locTimeoutMs);
+  try{
+    navigator.geolocation.getCurrentPosition(function(pos){
+      if(done) return; done = true; clearTimeout(timer);
+      var c = pos && pos.coords;
+      if(!c || c.latitude == null || c.longitude == null){ fail("unavailable"); return; }
+      if(!botLocInEgypt(c.latitude, c.longitude)){ fail("outside"); return; }
+      ok({lat: c.latitude, lng: c.longitude, accuracy: (c.accuracy == null ? null : Math.round(c.accuracy))});
+    }, function(err){
+      if(done) return; done = true; clearTimeout(timer);
+      if(err && err.code === 1) fail("denied");
+      else if(err && err.code === 3) fail("timeout");
+      else fail("unavailable");
+    }, {enableHighAccuracy: true, timeout: _locTimeoutMs, maximumAge: 0});
+  }catch(e){ if(!done){ done = true; clearTimeout(timer); fail("unavailable"); } }
+}
+function botLocFailText(reason){
+  if(reason === "timeout") return botText("botLocTimeout");
+  if(reason === "outside") return botText("botLocOutside");
+  if(reason === "unsupported") return botText("botLocUnsupported");
+  return botText("botLocDenied");
+}
+/* All restaurants in the dataset, by device distance (nearest first).
+   Same record shape as the place lists (mealRestaurantRec), with
+   distanceM REPLACED by the distance from the device. Deduped by osmId
+   (the same restaurant can sit in several place entries) — the nearest
+   instance wins. Pure: reads the dataset + the given position only. */
+function botFoodDeviceCandidates(loc){
+  var data = restaurantsData();
+  if(!data) return [];
+  var byId = {};
+  (data.restaurantsByPlace || []).forEach(function(e){
+    (e.restaurants || []).forEach(function(r){
+      if(r.lat == null || r.lng == null) return;
+      var dM = Math.round(havKm(loc, {lat: r.lat, lng: r.lng}) * 1000);
+      var k = String(r.osmId || (r.name && (r.name.ar || r.name.en)) || "");
+      if(!k) return;
+      if(!byId[k] || dM < byId[k].distanceM) byId[k] = {rec: r, distanceM: dM};
+    });
+  });
+  var out = Object.keys(byId).map(function(k){
+    var it = byId[k]; var rec = mealRestaurantRec(it.rec); rec.distanceM = it.distanceM; return rec;
+  });
+  out.sort(function(a, b){
+    var da = a.distanceM == null ? 1e9 : a.distanceM, db = b.distanceM == null ? 1e9 : b.distanceM;
+    if(da !== db) return da - db;
+    var oa = String(a.osmId || ""), ob = String(b.osmId || "");
+    return oa < ob ? -1 : oa > ob ? 1 : 0;
+  });
+  return out;
+}
+/* The bot food list for a DEVICE position: exactly 3 restaurants (or
+   fewer when the data has fewer), nearest first. Same shown-set +
+   module-history rules as the place list (botFoodListHTML): the first
+   batch is always the nearest 3; "show more" never repeats a restaurant
+   already shown in this conversation or an earlier one (scope key
+   "__device__"). No pinning — a device position has no plan meal. */
+function botFoodDeviceListHTML(){
+  var loc = bot.deviceLoc;
+  if(!loc) return '<span class="muted small">' + esc(botText("mlBotFoodNone")) + '</span>';
+  var sorted = botFoodDeviceCandidates(loc);
+  if(!sorted.length) return '<span class="muted small">' + esc(botText("mlBotFoodNone")) + '</span>';
+  var shown = bot.foodShown || {};
+  var firstBatch = Object.keys(shown).length === 0;
+  var excludeKeys = {};
+  Object.keys(shown).forEach(function(k){ excludeKeys[k] = true; });
+  if(!firstBatch){
+    try{
+      varietyShownMeals(varietyUserId(), varietyHistoryKey("bot-food", ["__device__"]))
+        .forEach(function(k){ excludeKeys[k] = true; });
+    }catch(e){}
+  }
+  var rest = sorted.filter(function(r){ return !excludeKeys[mealRestKey(r)]; });
+  var three = rest.slice(0, 3);
+  if(!three.length) return '<span class="muted small">' + esc(botText("mlFoodNoMore")) + '</span>';
+  three.forEach(function(r){ shown[mealRestKey(r)] = true; });
+  bot.foodShown = shown;
+  try{
+    varietyRecord(varietyUserId(), varietyHistoryKey("bot-food", ["__device__"]), [],
+      three.map(function(r){ return mealRestKey(r); }).filter(Boolean));
+  }catch(e){}
+  var h = '<div class="bot-food"><b>🍽️ ' + esc(botText("mlBotFoodTop")) + '</b><ul>'
+    + three.map(function(r){
+        return '<li><b>' + esc(mealRestName(r)) + '</b> — ' + esc(mealCuisineText(r))
+          + (r.distanceM != null ? ' • ' + esc(mealDistText(r)) : '')
+          + ' ' + mealDirectionsHTML(r, null) + '</li>';
+      }).join("") + '</ul></div>';
+  return h;
+}
+function botFoodDeviceRemaining(){
+  if(!restaurantsData() || !bot.deviceLoc) return 0;
+  var shown = bot.foodShown || {};
+  var extra = {};
+  try{
+    varietyShownMeals(varietyUserId(), varietyHistoryKey("bot-food", ["__device__"]))
+      .forEach(function(k){ extra[k] = true; });
+  }catch(e){}
+  var n = 0;
+  botFoodDeviceCandidates(bot.deviceLoc).forEach(function(r){
+    var k = mealRestKey(r);
+    if(!shown[k] && !extra[k]) n++;
+  });
+  return n;
+}
+function botSetFoodInputDevice(){
+  var h = '';
+  if(botFoodDeviceRemaining() > 0)
+    h += '<button type="button" class="btn btn-teal btn-block" data-bot-act="food-more">➕ ' + esc(botText("mlFoodMore")) + '</button>';
+  h += '<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart" style="margin-top:6px">↺ ' + esc(botText("botStartOver")) + '</button>';
+  botSetInput(h);
+}
+/* Render the bot food answer for the DEVICE position. Same load/error
+   shape as botFoodRender: if the dataset is not loaded yet, load it and
+   replace the loading line when it lands; on give-up / failure show the
+   error + retry (never a forever spinner). */
+function botFoodRenderDevice(replaceEl){
+  if(!bot.deviceLoc){ botSay(esc(botText("mlBotFoodNone"))); return; }
+  if(restaurantsData()){
+    var h = botFoodDeviceListHTML();
+    if(replaceEl && replaceEl.parentNode) replaceEl.innerHTML = h;
+    else botSay(h);
+    botSetFoodInputDevice();
+    return;
+  }
+  var el = replaceEl || botSay('<span class="muted small">⏳ ' + esc(t("mlLoading")) + '</span>');
+  if(replaceEl && replaceEl.parentNode)
+    el.innerHTML = '<span class="muted small">⏳ ' + esc(t("mlLoading")) + '</span>';
+  var settled = false;
+  mealsAfterLoad(function(){
+    if(restaurantsData()){
+      if(settled) return; settled = true;
+      if(el && el.parentNode) el.innerHTML = botFoodDeviceListHTML();
+      botSetFoodInputDevice();
+    } else if(_mealsGaveUp){
+      if(el && el.parentNode) el.innerHTML = '<span class="muted small">⚠️ ' + esc(t("mlLoadFailed")) + '</span>';
+      bot.foodErrorEl = el; bot.foodPlaceId = null;
+      botSetInput('<button type="button" class="btn btn-teal btn-block" data-bot-act="food-retry">↻ ' + esc(t("mlRetry")) + '</button>'
+        + '<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart" style="margin-top:6px">↺ ' + esc(botText("botStartOver")) + '</button>');
+    }
+  });
+}
+/* The device-food answer header: nearest restaurants + the start
+   labelled "من موقعك الحالي (تقريبي)" + the literal "الموقع تقريبي"
+   label + the accuracy. Shared by the GPS-first entry (botFoodStart)
+   and the "use my location" retry tap (botFoodUseLocation). */
+function botFoodDeviceHeaderHTML(loc){
+  return '<b>📍 ' + esc(botText("botLocFoodNear")) + '</b> <span class="muted small">'
+    + esc(botText("botLocFrom"))
+    + ' • ' + esc(botText("botLocApprox"))
+    + (loc.accuracy != null ? ' • ' + esc(botText("botLocAccuracy").replace("{m}", String(loc.accuracy))) : '')
+    + '</span>';
+}
+/* Owner spec 2026-11-29 03:46: entering the food flow asks for the
+   browser GPS RIGHT AWAY — the place picker is ONLY the fallback when
+   location is denied / unavailable / times out (a short Arabic line
+   says why, then the picker appears). No location is stored or sent
+   anywhere: bot.deviceLoc lives in memory only (botStart clears it). */
+function botFoodStart(){
+  bot.foodOrigin = null; bot.deviceLoc = null;
+  bot.foodPlaceId = null; bot.foodShown = {}; bot.foodErrorEl = null;
+  var locatingEl = botSay('<span class="muted small">⏳ ' + esc(botText("botLocAsking")) + '</span>');
+  botRequestLocation(function(loc){
+    bot.deviceLoc = loc; bot.foodOrigin = "device";
+    if(locatingEl && locatingEl.parentNode) locatingEl.remove();
+    botSay(botFoodDeviceHeaderHTML(loc));
+    botFoodRenderDevice();
+  }, function(reason){
+    if(locatingEl && locatingEl.parentNode) locatingEl.innerHTML = esc(botLocFailText(reason));
+    botAskFoodPlace();
+  });
+}
+/* The "use my location" tap in food mode (retry from the fallback
+   picker). On success the answer is the 3 nearest restaurants to the
+   device position (accuracy shown); on any failure the manual place
+   pick stays on screen, unchanged. */
+function botFoodUseLocation(){
+  botSay(esc(botText("botUseLoc")), "user");
+  botRequestLocation(function(loc){
+    bot.deviceLoc = loc; bot.foodOrigin = "device";
+    bot.foodPlaceId = null; bot.foodShown = {}; bot.foodErrorEl = null;
+    botSay(botFoodDeviceHeaderHTML(loc));
+    botFoodRenderDevice();
+  }, function(reason){
+    botSay(esc(botLocFailText(reason)));
+  });
+}
 function botAskFoodPlace(){
   bot.step = "food-place";
   botSay(esc(botText("mlBotFoodQ")));
   var list = places.slice().sort(function(a, b){
     return placeText(a, "name").localeCompare(placeText(b, "name"), lang === "ar" ? "ar" : "en");
   });
-  botSetInput('<select id="bot-food-place">'
+  botSetInput('<p class="muted small">📍 ' + esc(botText("botLocPrompt")) + '</p>'
+    + '<button type="button" class="btn btn-teal btn-block" data-bot-act="food-loc">' + esc(botText("botUseLoc")) + '</button>'
+    + '<select id="bot-food-place" style="margin-top:6px">'
     + list.map(function(p){
         return '<option value="' + esc(p.id) + '">' + esc(placeText(p, "name")) + ' — ' + esc(L(p.city)) + '</option>';
       }).join("")
@@ -7308,20 +7682,29 @@ function botPanelClick(e){
   }
   else if(act==="mode-food"){
     botSay(esc(botText("mlBotFood")), "user");
-    botTypingThen(botAskFoodPlace, 300);
+    botTypingThen(botFoodStart, 300);
   }
   else if(act==="food-go"){ botFoodGo(); }
+  else if(act==="food-loc"){ botFoodUseLocation(); }
+  else if(act==="gt-loc"){ botGtUseLocation(); }
   else if(act==="food-more"){
     /* A2/A0: show the NEXT 3 restaurants for this place, without
-       repeats (botFoodListHTML excludes the shown set). */
-    var _fpid = bot.foodPlaceId || "";
-    if(_fpid) botFoodRender(_fpid);
+       repeats (botFoodListHTML excludes the shown set). Device mode
+       renders the next 3 near the device position instead. */
+    if(bot.foodOrigin === "device" && bot.deviceLoc) botFoodRenderDevice();
+    else {
+      var _fpid = bot.foodPlaceId || "";
+      if(_fpid) botFoodRender(_fpid);
+    }
   }
   else if(act==="food-retry"){
     /* A2/A0: retry the failed load, replacing the error message. */
-    var _rpid = bot.foodPlaceId || "";
     var _errEl = bot.foodErrorEl;
-    if(_rpid){ bot.foodErrorEl = null; botFoodRender(_rpid, _errEl); }
+    if(bot.foodOrigin === "device" && bot.deviceLoc){ bot.foodErrorEl = null; botFoodRenderDevice(_errEl); }
+    else {
+      var _rpid = bot.foodPlaceId || "";
+      if(_rpid){ bot.foodErrorEl = null; botFoodRender(_rpid, _errEl); }
+    }
   }
   else if(act==="add-plan"){ botAddToPlanner(); }
   else if(act==="restart"){ botStart(); }
@@ -7720,6 +8103,12 @@ return {
   _botPlanMeals: botPlanMeals, _botResultHTML: botResultHTML, _botGenerateUI: botGenerate,
   _botFoodListHTML: botFoodListHTML, _botFoodRender: botFoodRender,
   _botFoodRemaining: botFoodRemaining,
+  _botRequestLocation: botRequestLocation, _botLocInEgypt: botLocInEgypt,
+  _gtNearestTown: gtNearestTown, _gtAnswerHTMLDevice: gtAnswerHTMLDevice,
+  _botFoodDeviceListHTML: botFoodDeviceListHTML,
+  _botFoodDeviceCandidates: botFoodDeviceCandidates,
+  _botFoodRenderDevice: botFoodRenderDevice, _setLocTimeout: setLocTimeout,
+  _botFoodStart: botFoodStart,
   _builderFallbackExclude: builderFallbackExclude, _builderRotationExclude: builderRotationExclude,
   _builderRecentPlaces: builderRecentPlaces, _builderState: builderState,
   _builderClearState: builderClearState,
