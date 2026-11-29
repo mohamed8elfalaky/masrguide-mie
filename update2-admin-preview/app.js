@@ -61,13 +61,21 @@ function fmtDate(d){ try{ return d ? new Date(d).toLocaleDateString("ar-EG") : "
    any other email has no doc and is NOT an admin (the login is refused with a
    clear message, exactly as the live site gives a bare account NOTHING). */
 var adminRes = null; /* last MGAuth.checkAdmin result for the signed-in stub user */
+var realUser = null; /* Firebase user from a real sign-in (?auth=real); null in stub mode.
+   The admin preview's session() reads the STUB session only, and a real
+   sign-in creates NO stub session — so without this, isSignedIn() would
+   stay false after a real sign-in and render() would keep the gate up
+   (the old Google path had the same latent bug; it was never live-tested). */
 var MOCK_ADMIN_DOCS = {
   "stub:admin@masrguide.preview": { email: "admin@masrguide.preview", role: "admin",
     permissions: { users: { view: true, edit: true }, trips: { view: true } }, revoked: false }
 };
 function mockGetAdminDoc(uid){ return Promise.resolve(MOCK_ADMIN_DOCS[uid] || null); }
 function session(){ return window.MGAuth ? window.MGAuth.stubSession() : lsGet(SESSION_KEY, null); }
-function isSignedIn(){ var s = session(); return !!(s && s.email); }
+function isSignedIn(){
+  if(realUser && realUser.email) return true; /* a real Firebase sign-in (?auth=real) */
+  var s = session(); return !!(s && s.email);
+}
 function roleBadgeText(res){
   if(!res || !res.role) return "—";
   if(res.isOwner) return "مالك • Owner";
@@ -93,7 +101,17 @@ function signIn(email){
     return true;
   });
 }
-function signOut(){ if(window.MGAuth) window.MGAuth.signOutStub(); adminRes = null; render(); }
+function signOut(){
+  realUser = null; adminRes = null;
+  if(window.MGAuth){
+    /* Real mode: sign out of Firebase too (a stub-only sign-out would
+       leave the Firebase session persisted and resumeRealSession would
+       sign the user straight back in on the next load). */
+    if(window.MGAuth.isRealAuth()){ window.MGAuth.signOut(); }
+    else window.MGAuth.signOutStub();
+  }
+  render();
+}
 function refreshAdminRole(){
   var s = session();
   if(!s || !window.MGAuth) return;
@@ -103,26 +121,97 @@ function refreshAdminRole(){
     var badge = $("#user-role"); if(badge) badge.textContent = roleBadgeText(res);
   });
 }
-/* ---------- real Google sign-in (flag ON only) ----------
-   The stub form is hidden when the flag is ON (see boot); this button is the
-   only way in. MGAuth.signInWithGoogle does the popup (redirect fallback),
-   the admin check (mg_admins) and the blocked check (mg_users). A signed-in
-   user who is NOT an admin is signed out and refused here — the admin preview
-   admits admins only (the user app admits any signed-in user). */
-function signInWithGoogleReal(){
+/* ---------- real email + password sign-in (flag ON only) ----------
+   [PREVIEW update2 admin real-mode gate — owner decision 2026-11-29]
+   The admin gate signs in with EMAIL + PASSWORD only, exactly like the
+   live masrguide-admin site — there is NO Google button here (the user
+   app keeps email + Google). MGAuth.signInWithEmail does the Firebase
+   sign-in, the admin check (checkAdmin: owner by email/UID, staff by an
+   mg_admins/{uid} doc) and the blocked check (mg_users). A signed-in
+   user who is NOT an admin is signed out and refused here — the admin
+   preview admits admins only (the user app admits any signed-in user).
+   Wrong credentials show ONE generic Arabic error (never reveal whether
+   the account exists); a failed sign-in makes ZERO Firestore calls
+   (the admin/blocked reads only run after a successful sign-in). */
+function realAuthErrText(err){
+  var code = (err && err.code) || "";
+  if(code === "auth/invalid-email") return "البريد الإلكتروني غير صالح • The email address is invalid.";
+  if(code === "auth/invalid-credential" || code === "auth/user-not-found" || code === "auth/wrong-password")
+    return "البريد الإلكتروني أو كلمة المرور غير صحيحة • The email or password is incorrect.";
+  if(code === "auth/too-many-requests") return "محاولات كثيرة — حاول لاحقاً • Too many attempts — try again later.";
+  if(code === "auth/network-request-failed") return "تعذّر الاتصال — تحقق من الإنترنت وحاول مجدداً • Network error — check your connection and try again.";
+  if(code === "auth/user-disabled") return "هذا الحساب معطّل • This account is disabled.";
+  return String(err && err.message ? err.message : err);
+}
+function signInWithEmailReal(){
   var m = $("#login-msg");
-  if(!window.MGAuth) return;
-  window.MGAuth.signInWithGoogle().then(function(res){
-    if(!res || !res.user) return; /* redirect flow: the result arrives on the next load */
+  var emailEl = $("#real-login-email"), passEl = $("#real-login-pass");
+  var email = String((emailEl && emailEl.value) || "").trim();
+  var pass = String((passEl && passEl.value) || "");
+  function showErr(txt){ if(m){ m.textContent = txt; m.hidden = false; } }
+  if(!email || email.indexOf("@") < 0){ showErr("أدخل بريداً إلكترونياً صالحاً • Enter a valid email address."); return Promise.resolve(false); }
+  if(!pass){ showErr("أدخل كلمة المرور • Enter your password."); return Promise.resolve(false); }
+  if(!window.MGAuth){
+    showErr("تعذّر تحميل وحدة المصادقة (auth.js) • Auth module failed to load.");
+    return Promise.resolve(false);
+  }
+  return window.MGAuth.signInWithEmail(email, pass).then(function(res){
+    if(!res || !res.user) return false;
     if(!res.admin || !res.admin.role){
       return window.MGAuth.signOut().then(function(){
-        if(m){ m.textContent = "هذا الحساب ليس إدارياً • This account is not an admin."; m.hidden = false; }
+        showErr("هذا الحساب ليس إدارياً • This account is not an admin.");
+        return false;
       });
     }
     adminRes = res.admin;
+    realUser = res.user;
+    /* B3: record the sign-in so it appears in the Accounts list. */
+    try{ window.MGAuth.upsertAccount({ uid: res.user.uid, email: res.user.email, name: res.user.displayName || "", role: res.admin.role }); }catch(e){}
+    if(m) m.hidden = true;
     render();
+    return true;
   }).catch(function(err){
-    if(m){ m.textContent = String(err && err.message ? err.message : err); m.hidden = false; }
+    showErr(realAuthErrText(err));
+    return false;
+  });
+}
+/* ---------- forgot password (flag ON only) ----------
+   [PREVIEW update2 admin real-mode gate] "نسيت كلمة المرور؟" calls
+   Firebase sendPasswordResetEmail (via the shared MGAuth.loadFirebase —
+   auth.js is NOT edited) for the email typed in the field. This sends
+   Firebase's own reset email. The confirmation is NEUTRAL whether or
+   not the account exists (auth/user-not-found is treated exactly like
+   success, so the account's existence is never revealed). Nothing is
+   changed or reset here, nobody is signed in, and no password is
+   stored or logged. */
+function sendPasswordResetReal(){
+  var m = $("#login-msg");
+  var emailEl = $("#real-login-email");
+  var email = String((emailEl && emailEl.value) || "").trim();
+  function showMsg(txt){ if(m){ m.textContent = txt; m.hidden = false; } }
+  if(!email || email.indexOf("@") < 0){
+    showMsg("أدخل بريداً إلكترونياً صالحاً أولاً • Enter a valid email address first.");
+    return Promise.resolve(false);
+  }
+  if(!window.MGAuth) return Promise.resolve(false);
+  return window.MGAuth.loadFirebase().then(function(fb){
+    return fb.authMod.sendPasswordResetEmail(fb.auth, email);
+  }).then(function(){
+    /* Neutral confirmation — shown whether or not the account exists. */
+    showMsg("إذا كان هذا البريد مسجّلاً، ستصلك رسالة لإعادة تعيين كلمة المرور • If this email is registered, you will receive a password-reset email.");
+    return true;
+  }).catch(function(err){
+    var code = (err && err.code) || "";
+    if(code === "auth/user-not-found"){
+      /* Never reveal that the account does not exist: same neutral text. */
+      showMsg("إذا كان هذا البريد مسجّلاً، ستصلك رسالة لإعادة تعيين كلمة المرور • If this email is registered, you will receive a password-reset email.");
+      return true;
+    }
+    if(code === "auth/invalid-email"){ showMsg("البريد الإلكتروني غير صالح • The email address is invalid."); return false; }
+    if(code === "auth/too-many-requests"){ showMsg("محاولات كثيرة — حاول لاحقاً • Too many attempts — try again later."); return false; }
+    if(code === "auth/network-request-failed"){ showMsg("تعذّر الاتصال — تحقق من الإنترنت وحاول مجدداً • Network error — check your connection and try again."); return false; }
+    showMsg(realAuthErrText(err));
+    return false;
   });
 }
 
@@ -143,7 +232,7 @@ function accounts(){
     return { id: a.id, name: a.name, email: a.email, role: a.role,
       blocked: (a.id in ov) ? !!ov[a.id] : !!a.blocked };
   });
-  /* Upserted accounts (B3): every sign-in (stub or Google) recorded by
+  /* Upserted accounts (B3): every sign-in (stub or email) recorded by
      MGAuth.upsertAccount into mg_accounts_v1. They appear here with role
      badges + block/allow, exactly like the mock accounts. */
   upsertedAccounts().forEach(function(u){
@@ -381,26 +470,39 @@ function renderReports(){
 }
 function render(){
   var s = session();
+  var email = (realUser && realUser.email) || (s && s.email) || "";
   $("#login-view").hidden = isSignedIn();
   $("#app-view").hidden = !isSignedIn();
   if(!isSignedIn()) return;
-  $("#user-email").textContent = s.email;
+  $("#user-email").textContent = email;
   var badge = $("#user-role"); if(badge) badge.textContent = roleBadgeText(adminRes);
   if(!adminRes) refreshAdminRole();
   showSection(currentSec);
 }
 function boot(){
   if(window.MGAuth && window.MGAuth.isRealAuth()){
-    /* Real auth ON: the stub path is REMOVED — hide the stub form, show the
-       real Google button. The stub login is unreachable while the flag is on. */
+    /* Real auth ON: EMAIL + PASSWORD ONLY (owner decision 2026-11-29) —
+       exactly like the live masrguide-admin site. There is NO Google
+       button on this gate (the user app keeps email + Google). The stub
+       form is hidden and the real form is shown instead; the stub login
+       is unreachable while the flag is on. */
     var stubForm = $("#stub-login-form"); if(stubForm) stubForm.hidden = true;
-    var gBtn = $("#btn-google-real");
-    if(gBtn){ gBtn.hidden = false; gBtn.addEventListener("click", signInWithGoogleReal); }
+    var realForm = $("#real-login-form");
+    if(realForm){
+      realForm.hidden = false;
+      var rb = $("#btn-login-real"); if(rb) rb.addEventListener("click", function(){ signInWithEmailReal(); });
+      var rp = $("#real-login-pass"); if(rp) rp.addEventListener("keydown", function(e){ if(e.key === "Enter") signInWithEmailReal(); });
+      var fl = $("#link-forgot"); if(fl) fl.addEventListener("click", function(){ sendPasswordResetReal(); });
+    }
     var note = $("#real-auth-note"); if(note) note.hidden = false;
     var sub = $("#login-sub");
-    if(sub) sub.textContent = "مصادقة حقيقية عبر Firebase — سجّل الدخول بحساب Google. لا دخول تجريبي هنا.";
-    /* Pick up a redirect sign-in result (popup fell back to redirect). */
-    window.MGAuth.getRedirectResult().then(function(res){
+    if(sub) sub.textContent = "مصادقة حقيقية عبر Firebase — سجّل الدخول بالبريد الإلكتروني وكلمة المرور. لا دخول تجريبي هنا.";
+    /* Pick up a real sign-in that already happened: a persisted Firebase
+       session after a page reload (email/password sign-in persists).
+       resumeRealSession also covers the redirect result (Google is gone,
+       so there is no redirect flow left). A signed-in user who is NOT an
+       admin is signed out and refused. */
+    window.MGAuth.resumeRealSession().then(function(res){
       if(res && res.user){
         if(!res.admin || !res.admin.role){
           return window.MGAuth.signOut().then(function(){
@@ -409,6 +511,7 @@ function boot(){
           });
         }
         adminRes = res.admin;
+        realUser = res.user;
         render();
       }
     }).catch(function(err){
@@ -446,9 +549,10 @@ else boot();
 window.MG_ADMIN_PREVIEW = {
   accounts: accounts, toggleBlock: toggleBlock, deleteAccount: deleteAccount, isOwnerAccount: isOwnerAccount, savedTrips: savedTrips,
   analyticsCounts: analyticsCounts, signIn: signIn, signOut: signOut,
+  signInWithEmailReal: signInWithEmailReal, sendPasswordResetReal: sendPasswordResetReal, realAuthErrText: realAuthErrText,
   isSignedIn: isSignedIn, showSection: showSection,
   checkAdmin: function(user){ return window.MGAuth ? window.MGAuth.checkAdmin(user, mockGetAdminDoc) : Promise.resolve(null); },
-  get adminRes(){ return adminRes; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
+  get adminRes(){ return adminRes; }, get realUser(){ return realUser; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
   displayRoleFor: displayRoleFor, roleLabel: roleLabel,
   upsertedAccounts: upsertedAccounts,
   keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY, mgAccounts: MG_ACCOUNTS_KEY, deleted: DELETED_KEY }

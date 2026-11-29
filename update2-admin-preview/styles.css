@@ -25,6 +25,7 @@ a{color:var(--primary)}
 .login-card label{display:block;margin:12px 0 4px;font-weight:600}
 .msg{margin-top:10px;padding:10px;border-radius:8px;background:#fef3c7;color:#92400e}
 .msg.err{background:#fee2e2;color:#991b1b} .msg.ok{background:#d1fae5;color:#065f46}
+.auth-link{background:none;border:none;padding:0;color:var(--primary);text-decoration:underline;cursor:pointer;font-size:inherit;font-family:inherit}
 
 /* Shell */
 #app-view{display:flex;min-height:calc(100vh - 30px)}
