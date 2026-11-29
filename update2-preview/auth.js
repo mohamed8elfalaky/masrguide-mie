@@ -278,6 +278,76 @@ function onAuthStateChanged(cb){
   return function(){ try{ off(); }catch(e){} };
 }
 
+/* ---------- Account upsert (B3) ----------
+   On sign-in/registration the app upserts an account record
+   {uid, name, email, role, status, createdAt, lastLoginAt} to the store the
+   admin reads. PREVIEW: the LOCAL MOCK store (localStorage mg_accounts_v1),
+   keyed by uid — the admin preview's Accounts list reads it. REAL (flag ON):
+   also Firestore mg_users/{uid} (read first so createdAt is preserved, then
+   set on first sign-in / update lastLoginAt after). The local upsert always
+   runs (it is the preview path and a local cache in real mode); a Firestore
+   failure never fails the sign-in (it is logged and the local record stands).
+   Rules: role defaults to 'user' and status to 'active' on FIRST upsert;
+   createdAt is set once and never overwritten; lastLoginAt is updated on
+   every sign-in; role/status are NOT overwritten by later sign-ins (the
+   admin controls them). name comes from user.displayName || user.name ||
+   the email prefix. */
+var ACCOUNTS_KEY = "mg_accounts_v1";
+function accountRecord(user){
+  var email = String(user && user.email ? user.email : "").trim().toLowerCase();
+  var name = String((user && (user.displayName || user.name)) || "").trim()
+    || (email.indexOf("@") > 0 ? email.slice(0, email.indexOf("@")) : "");
+  return {
+    uid: String(user && user.uid ? user.uid : stubUid(email)),
+    name: name, email: email,
+    role: (user && user.role) || "user",
+    status: (user && user.status) || "active",
+    createdAt: Date.now(), lastLoginAt: Date.now()
+  };
+}
+function localAccounts(){
+  try{ var v = JSON.parse(global.localStorage.getItem(ACCOUNTS_KEY)); return (v && typeof v === "object") ? v : {}; }catch(e){ return {}; }
+}
+function localUpsert(record){
+  var all = localAccounts();
+  var prev = all[record.uid];
+  if(prev){
+    /* Keep createdAt + role + status; refresh name/email/lastLoginAt. */
+    record.createdAt = prev.createdAt;
+    record.role = prev.role;
+    record.status = prev.status;
+    if(!record.name) record.name = prev.name || "";
+  }
+  all[record.uid] = record;
+  try{ global.localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(all)); }catch(e){}
+  return record;
+}
+function getLocalAccounts(){
+  var all = localAccounts();
+  return Object.keys(all).map(function(k){ return all[k]; });
+}
+function upsertAccount(user){
+  var record = accountRecord(user);
+  record = localUpsert(record);
+  if(!isRealAuth()) return Promise.resolve(record);
+  /* Real mode: also Firestore mg_users/{uid}. Read first so createdAt is
+     preserved; a failure here never fails the sign-in. */
+  return loadFirebase().then(function(fb){
+    return fb.fsMod.getDoc(fb.fsMod.doc(fb.db, COLLS.users, record.uid)).then(function(snap){
+      var now = fb.fsMod.serverTimestamp ? fb.fsMod.serverTimestamp() : new Date();
+      if(snap.exists()){
+        return fb.fsMod.updateDoc(fb.fsMod.doc(fb.db, COLLS.users, record.uid), { lastLoginAt: now });
+      }
+      var data = { uid: record.uid, name: record.name, email: record.email,
+        role: record.role, status: record.status, createdAt: now, lastLoginAt: now };
+      return fb.fsMod.setDoc(fb.fsMod.doc(fb.db, COLLS.users, record.uid), data);
+    });
+  }).then(function(){ return record; }).catch(function(err){
+    try{ if(global.console && global.console.warn) global.console.warn("MGAuth.upsertAccount (Firestore) failed:", err); }catch(e){}
+    return record;
+  });
+}
+
 var MGAuth = {
   OWNER_EMAIL: OWNER_EMAIL, OWNER_UID: OWNER_UID, COLLS: COLLS,
   REAL_FLAG_KEY: REAL_FLAG_KEY, STUB_SESSION_KEY: STUB_SESSION_KEY,
@@ -290,6 +360,7 @@ var MGAuth = {
   isAnonymousUser: isAnonymousUser, userProviders: userProviders, isBlockedUserDoc: isBlockedUserDoc,
   signInWithGoogle: signInWithGoogle, signInWithEmail: signInWithEmail, signOut: signOut,
   getRedirectResult: getRedirectResult, onAuthStateChanged: onAuthStateChanged,
+  ACCOUNTS_KEY: ACCOUNTS_KEY, upsertAccount: upsertAccount, getLocalAccounts: getLocalAccounts,
   __setFirebaseMock: __setFirebaseMock
 };
 

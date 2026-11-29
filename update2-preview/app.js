@@ -358,6 +358,11 @@ function authPreviewAfterSignIn(){
 function authPreviewSignIn(email, provider){
   const s = { email: String(email || '').trim().toLowerCase(), provider: provider || 'email', at: Date.now() };
   try{ localStorage.setItem(AUTH_PREVIEW_SESSION_KEY, JSON.stringify(s)); }catch(e){}
+  /* [PREVIEW update2 B3] account upsert (ONE minimal hook): every sign-in is
+     recorded by the shared MGAuth module so it appears in the admin preview's
+     Accounts list (local mock store mg_accounts_v1; Firestore mg_users in
+     real mode). Guarded — the app still works if auth.js failed to load. */
+  try{ if(window.MGAuth) window.MGAuth.upsertAccount({ uid: window.MGAuth.stubUid(s.email), email: s.email, provider: s.provider }); }catch(e){}
   return s;
 }
 function authPreviewSignOut(){

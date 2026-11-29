@@ -87,6 +87,8 @@ function signIn(email){
       return false; /* not an admin in this preview */
     }
     adminRes = res;
+    /* B3: record the sign-in so it appears in the Accounts list. */
+    try{ window.MGAuth.upsertAccount({ uid: user.uid, email: user.email, name: user.displayName || "", role: res.role }); }catch(e){}
     render();
     return true;
   });
@@ -124,18 +126,46 @@ function signInWithGoogleReal(){
   });
 }
 
-/* ---------- accounts (mock + local overrides) ---------- */
+/* ---------- accounts (mock + local overrides + upserted sign-ins, B3) ---------- */
+var MG_ACCOUNTS_KEY = (window.MGAuth ? window.MGAuth.ACCOUNTS_KEY : "mg_accounts_v1");
+function upsertedAccounts(){
+  if(window.MGAuth && window.MGAuth.getLocalAccounts) return window.MGAuth.getLocalAccounts();
+  var all = lsGet(MG_ACCOUNTS_KEY, {}) || {};
+  return Object.keys(all).map(function(k){ return all[k]; });
+}
 function overrides(){ return lsGet(ACCOUNTS_KEY, {}) || {}; }
 function accounts(){
   var ov = overrides();
-  return MOCK_ACCOUNTS.map(function(a){
+  var list = MOCK_ACCOUNTS.map(function(a){
     return { id: a.id, name: a.name, email: a.email, role: a.role,
       blocked: (a.id in ov) ? !!ov[a.id] : !!a.blocked };
   });
+  /* Upserted accounts (B3): every sign-in (stub or Google) recorded by
+     MGAuth.upsertAccount into mg_accounts_v1. They appear here with role
+     badges + block/allow, exactly like the mock accounts. */
+  upsertedAccounts().forEach(function(u){
+    if(!u || !u.uid) return;
+    if(list.some(function(a){ return a.id === u.uid; })) return;
+    list.push({ id: u.uid, name: u.name || "", email: u.email, role: u.role || "user",
+      blocked: u.status === "blocked" || u.blocked === true,
+      lastLoginAt: u.lastLoginAt, createdAt: u.createdAt, upserted: true });
+  });
+  return list;
 }
 function toggleBlock(id){
   var cur = accounts().find(function(a){ return a.id === id; });
   if(!cur) return false;
+  if(cur.upserted){
+    /* Upserted account: flip status in the mg_accounts_v1 store. */
+    var all = lsGet(MG_ACCOUNTS_KEY, {}) || {};
+    var rec = all[id];
+    if(!rec) return false;
+    rec.status = cur.blocked ? "active" : "blocked";
+    lsSet(MG_ACCOUNTS_KEY, all);
+    renderUsers();
+    renderDashboard();
+    return true;
+  }
   var ov = overrides();
   ov[id] = !cur.blocked;
   lsSet(ACCOUNTS_KEY, ov);
@@ -218,12 +248,13 @@ function renderUsers(){
   var acc = accounts();
   $("#sec-users").innerHTML =
     '<div class="card"><h3>الحسابات • Accounts (' + acc.length + ')</h3>'
-    + '<p class="muted small">حسابات تجريبية محلية — ليست حسابات حقيقية، والحظر هنا لا يؤثر على أي حساب فعلي.</p>'
-    + '<div class="table-wrap"><table><tr><th>الاسم • Name</th><th>البريد • Email</th><th>الدور • Role</th><th>الحالة • Status</th><th>إجراء • Action</th></tr>'
+    + '<p class="muted small">حسابات تجريبية محلية — ليست حسابات حقيقية، والحظر هنا لا يؤثر على أي حساب فعلي. تشمل الحسابات المسجَّلة عبر تسجيل الدخول (MGAuth.upsertAccount) — تظهر هنا فور تسجيل الدخول من تطبيق المستخدم أو من هذه الصفحة.</p>'
+    + '<div class="table-wrap"><table><tr><th>الاسم • Name</th><th>البريد • Email</th><th>الدور • Role</th><th>الحالة • Status</th><th>آخر دخول • Last login</th><th>إجراء • Action</th></tr>'
     + acc.map(function(a){
-        return '<tr><td>' + esc(a.name) + '</td><td dir="ltr">' + esc(a.email) + '</td>'
+        return '<tr><td>' + esc(a.name) + (a.upserted ? ' <span class="badge">مسجَّل • Registered</span>' : '') + '</td><td dir="ltr">' + esc(a.email) + '</td>'
           + '<td><span class="badge role-' + esc(a.role) + '">' + esc(roleLabel(a.role)) + '</span></td>'
           + '<td>' + (a.blocked ? '<span class="badge bad">⛔ محظور • Blocked</span>' : '<span class="badge ok">✓ نشط • Active</span>') + '</td>'
+          + '<td>' + esc(a.lastLoginAt ? fmtDate(a.lastLoginAt) : "—") + '</td>'
           + '<td><button class="btn small ' + (a.blocked ? 'primary' : 'danger') + '" data-ap-toggle="' + esc(a.id) + '">'
           + (a.blocked ? 'إلغاء الحظر • Allow' : 'حظر • Block') + '</button></td></tr>';
       }).join("") + '</table></div></div>';
@@ -332,6 +363,7 @@ window.MG_ADMIN_PREVIEW = {
   isSignedIn: isSignedIn, showSection: showSection,
   checkAdmin: function(user){ return window.MGAuth ? window.MGAuth.checkAdmin(user, mockGetAdminDoc) : Promise.resolve(null); },
   get adminRes(){ return adminRes; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
-  keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY }
+  upsertedAccounts: upsertedAccounts,
+  keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY, mgAccounts: MG_ACCOUNTS_KEY }
 };
 })();
