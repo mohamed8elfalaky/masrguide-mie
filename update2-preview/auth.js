@@ -250,6 +250,18 @@ function signInWithEmail(email, password){
     });
   });
 }
+function signUpWithEmail(email, password){
+  /* [PREVIEW update2 real-auth] Create an account with email + password
+     (createUserWithEmailAndPassword), then the same post-sign-in checks as
+     sign-in: anonymous is never allowed, the admin check runs, a blocked
+     account is denied. The caller upserts the account record. */
+  if(!isRealAuth()) return Promise.reject(new Error("MGAuth: real auth is OFF — account creation is not available in this preview (stub only)."));
+  return loadFirebase().then(function(fb){
+    return fb.authMod.createUserWithEmailAndPassword(fb.auth, String(email || ""), String(password || "")).then(function(cred){
+      return afterRealSignIn(fb, cred.user);
+    });
+  });
+}
 function signOut(){
   if(!isRealAuth()){ signOutStub(); return Promise.resolve(); }
   return loadFirebase().then(function(fb){
@@ -268,6 +280,31 @@ function getRedirectResult(){
       return afterRealSignIn(fb, res.user);
     });
   });
+}
+function resumeRealSession(){
+  /* [PREVIEW update2 real-auth] Pick up a real sign-in that already
+     happened: a redirect result (the Google popup fell back to redirect and
+     the page reloaded) or a persisted Firebase session (the page reloaded
+     after a real sign-in but the preview session is gone). Returns
+     {user, admin} or null. Never creates a user, never signs in
+     anonymously, and never falls back to the stub. */
+  if(!isRealAuth()) return Promise.resolve(null);
+  return getRedirectResult().then(function(res){
+    if(res && res.user) return res;
+    return loadFirebase().then(function(fb){
+      return new Promise(function(resolve){
+        var done = false;
+        function finish(user){
+          if(done) return; done = true; clearTimeout(to); try{ off(); }catch(e){}
+          if(user && !isAnonymousUser(user)){ afterRealSignIn(fb, user).then(resolve, function(){ resolve(null); }); }
+          else resolve(null);
+        }
+        var to = setTimeout(function(){ finish(fb.auth.currentUser || null); }, 3000);
+        var off = function(){};
+        try{ off = fb.authMod.onAuthStateChanged(fb.auth, finish); }catch(e){ finish(fb.auth.currentUser || null); }
+      });
+    });
+  }).catch(function(){ return null; });
 }
 function onAuthStateChanged(cb){
   if(!isRealAuth()){ try{ cb(currentUser()); }catch(e){} return function(){}; }
@@ -358,8 +395,8 @@ var MGAuth = {
   signInStub: signInStub, signOutStub: signOutStub, currentUser: currentUser,
   loadFirebase: loadFirebase, firebaseConfig: firebaseConfig,
   isAnonymousUser: isAnonymousUser, userProviders: userProviders, isBlockedUserDoc: isBlockedUserDoc,
-  signInWithGoogle: signInWithGoogle, signInWithEmail: signInWithEmail, signOut: signOut,
-  getRedirectResult: getRedirectResult, onAuthStateChanged: onAuthStateChanged,
+  signInWithGoogle: signInWithGoogle, signInWithEmail: signInWithEmail, signUpWithEmail: signUpWithEmail, signOut: signOut,
+  getRedirectResult: getRedirectResult, resumeRealSession: resumeRealSession, onAuthStateChanged: onAuthStateChanged,
   ACCOUNTS_KEY: ACCOUNTS_KEY, upsertAccount: upsertAccount, getLocalAccounts: getLocalAccounts,
   __setFirebaseMock: __setFirebaseMock
 };
