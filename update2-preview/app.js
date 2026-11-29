@@ -330,7 +330,12 @@ function gateClearLocalSession(){ try{ localStorage.removeItem(GATE_LOCAL_KEY); 
    When the flag is off, nothing below runs and behaviour is unchanged.
    The stub session lives ONLY in localStorage (mg_preview_session =
    {email, provider:'email'|'google', at}); there are NO Firebase Auth
-   calls, NO Firestore reads/writes and NO network calls here. The real
+   calls, NO Firestore reads/writes and NO network calls here. A REAL
+   sign-in stores the same shape PLUS the Firebase uid ({..., uid}) —
+   that uid is the marker authPreviewSession() trusts in real mode
+   (?auth=real): a session without a real uid (any leftover stub session,
+   including the test account) is treated as no session, so the gate
+   shows. In stub mode the session works as before. The real
    enforcement is the Firestore rules (see preview-update2/
    rules-draft-for-approval.md) — this screen alone blocks nothing on the
    server. Order: lock splash -> access gate -> sign-in gate -> app.
@@ -355,6 +360,18 @@ function authPreviewSession(){
     const s = JSON.parse(raw);
     if(!s || typeof s.email !== 'string' || !s.email) return null;
     if(s.provider !== 'email' && s.provider !== 'google') return null;
+    if(authPreviewRealMode()){
+      /* [PREVIEW update2 stale-stub fix] Real mode: a leftover STUB session
+         must NOT let a guest past the gate. A session counts as real only
+         when it carries the Firebase uid of the user who signed in for
+         real (authPreviewRealSignedIn stores it); stub sessions carry no
+         uid (or a "stub:" uid), and the test account is never a real
+         account — all of those are treated as NO session here, so the
+         gate shows and the guest must sign in for real. Stub mode is
+         unchanged: the stub session works there. */
+      if(!s.uid || typeof s.uid !== 'string' || s.uid.indexOf('stub:') === 0) return null;
+      if(s.email === AUTH_PREVIEW_TEST_EMAIL) return null;
+    }
     return s;
   }catch(e){ return null; }
 }
@@ -394,12 +411,18 @@ function authPreviewRealSignedIn(res, provider){
   try{
     if(window.MGAuth) window.MGAuth.upsertAccount({ uid: user.uid, email: user.email, name: user.displayName || "", role: res.admin && res.admin.role, provider: provider });
   }catch(e){}
-  authPreviewSignIn(user.email, provider, true); /* skip the stub upsert: the real uid record above is the account */
+  authPreviewSignIn(user.email, provider, true, user.uid); /* skip the stub upsert: the real uid record above is the account; the uid also marks this session as a REAL sign-in (authPreviewSession trusts it in real mode) */
   authPreviewAfterSignIn();
   try{ initFirebase().then(function(){ if(gateState === "open"){ render(); } }); }catch(e){}
 }
-function authPreviewSignIn(email, provider, skipUpsert){
+function authPreviewSignIn(email, provider, skipUpsert, uid){
   const s = { email: String(email || '').trim().toLowerCase(), provider: provider || 'email', at: Date.now() };
+  /* [PREVIEW update2 stale-stub fix] uid (a real Firebase uid) is stored
+     ONLY when a real sign-in passes it (authPreviewRealSignedIn). Stub
+     sign-ins pass nothing, so a stub session has no uid — and
+     authPreviewSession() in real mode treats a session with no (or a
+     "stub:") uid as no session at all. */
+  if(uid) s.uid = String(uid);
   try{ localStorage.setItem(AUTH_PREVIEW_SESSION_KEY, JSON.stringify(s)); }catch(e){}
   /* [PREVIEW update2 B3] account upsert (ONE minimal hook): every sign-in is
      recorded by the shared MGAuth module so it appears in the admin preview's
