@@ -161,6 +161,11 @@ const EXTRA_I18N = {
      this button ("Create again", MG.buildAutoTrip(true), commit
      433864b); Preview 1 renamed it to "edit inputs" in commit 31a4b61b. */
   bdRegenerate:{ar:'🔄 إعادة الإنشاء',en:'🔄 Regenerate'},
+  /* [Item 2 — short-outing create-again] Same label for the today + friends
+     results ("🔀 أنشئ مرة أخرى"). NEW key on purpose: t() checks i18n-v2.js
+     first and it still carries the old bdCreateAgain label ("أنشئ رحلة
+     أخرى"), so that key cannot be reused. */
+  tdAgain:{ar:'🔀 أنشئ مرة أخرى',en:'🔀 Create again'},
   /* [A0 shared variety] a widened plan includes places from nearby
      categories (not the exact type) — each such place shows its real
      category next to its name; this note says so once at the top. */
@@ -3646,7 +3651,7 @@ function todayResultsHTML(){
     if(res.alt) html += '<h3 style="margin-top:18px">🔀 '+esc(t("tdAlt"))+'</h3>' + todayCardHTML(res.alt, res.ans, "↪");
     html += outingMealsHTML(res, "today");
   }
-  var tdActions = res.picks.length ? outingSaveBtnHTML(res, "today") : "";
+  var tdActions = res.picks.length ? outingSaveBtnHTML(res, "today") + '<button class="btn btn-teal" type="button" onclick="MG.todayAgain()">🔀 '+esc(t("tdAgain"))+'</button> ' : "";
   html += '<div style="margin-top:16px">'+tdActions+'<button class="btn btn-ghost" type="button" onclick="MG.todayRestart()">↺ '+esc(t("tdRestart"))+'</button></div></section></div>';
   return html;
 }
@@ -3680,6 +3685,15 @@ function todayShow(){ todayAns.step = 3; renderToday(); }
 function todayBack(){ if(todayAns.step>0){ todayAns.step--; renderToday(); } else { location.hash = "#/home"; } }
 function todayRestart(){
   todayAns = {step:0, people:"2", peopleN:2, peopleRange:false, budgetCap:Infinity, gov:"", timeH:12};
+  renderToday();
+}
+/* [Item 2 — short-outing create-again] Same inputs, a DIFFERENT 3 places:
+   clear only the cached result (the answers stay), so the next render
+   generates anew through the shared variety module (counter advances,
+   history checked, exhausted note when the pool is out). Restart above
+   is unchanged: it starts the questions over from step 0. */
+function todayAgain(){
+  todayAns._res = null; todayAns._resKey = null;
   renderToday();
 }
 
@@ -3898,7 +3912,7 @@ function friendsResultsHTML(){
   }
   var actions = '<button class="btn btn-ghost" type="button" onclick="MG.friendsRestart()">↺ '+esc(t("tdRestart"))+'</button>';
   if(res.picks.length) actions = '<button class="btn" type="button" onclick="MG.friendsShare()">🔗 '+esc(t("shShare"))+'</button> ' + actions;
-  if(res.picks.length) actions = outingSaveBtnHTML(res, "friends") + actions;
+  if(res.picks.length) actions = outingSaveBtnHTML(res, "friends") + '<button class="btn btn-teal" type="button" onclick="MG.friendsAgain()">🔀 '+esc(t("tdAgain"))+'</button> ' + actions;
   html += '<div style="margin-top:16px">'+actions+'</div><p id="sh-msg" class="muted small" aria-live="polite"></p></section></div>';
   return html;
 }
@@ -3942,6 +3956,14 @@ function friendsShow(){ friendsAns.step = 3; renderFriends(); }
 function friendsBack(){ if(friendsAns.step>0){ friendsAns.step--; renderFriends(); } else { location.hash = "#/home"; } }
 function friendsRestart(){
   friendsAns = {step:0, group:"2", groupN:2, groupRange:false, budgetCap:Infinity, interests:[], gov:"", timeH:12};
+  renderFriends();
+}
+/* [Item 2 — short-outing create-again] Same inputs, a DIFFERENT 3 places:
+   clear the cached result AND any shared-link picks (_shared would make
+   friendsGenerate return the shared picks verbatim), so the next render
+   generates anew through the shared variety module. */
+function friendsAgain(){
+  friendsAns._res = null; friendsAns._resKey = null; friendsAns._shared = null;
   renderFriends();
 }
 
@@ -7642,8 +7664,8 @@ return {
   boot, setLang, showLangScreen, showNotifications, authSignOut: authPreviewSignOut, toggleFav, toggleTripSel: toggleTrip,
   openCat, searchHome, searchHomeKey, normAr, getSuggestions, setRate, submitRating, bookTicket, submitBookingRequest, setBookingTarget, savePlan, delPlan,
   buildAutoTrip, saveBuilderTrip, builderPickGov, builderCompanionsChanged, builderTypeChanged, builderEditInputs, regeneratePlan, regenerateFromTrip,
-  todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayGenerate,
-  friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
+  todayGo, todaySet, todayGov, todayShow, todayBack, todayRestart, todayAgain, todayGenerate,
+  friendsGo, friendsSet, friendsGov, friendsToggleInterest, friendsShow, friendsBack, friendsRestart, friendsAgain, friendsGenerate, friendsShare, friendsShareURL, friendsShareText, friendsFromQuery,
   delTrip, saveTodayOuting, saveFriendsOuting, renameTrip, tripRemoveStop, tripMoveStop, tripAddStop, tripSetStart, tripAddDay, tripRemoveDay, shareTrip, exportTrip, printTrip,
   mealToggle, mealCuisine, setMealCuisine,
   tripRemoveStopUI, tripMoveStopUI, tripAddStopUI, tripAddDayUI, tripRemoveDayUI, tripSetStartUI, tripAddFilter,
