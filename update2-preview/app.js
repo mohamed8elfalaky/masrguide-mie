@@ -149,8 +149,11 @@ const EXTRA_I18N = {
      browser (never stored, never sent). */
   botUseLoc:{ar:"📍 استخدم موقعي",en:"📍 Use my location"},
   botLocPrompt:{ar:"بالضغط هنا سيطلب المتصفح موقع جهازك ليجد أقرب الأماكن إليك. موقعك يبقى في المتصفح فقط — لا يُحفظ ولا يُرسل لأي مكان.",en:"Tapping here asks the browser for your device location to find the nearest places. Your location stays in the browser only — it is never stored or sent anywhere."},
-  botLocDenied:{ar:"تعذّر الوصول إلى موقع جهازك (الإذن مرفوض أو الموقع غير متاح) — يمكنك اختيار المكان يدوياً من القائمة.",en:"Could not access your device location (permission denied or unavailable) — you can pick the place manually from the list."},
-  botLocTimeout:{ar:"انتهت مهلة تحديد الموقع — يمكنك اختيار المكان يدوياً من القائمة.",en:"Location timed out — you can pick the place manually from the list."},
+  botLocDenied:{ar:"موقع جهازك محظور. فعّل: الإعدادات > الخصوصية والأمان > خدمات الموقع، ثم اضبط Safari (أو الموقع) على «أثناء استخدام التطبيق» أو «اسأل»، ثم أعد تحميل الصفحة. أو اختر المكان يدوياً من القائمة.",en:"Your device location is blocked. Enable: Settings > Privacy & Security > Location Services, then set Safari Websites (or the site) to 'While Using the App' or 'Ask', then reload the page. Or pick the place manually from the list."},
+  botLocUnavailable:{ar:"تعذّر على الجهاز تحديد موقعك. تأكد أن خدمات الموقع مفعّلة، وجرّب في مكان مفتوح أو على Wi-Fi، ثم حاول مرة أخرى. أو اختر المكان يدوياً من القائمة.",en:"The device could not get a position. Check Location Services is on, try outdoors or on Wi-Fi, then try again. Or pick the place manually from the list."},
+  botLocTimeout:{ar:"استغرق تحديد الموقع وقتاً طويلاً. حاول مرة أخرى، أو اختر المكان يدوياً من القائمة.",en:"Getting your location took too long. Try again, or pick the place manually from the list."},
+  botLocInApp:{ar:"يبدو أنك تفتح الصفحة من داخل تطبيق آخر (مثل واتساب) وقد يحظر تحديد الموقع. افتح الرابط في Safari (⋯ أو أيقونة المشاركة، ثم «فتح في Safari») وحاول مرة أخرى.",en:"It looks like you opened this page inside another app (such as WhatsApp), which may block location. Open the link in Safari (⋯ or the share icon, then 'Open in Safari') and try again."},
+  botLocCode:{ar:"(رمز: {n})",en:"(code: {n})"},
   botLocOutside:{ar:"موقعك الحالي خارج مصر — سأستخدم الاختيار اليدوي بدلاً من ذلك.",en:"Your current location is outside Egypt — I will use the manual pick instead."},
   botLocUnsupported:{ar:"متصفحك لا يدعم تحديد الموقع — يمكنك اختيار المكان يدوياً من القائمة.",en:"Your browser does not support location — you can pick the place manually from the list."},
   botLocFrom:{ar:"من موقعك الحالي (تقريبي)",en:"From your current location (approximate)"},
@@ -7191,41 +7194,125 @@ function botSetLang(code){
    BROWSER ONLY: it lives in bot.deviceLoc (memory, cleared by botStart)
    and is never written to localStorage, never sent in any request, never
    logged, never put in a share link or a saved trip (those carry place
-   ids only). The call has its own timeout (_locTimeoutMs, default 10s):
-   the browser's timeout option alone is not enough — a stuck provider
-   must fall back to the manual pick with a clear message, not spin
-   forever. Test seam: setLocTimeout(ms). */
-var _locTimeoutMs = 10000;
+   ids only).
+   [Geolocation fix 2026-11-29 — owner iPhone: the tap showed
+   denied/unavailable] The own backstop timer (_locTimeoutMs, 20s,
+   raised from 10s) is armed only once the permission state is known,
+   so it never counts the time the iOS permission prompt is open (the
+   permission query runs in parallel — never before the
+   getCurrentPosition call, which must stay synchronous in the tap
+   handler). If the Permissions API is absent, the 20s timer is armed
+   at once. The browser's timeout option alone is not enough — a stuck
+   provider must fall back to the manual pick with a clear message, not
+   spin forever. Options: enableHighAccuracy FALSE first (faster and
+   more reliable on iPhone), native timeout ~15s, maximumAge ~60s (a
+   recent cached fix is fine). One retry with enableHighAccuracy TRUE,
+   only on TIMEOUT. Test seam: setLocTimeout(ms). */
+var _locTimeoutMs = 20000;
+var _locNativeTimeoutMs = 15000;
+var _locMaxAgeMs = 60000;
 function setLocTimeout(ms){ _locTimeoutMs = Math.max(0, +ms || 0); }
 /* Egypt, roughly: lat 22.0–31.7, lng 24.7–36.9. A position outside it is
    refused plainly (no distances computed from outside Egypt). */
 function botLocInEgypt(lat, lng){
   return lat >= 22.0 && lat <= 31.7 && lng >= 24.7 && lng <= 36.9;
 }
+/* In-app browsers (WhatsApp, Facebook, Instagram, Line, Telegram, or a
+   bare iOS WebView) often block geolocation entirely. Detected from the
+   user agent so the failure message can tell the user to open the link
+   in Safari. An iOS WebView is an iPhone/iPad UA without "Safari/". */
+function botIsInAppBrowser(){
+  var ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+  if(/WhatsApp|FBAN|FBAV|Instagram|Telegram/i.test(ua)) return true;
+  if(/\bLine\b/i.test(ua)) return true;
+  if(/iPhone|iPad|iPod/i.test(ua) && ua.indexOf("Safari/") === -1) return true;
+  return false;
+}
 function botRequestLocation(ok, fail){
   if(!navigator.geolocation || typeof navigator.geolocation.getCurrentPosition !== "function"){ fail("unsupported"); return; }
   var done = false;
-  var timer = setTimeout(function(){ if(done) return; done = true; fail("timeout"); }, _locTimeoutMs);
+  var timer = null;
+  var attempt = 0;
+  var timerArmed = false;
+  function armTimer(){
+    if(timerArmed || done) return; timerArmed = true;
+    clearTimeout(timer);
+    timer = setTimeout(function(){ if(done) return; done = true; fail("timeout"); }, _locTimeoutMs);
+  }
+  function request(){
+    attempt++;
+    var myAttempt = attempt;
+    var highAccuracy = myAttempt > 1; /* first try low accuracy; retry (TIMEOUT only) high accuracy */
+    try{
+      navigator.geolocation.getCurrentPosition(function(pos){
+        if(done || myAttempt !== attempt) return; done = true; clearTimeout(timer);
+        var c = pos && pos.coords;
+        if(!c || c.latitude == null || c.longitude == null){ fail("unavailable"); return; }
+        if(!botLocInEgypt(c.latitude, c.longitude)){ fail("outside"); return; }
+        ok({lat: c.latitude, lng: c.longitude, accuracy: (c.accuracy == null ? null : Math.round(c.accuracy))});
+      }, function(err){
+        if(done || myAttempt !== attempt) return;
+        if(err && err.code === 3 && myAttempt === 1){
+          /* One retry, high accuracy, TIMEOUT only. Permission is
+             already known (the user granted), so arm the backstop now. */
+          timerArmed = false; armTimer();
+          request(); return;
+        }
+        done = true; clearTimeout(timer);
+        if(err && err.code === 1) fail("denied");
+        else if(err && err.code === 3) fail("timeout");
+        else fail("unavailable");
+      }, {enableHighAccuracy: highAccuracy, timeout: _locNativeTimeoutMs, maximumAge: _locMaxAgeMs});
+    }catch(e){ if(!done){ done = true; clearTimeout(timer); fail("unavailable"); } }
+  }
+  /* Arm the own backstop only once the permission state is known, so it
+     never counts the time the iOS prompt is open. The query runs in
+     parallel (never before the getCurrentPosition call, which stays
+     synchronous in the tap handler). Fallback: no Permissions API →
+     arm the 20s timer at once. Safety: if the change event never
+     fires, arm after 30s so a stuck provider still times out. */
+  var permSettled = false;
+  function armOnce(){ if(!permSettled){ permSettled = true; armTimer(); } }
   try{
-    navigator.geolocation.getCurrentPosition(function(pos){
-      if(done) return; done = true; clearTimeout(timer);
-      var c = pos && pos.coords;
-      if(!c || c.latitude == null || c.longitude == null){ fail("unavailable"); return; }
-      if(!botLocInEgypt(c.latitude, c.longitude)){ fail("outside"); return; }
-      ok({lat: c.latitude, lng: c.longitude, accuracy: (c.accuracy == null ? null : Math.round(c.accuracy))});
-    }, function(err){
-      if(done) return; done = true; clearTimeout(timer);
-      if(err && err.code === 1) fail("denied");
-      else if(err && err.code === 3) fail("timeout");
-      else fail("unavailable");
-    }, {enableHighAccuracy: true, timeout: _locTimeoutMs, maximumAge: 0});
-  }catch(e){ if(!done){ done = true; clearTimeout(timer); fail("unavailable"); } }
+    if(navigator.permissions && typeof navigator.permissions.query === "function"){
+      navigator.permissions.query({name: "geolocation"}).then(function(st){
+        if(!st || st.state === "granted" || st.state === "denied") return armOnce();
+        var settled = false;
+        function onChange(){
+          if(settled) return; settled = true;
+          try{ st.removeEventListener("change", onChange); }catch(e){}
+          armOnce();
+        }
+        var attached = false;
+        try{
+          if(typeof st.addEventListener === "function"){ st.addEventListener("change", onChange); attached = true; }
+          else if("onchange" in st){ st.onchange = onChange; attached = true; }
+        }catch(e){}
+        if(!attached) return armOnce();
+        if(st.state === "granted" || st.state === "denied"){ settled = true; return armOnce(); }
+        setTimeout(function(){ if(!settled){ settled = true; armOnce(); } }, 30000);
+      }).catch(function(){ armOnce(); });
+    } else armOnce();
+  }catch(e){ armOnce(); }
+  request();
 }
+/* The failure text for a location error: the reason's own message,
+   plus a tiny visible diagnostic with the reason code (no location
+   data) so the owner can tell which error the phone returned — 1
+   denied, 2 unavailable, 3 timeout — plus, in an in-app browser, the
+   "open in Safari" hint. "outside" and "unsupported" are not
+   geolocation errors, so they get their own message with no code and
+   no Safari hint, and "outside" is never reported as denied. */
 function botLocFailText(reason){
-  if(reason === "timeout") return botText("botLocTimeout");
-  if(reason === "outside") return botText("botLocOutside");
-  if(reason === "unsupported") return botText("botLocUnsupported");
-  return botText("botLocDenied");
+  var txt, code;
+  if(reason === "timeout"){ txt = botText("botLocTimeout"); code = 3; }
+  else if(reason === "outside") return botText("botLocOutside");
+  else if(reason === "unsupported") return botText("botLocUnsupported");
+  else if(reason === "unavailable"){ txt = botText("botLocUnavailable"); code = 2; }
+  else { txt = botText("botLocDenied"); code = 1; }
+  var out = txt + " " + botText("botLocCode").replace("{n}", String(code));
+  if(botIsInAppBrowser()) out += " " + botText("botLocInApp");
+  return out;
 }
 /* All restaurants in the dataset, by device distance (nearest first).
    Same record shape as the place lists (mealRestaurantRec), with
@@ -7694,7 +7781,12 @@ function botPanelClick(e){
   }
   else if(act==="mode-food"){
     botSay(esc(botText("mlBotFood")), "user");
-    botTypingThen(botFoodStart, 300);
+    /* Geolocation fix 2026-11-29: call botFoodStart SYNCHRONOUSLY in
+       the tap handler. The old botTypingThen(..., 300) delayed the
+       getCurrentPosition call by 300ms, so it no longer came from a
+       direct user tap and iOS Safari would not show the permission
+       prompt (or denied it). */
+    botFoodStart();
   }
   else if(act==="food-go"){ botFoodGo(); }
   else if(act==="food-loc"){ botFoodUseLocation(); }
@@ -8116,6 +8208,7 @@ return {
   _botFoodListHTML: botFoodListHTML, _botFoodRender: botFoodRender,
   _botFoodRemaining: botFoodRemaining,
   _botRequestLocation: botRequestLocation, _botLocInEgypt: botLocInEgypt,
+  _botLocFailText: botLocFailText, _botIsInAppBrowser: botIsInAppBrowser,
   _gtNearestTown: gtNearestTown, _gtAnswerHTMLDevice: gtAnswerHTMLDevice,
   _botFoodDeviceListHTML: botFoodDeviceListHTML,
   _botFoodDeviceCandidates: botFoodDeviceCandidates,
