@@ -69,6 +69,8 @@ th{background:#f8fafc;font-size:.9em}
 .role-user{background:#e0f2fe;color:#075985}
 .role-company{background:#fef3c7;color:#92400e}
 .role-admin{background:#ede9fe;color:#5b21b6}
+.role-owner{background:#fde047;color:#713f12}
+.role-staff{background:#ccfbf1;color:#0f766e}
 @media (max-width:700px){
   /* Sidebar sits on the inline-start side (right in RTL): hide it
      off-screen to the right, slide in when .open. */

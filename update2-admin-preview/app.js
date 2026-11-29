@@ -174,7 +174,24 @@ function toggleBlock(id){
   return true;
 }
 function roleLabel(role){
+  if(role === "owner") return "مالك • Owner";
+  if(role === "staff") return "موظف • Staff";
   return role === "company" ? "شركة • Company" : role === "admin" ? "إداري • Admin" : "مستخدم • User";
+}
+
+/* [PREVIEW update2 B3-role-fix] The role SHOWN for an account comes from
+   MGAuth.checkAdmin (Owner/Admin), NEVER from the stored role alone. The
+   stored role/status in mg_accounts_v1 is NEVER written by this — the
+   display role is computed at render time only. The owner is recognised
+   by the checkAdmin owner branch (email/UID, no doc needed); a staff
+   admin by their mg_admins doc (mock store here); anyone else falls back
+   to the stored role (user/company/admin for the mock accounts). */
+function displayRoleFor(a){
+  if(!window.MGAuth || !window.MGAuth.checkAdmin) return Promise.resolve(a.role || "user");
+  return window.MGAuth.checkAdmin({ uid: a.id, email: a.email }, mockGetAdminDoc).then(function(res){
+    if(res && res.role) return res.role;
+    return a.role || "user";
+  }).catch(function(){ return a.role || "user"; });
 }
 
 /* ---------- saved trips (same-origin mg_trips_v1, else mock) ---------- */
@@ -246,22 +263,27 @@ function renderDashboard(){
 }
 function renderUsers(){
   var acc = accounts();
-  $("#sec-users").innerHTML =
+  /* [PREVIEW update2 B3-role-fix] Display role per account comes from
+     checkAdmin (Owner/Admin); the stored role is never written. */
+  return Promise.all(acc.map(function(a){ return displayRoleFor(a); })).then(function(roles){
+    acc.forEach(function(a, i){ a.displayRole = roles[i]; });
+    $("#sec-users").innerHTML =
     '<div class="card"><h3>الحسابات • Accounts (' + acc.length + ')</h3>'
     + '<p class="muted small">حسابات تجريبية محلية — ليست حسابات حقيقية، والحظر هنا لا يؤثر على أي حساب فعلي. تشمل الحسابات المسجَّلة عبر تسجيل الدخول (MGAuth.upsertAccount) — تظهر هنا فور تسجيل الدخول من تطبيق المستخدم أو من هذه الصفحة.</p>'
     + '<div class="table-wrap"><table><tr><th>الاسم • Name</th><th>البريد • Email</th><th>الدور • Role</th><th>الحالة • Status</th><th>آخر دخول • Last login</th><th>إجراء • Action</th></tr>'
     + acc.map(function(a){
         return '<tr><td>' + esc(a.name) + (a.upserted ? ' <span class="badge">مسجَّل • Registered</span>' : '') + '</td><td dir="ltr">' + esc(a.email) + '</td>'
-          + '<td><span class="badge role-' + esc(a.role) + '">' + esc(roleLabel(a.role)) + '</span></td>'
+          + '<td><span class="badge role-' + esc(a.displayRole) + '">' + esc(roleLabel(a.displayRole)) + '</span></td>'
           + '<td>' + (a.blocked ? '<span class="badge bad">⛔ محظور • Blocked</span>' : '<span class="badge ok">✓ نشط • Active</span>') + '</td>'
           + '<td>' + esc(a.lastLoginAt ? fmtDate(a.lastLoginAt) : "—") + '</td>'
           + '<td><button class="btn small ' + (a.blocked ? 'primary' : 'danger') + '" data-ap-toggle="' + esc(a.id) + '">'
           + (a.blocked ? 'إلغاء الحظر • Allow' : 'حظر • Block') + '</button></td></tr>';
       }).join("") + '</table></div></div>';
-  document.querySelectorAll("[data-ap-toggle]").forEach(function(b){
-    b.onclick = function(){
-      if(toggleBlock(b.getAttribute("data-ap-toggle"))) toast("تم الحفظ محلياً • Saved locally");
-    };
+    document.querySelectorAll("[data-ap-toggle]").forEach(function(b){
+      b.onclick = function(){
+        if(toggleBlock(b.getAttribute("data-ap-toggle"))) toast("تم الحفظ محلياً • Saved locally");
+      };
+    });
   });
 }
 function renderTrips(){
@@ -363,6 +385,7 @@ window.MG_ADMIN_PREVIEW = {
   isSignedIn: isSignedIn, showSection: showSection,
   checkAdmin: function(user){ return window.MGAuth ? window.MGAuth.checkAdmin(user, mockGetAdminDoc) : Promise.resolve(null); },
   get adminRes(){ return adminRes; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
+  displayRoleFor: displayRoleFor, roleLabel: roleLabel,
   upsertedAccounts: upsertedAccounts,
   keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY, mgAccounts: MG_ACCOUNTS_KEY }
 };
