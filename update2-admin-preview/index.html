@@ -21,7 +21,7 @@
     <label>كلمة المرور (تجريبية — أي قيمة مقبولة)</label>
     <input id="login-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
     <button id="btn-login" class="btn primary block">دخول</button>
-    <p class="tiny muted">الحساب التجريبي: admin@masrguide.preview — الدخول من هذا النموذج فقط، ولا يوجد حساب إداري حقيقي هنا.</p>
+    <p class="tiny muted">الحساب التجريبي: admin@masrguide.preview — الدخول من هذا النموذج فقط. تُفحص صلاحية الإدارة بنفس منطق موقع الإدارة الحقيقي (MGAuth: المالك بالبريد/UID، أو وثيقة mg_admins) — أي بريد آخر ليس إدارياً في هذه المعاينة.</p>
     <div id="login-msg" class="msg" hidden></div>
   </div>
 </div>
@@ -67,6 +67,7 @@
   </main>
 </div>
 
+<script src="../update2-preview/auth.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

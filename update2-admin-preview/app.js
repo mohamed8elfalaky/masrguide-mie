@@ -4,8 +4,12 @@
    structure of the live masrguide-admin site (dark sidebar, topbar,
    cards, tables, badges — read-only reference:
    ~/workspace/masrguide-admin/), but it is MOCK/LOCAL ONLY:
-     - stub admin sign-in only (localStorage session, no Firebase,
-       no real admin account; any password is accepted in the preview);
+     - stub admin sign-in only (localStorage session via shared MGAuth,
+       no Firebase, no real admin account; any password is accepted in the
+       preview; the admin ROLE is decided by MGAuth.checkAdmin, mirroring
+       the live masrguide-admin repo — the stub admin (admin@masrguide.preview)
+       has a mock mg_admins doc, the owner email is recognised, any other
+       email is refused as not-an-admin);
      - accounts list with role badges (user/company/admin) and
        block/allow toggles (localStorage only, nowhere else);
      - saved-trips list: the admin sees SAVED TRIPS ONLY (the list —
@@ -21,7 +25,7 @@
    reads or writes the real admin site. */
 (function(){
 "use strict";
-var SESSION_KEY = "mg_admin_preview_session";
+var SESSION_KEY = (window.MGAuth ? window.MGAuth.STUB_SESSION_KEY : "mg_auth_stub_session");
 var ACCOUNTS_KEY = "admin_preview_v1";   /* same key the old user-app C used */
 var TRIPS_KEY = "mg_trips_v1";
 var ANALYTICS_KEY = "mg_analytics_v1";
@@ -47,17 +51,56 @@ function lsGet(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 function fmtDate(d){ try{ return d ? new Date(d).toLocaleDateString("ar-EG") : "؟"; }catch(e){ return String(d || "؟"); } }
 
-/* ---------- stub admin session ---------- */
-function session(){ return lsGet(SESSION_KEY, null); }
+/* ---------- stub admin session + admin check (via shared MGAuth) ----------
+   The sign-in is still a LOCAL stub (no Firebase), but the ADMIN DECISION now
+   runs through the shared MGAuth module, which mirrors the live masrguide-admin
+   repo exactly (checkAdmin + allowlistCheck; owner by email/UID, staff by an
+   mg_admins/{uid} doc). The preview supplies the mg_admins doc from a LOCAL
+   MOCK store (mockGetAdminDoc) — the stub admin gets a mock doc with role
+   'admin'; the owner email is recognised by the owner branch (no doc needed);
+   any other email has no doc and is NOT an admin (the login is refused with a
+   clear message, exactly as the live site gives a bare account NOTHING). */
+var adminRes = null; /* last MGAuth.checkAdmin result for the signed-in stub user */
+var MOCK_ADMIN_DOCS = {
+  "stub:admin@masrguide.preview": { email: "admin@masrguide.preview", role: "admin",
+    permissions: { users: { view: true, edit: true }, trips: { view: true } }, revoked: false }
+};
+function mockGetAdminDoc(uid){ return Promise.resolve(MOCK_ADMIN_DOCS[uid] || null); }
+function session(){ return window.MGAuth ? window.MGAuth.stubSession() : lsGet(SESSION_KEY, null); }
 function isSignedIn(){ var s = session(); return !!(s && s.email); }
+function roleBadgeText(res){
+  if(!res || !res.role) return "—";
+  if(res.isOwner) return "مالك • Owner";
+  if(res.role === "admin") return "إداري • Admin";
+  return "موظف • Staff";
+}
 function signIn(email){
   email = String(email || "").trim();
-  if(!email || email.indexOf("@") < 0) return false;
-  lsSet(SESSION_KEY, { email: email, at: Date.now() });
-  render();
-  return true;
+  if(!email || email.indexOf("@") < 0) return Promise.resolve(false);
+  if(!window.MGAuth) return Promise.resolve(false);
+  var user = window.MGAuth.signInStub(email, "email");
+  if(!user) return Promise.resolve(false);
+  return window.MGAuth.checkAdmin(user, mockGetAdminDoc).then(function(res){
+    if(!res || !res.role){
+      window.MGAuth.signOutStub();
+      adminRes = null;
+      return false; /* not an admin in this preview */
+    }
+    adminRes = res;
+    render();
+    return true;
+  });
 }
-function signOut(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} render(); }
+function signOut(){ if(window.MGAuth) window.MGAuth.signOutStub(); adminRes = null; render(); }
+function refreshAdminRole(){
+  var s = session();
+  if(!s || !window.MGAuth) return;
+  window.MGAuth.checkAdmin(s, mockGetAdminDoc).then(function(res){
+    if(!res || !res.role){ signOut(); return; }
+    adminRes = res;
+    var badge = $("#user-role"); if(badge) badge.textContent = roleBadgeText(res);
+  });
+}
 
 /* ---------- accounts (mock + local overrides) ---------- */
 function overrides(){ return lsGet(ACCOUNTS_KEY, {}) || {}; }
@@ -203,14 +246,24 @@ function render(){
   $("#app-view").hidden = !isSignedIn();
   if(!isSignedIn()) return;
   $("#user-email").textContent = s.email;
+  var badge = $("#user-role"); if(badge) badge.textContent = roleBadgeText(adminRes);
+  if(!adminRes) refreshAdminRole();
   showSection(currentSec);
 }
 function boot(){
   $("#btn-login").addEventListener("click", function(){
     var email = $("#login-email").value;
-    if(!signIn(email)){
-      var m = $("#login-msg"); m.textContent = "أدخل بريداً صحيحاً • Enter a valid email."; m.hidden = false;
+    var m = $("#login-msg");
+    if(!window.MGAuth){
+      m.textContent = "تعذّر تحميل وحدة المصادقة (auth.js) • Auth module failed to load."; m.hidden = false;
+      return;
     }
+    signIn(email).then(function(ok){
+      if(!ok){
+        m.textContent = "هذا الحساب ليس إدارياً في هذه المعاينة • This account is not an admin in this preview. (جرّب admin@masrguide.preview)";
+        m.hidden = false;
+      } else { m.hidden = true; }
+    });
   });
   $("#login-pass").addEventListener("keydown", function(e){ if(e.key === "Enter") $("#btn-login").click(); });
   $("#btn-logout").addEventListener("click", signOut);
@@ -229,6 +282,8 @@ window.MG_ADMIN_PREVIEW = {
   accounts: accounts, toggleBlock: toggleBlock, savedTrips: savedTrips,
   analyticsCounts: analyticsCounts, signIn: signIn, signOut: signOut,
   isSignedIn: isSignedIn, showSection: showSection,
+  checkAdmin: function(user){ return window.MGAuth ? window.MGAuth.checkAdmin(user, mockGetAdminDoc) : Promise.resolve(null); },
+  get adminRes(){ return adminRes; }, mockGetAdminDoc: mockGetAdminDoc, roleBadgeText: roleBadgeText,
   keys: { session: SESSION_KEY, accounts: ACCOUNTS_KEY, trips: TRIPS_KEY, analytics: ANALYTICS_KEY }
 };
 })();
