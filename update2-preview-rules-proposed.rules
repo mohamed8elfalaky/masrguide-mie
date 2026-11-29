@@ -845,7 +845,7 @@ service cloud.firestore {
     // deleted, and its role can never change.
     match /mg_admins/{uid} {
       allow get: if isMgOwner() || (isMgRealSignedIn() && request.auth.uid == uid);
-      allow list: if isMgOwner();
+      allow list: if isAllowlisted();
       allow create: if isMgOwner()
         || (isMgRealSignedIn() && request.auth.token.email_verified == true
             && request.auth.uid == uid

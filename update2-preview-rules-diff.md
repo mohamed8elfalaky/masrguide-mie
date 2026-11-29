@@ -13,8 +13,9 @@ rules text — this diff applied to that file — is
 
 Purpose: the whole-site sign-in gate (no guest browsing at all) + the
 anonymous-auth fix + co-creator trip sharing + the `mg_users` account
-rules the B3 upsert needs. The app's sign-in screen alone blocks nothing
-on the server; these rules are the enforcement.
+rules the B3 upsert needs + the `mg_admins` list rule (Change 6). The
+app's sign-in screen alone blocks nothing on the server; these rules are
+the enforcement.
 
 ---
 
@@ -217,6 +218,74 @@ Authentication → Sign-in method):
 4. Anonymous → leave OFF (recommended). If it is ON, Change 1 still
    blocks anonymous reads, but the provider should be OFF so no anonymous
    session is created at all.
+
+---
+
+## Change 6 — `mg_admins`: an admin can read the admin list; invite self-claim FLAGGED
+
+**File lines 824–844** (current, deployed, verbatim):
+```js
+    match /mg_admins/{uid} {
+      allow get: if isMgOwner() || (isSignedIn() && request.auth.uid == uid);
+      allow list: if isMgOwner();
+      allow create: if isMgOwner()
+        || (isSignedIn() && request.auth.token.email_verified == true
+            && request.auth.uid == uid
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.role == 'staff'
+            && request.resource.data.revoked == false
+            && request.resource.data.keys().hasOnly(['email', 'role', 'permissions', 'revoked', 'invitedBy', 'createdAt', 'inviteId'])
+            && exists(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId))
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.email == request.auth.token.email
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.used == false
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.expiresAt > request.time.toMillis());
+      allow update: if isMgOwner()
+        && uid != 'rKUGHi6NZpRoKDBTPqeZamu8uWF2'
+        && request.resource.data.role == 'staff'
+        && request.resource.data.email == resource.data.email;
+      allow delete: if isMgOwner()
+        && uid != 'rKUGHi6NZpRoKDBTPqeZamu8uWF2';
+    }
+```
+
+**Requirement check (owner's (1)):**
+- **"A user cannot create/claim an admin doc for themselves" — NOT enforced as written. FLAGGED (see the open question below).** The `allow create` rule DOES let a signed-in, email-verified user create their OWN doc (`request.auth.uid == uid`) with role `'staff'` — but ONLY with a valid owner-created invite: the invite doc must exist, its `email` must equal the caller's email, `used == false`, and `expiresAt` must be in the future. This is the designed staff-join path (the header comment, line 725, says "staff claim create ONLY via a valid invite"). A bare Auth account with no invite gets NOTHING.
+- **"Only the owner (or an admin with the appropriate permission) can create/update" — enforced for update; create has the invite exception (flagged).** `allow update` is owner-only (and never the owner doc, role must stay `'staff'`, email unchanged) — no staff member can update any `mg_admins` doc. There is NO `'admins'` permission module in the deployed rules (`isStaffWith` is used with ads, categories, pages, photos, places, ratings, reports, requests, services, settings, sponsored, translations, users — never `'admins'`), so no staff has an "appropriate permission" for this collection today; owner-only update is the stricter, safer reading and is left unchanged.
+- **"An admin can read the admin list" — NOT enforced. This is the change.** `allow list: if isMgOwner();` — a staff admin CANNOT list `mg_admins`. Only the owner can.
+- **"The owner has full access" — enforced, with one deliberate exception.** The owner can get/list/create/update/delete — except the owner CANNOT update or delete the owner doc itself (`uid != 'rKUGHi6NZpRoKDBTPqeZamu8uWF2'`), so the owner can never demote or delete themselves. That protection is kept.
+
+**Proposed** — one line changes (`allow list`); everything else in this block is unchanged (the `isSignedIn()` → `isMgRealSignedIn()` switch in `get` and `create` is Change 1, already in the proposed file):
+```js
+    match /mg_admins/{uid} {
+      allow get: if isMgOwner() || (isMgRealSignedIn() && request.auth.uid == uid);
+      allow list: if isAllowlisted();
+      allow create: if isMgOwner()
+        || (isMgRealSignedIn() && request.auth.token.email_verified == true
+            && request.auth.uid == uid
+            && request.resource.data.email == request.auth.token.email
+            && request.resource.data.role == 'staff'
+            && request.resource.data.revoked == false
+            && request.resource.data.keys().hasOnly(['email', 'role', 'permissions', 'revoked', 'invitedBy', 'createdAt', 'inviteId'])
+            && exists(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId))
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.email == request.auth.token.email
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.used == false
+            && get(/databases/$(database)/documents/mg_invites/$(request.resource.data.inviteId)).data.expiresAt > request.time.toMillis());
+      allow update: if isMgOwner()
+        && uid != 'rKUGHi6NZpRoKDBTPqeZamu8uWF2'
+        && request.resource.data.role == 'staff'
+        && request.resource.data.email == resource.data.email;
+      allow delete: if isMgOwner()
+        && uid != 'rKUGHi6NZpRoKDBTPqeZamu8uWF2';
+    }
+```
+
+Why `isAllowlisted()` for the list: it is the existing helper for "owner, or a staff doc with matching email, verified email, not revoked" (Change 1 makes it use `isMgRealSignedIn()`, so an anonymous session passes nothing). A staff admin can now read the admin list; a bare Auth account (no `mg_admins` doc) still gets nothing. `get` stays owner-or-self (the admin check needs to read its own doc).
+
+**⚠️ OPEN QUESTION — invite-based self-claim (owner decision, NOT decided here):**
+The deployed `allow create` rule (quoted verbatim above) DOES allow a user to create their own `mg_admins` doc, provided they hold a valid owner-created invite (role `'staff'`, invite unused and unexpired, email matches). That conflicts with the strict wording "a user cannot create/claim an admin doc for themselves". Two options, owner to choose:
+- **(a) KEEP the invite self-claim** — it is the designed staff-onboarding path: the owner creates the invite, the invitee claims it; without it, the owner must create every staff doc by hand and the invite flow in the admin app stops working. The `create` rule stays exactly as proposed above.
+- **(b) REMOVE it** — `allow create: if isMgOwner();` only. Then no user can claim an admin doc at all, even with an invite; the owner creates every `mg_admins` doc. Staff onboarding becomes owner-only (manual).
+No change to `create` is made in this diff until the owner chooses. If (b) is chosen, the proposed file must be updated to `allow create: if isMgOwner();` and the `mg_invites` claim flow becomes owner-only.
 
 ---
 
