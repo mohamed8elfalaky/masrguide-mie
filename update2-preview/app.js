@@ -62,12 +62,6 @@ const EXTRA_I18N = {
   auSignIn:{ar:'تسجيل الدخول',en:'Sign in'},
   auGoogle:{ar:'المتابعة عبر Google (تجريبي — معاينة فقط)',en:'Continue with Google (preview stub)'},
   auTestUser:{ar:'المتابعة كمستخدم تجريبي',en:'Continue as test user'},
-  auGoogleReal:{ar:'المتابعة عبر Google',en:'Continue with Google'},
-  auRegister:{ar:'إنشاء حساب جديد',en:'Create a new account'},
-  auRealNote:{ar:'تسجيل دخول حقيقي عبر Firebase — يُنشأ حسابك عند التسجيل لأول مرة.',en:'Real sign-in via Firebase — your account is created when you register for the first time.'},
-  auEmailInUse:{ar:'هذا البريد مسجَّل بالفعل — جرّب تسجيل الدخول.',en:'This email is already registered — try signing in.'},
-  auWrongCreds:{ar:'البريد أو كلمة المرور غير صحيحة.',en:'Wrong email or password.'},
-  auAuthFailed:{ar:'تعذّر تسجيل الدخول — حاول مجدداً.',en:'Sign-in failed — try again.'},
   auNote:{ar:'معاينة فقط — لا يتم إنشاء حساب حقيقي ولا يُرسَل أي شيء إلى أي مكان.',en:'Preview only — no real account is created and nothing is sent anywhere.'},
   auBadEmail:{ar:'أدخل بريداً إلكترونياً صحيحاً.',en:'Enter a valid email address.'},
   auShortPass:{ar:'كلمة المرور 6 أحرف على الأقل.',en:'Password must be at least 6 characters.'},
@@ -138,6 +132,11 @@ const EXTRA_I18N = {
   mlBotFoodTop:{ar:"أقرب ٣ مطاعم:",en:"3 nearest restaurants:"},
   mlBotFoodNone:{ar:"لا يوجد مطعم مسجّل قريب من هذا المكان.",en:"No restaurant recorded near this place."},
   mlBotFoodPlan:{ar:"نفس مطعم رحلتك المحفوظة",en:"Same as your saved trip"},
+  mlBotFoodPlanCur:{ar:"مطعم خطتك الحالية",en:"Your current plan's restaurant"},
+  mlLoadFailed:{ar:"تعذّر تحميل المطاعم — تحقق من الاتصال وحاول مرة أخرى.",en:"Could not load restaurants — check your connection and try again."},
+  mlRetry:{ar:"↻ إعادة المحاولة",en:"↻ Retry"},
+  mlFoodMore:{ar:"➕ خيارات أخرى",en:"➕ More options"},
+  mlFoodNoMore:{ar:"لا توجد مطاعم أخرى قريبة مسجّلة.",en:"No more restaurants recorded nearby."},
   /* [Update 2 item D] export + data sources (code-only). */
   exExportJSON:{ar:"⬇ تصدير JSON",en:"⬇ Export JSON"},
   exPrint:{ar:"🖨 طباعة",en:"🖨 Print"},
@@ -156,6 +155,10 @@ const EXTRA_I18N = {
      this button ("Create again", MG.buildAutoTrip(true), commit
      433864b); Preview 1 renamed it to "edit inputs" in commit 31a4b61b. */
   bdRegenerate:{ar:'🔄 إعادة الإنشاء',en:'🔄 Regenerate'},
+  /* [A0 shared variety] a widened plan includes places from nearby
+     categories (not the exact type) — each such place shows its real
+     category next to its name; this note says so once at the top. */
+  bdAdjacentNote:{ar:'تشمل هذه الخطة أماكن من فئات قريبة (الفئة موضحة بجانب كل مكان).',en:'This plan includes places from nearby categories (each place shows its category).'},
   bdEditInputs:{ar:'عدّل المدخلات',en:'Edit inputs'},
   /* [Update 2 item A] saved-trip share link (local data only). */
   shTripShare:{ar:'🔗 مشاركة الرحلة',en:'🔗 Share trip'},
@@ -361,60 +364,19 @@ function authPreviewAfterSignIn(){
   if(authPreviewBooted) route();
   else bootMain();
 }
-/* [PREVIEW update2 real-auth] Real mode is ON when the shared MGAuth flag is
-   on (?auth=real or localStorage mg_auth_real === '1'). The flag OFF path is
-   the stub gate, unchanged. */
-function authPreviewRealMode(){
-  try{ return !!(window.MGAuth && window.MGAuth.isRealAuth && window.MGAuth.isRealAuth()); }catch(e){ return false; }
-}
-function authRealErrText(err){
-  const code = (err && err.code) || "";
-  if(code === "auth/email-already-in-use") return t("auEmailInUse");
-  if(code === "auth/wrong-password" || code === "auth/user-not-found" || code === "auth/invalid-credential" || code === "auth/invalid-email") return t("auWrongCreds");
-  if(code === "auth/weak-password") return t("auShortPass");
-  if(code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return ""; /* user closed the popup: no error */
-  if(code === "auth/popup-blocked") return t("auAuthFailed");
-  return (err && err.message) ? String(err.message) : t("auAuthFailed");
-}
-function authPreviewRealSignedIn(res, provider){
-  /* After a REAL sign-in: record the account, open the preview session,
-     then proceed. bootMain re-runs initFirebase() as the real user (it
-     early-returned while signed out), so Firestore loads after sign-in. */
-  const user = res && res.user;
-  if(!user) return;
-  try{
-    if(window.MGAuth) window.MGAuth.upsertAccount({ uid: user.uid, email: user.email, name: user.displayName || "", role: res.admin && res.admin.role, provider: provider });
-  }catch(e){}
-  authPreviewSignIn(user.email, provider, true); /* skip the stub upsert: the real uid record above is the account */
-  authPreviewAfterSignIn();
-  try{ initFirebase().then(function(){ if(gateState === "open"){ render(); } }); }catch(e){}
-}
-function authPreviewSignIn(email, provider, skipUpsert){
+function authPreviewSignIn(email, provider){
   const s = { email: String(email || '').trim().toLowerCase(), provider: provider || 'email', at: Date.now() };
   try{ localStorage.setItem(AUTH_PREVIEW_SESSION_KEY, JSON.stringify(s)); }catch(e){}
   /* [PREVIEW update2 B3] account upsert (ONE minimal hook): every sign-in is
      recorded by the shared MGAuth module so it appears in the admin preview's
      Accounts list (local mock store mg_accounts_v1; Firestore mg_users in
-     real mode). Guarded — the app still works if auth.js failed to load.
-     skipUpsert (real mode): the caller already upserted with the REAL
-     Firebase uid — a second upsert here would create a spurious second
-     record keyed by the stub uid. */
-  if(skipUpsert) return s;
+     real mode). Guarded — the app still works if auth.js failed to load. */
   try{ if(window.MGAuth) window.MGAuth.upsertAccount({ uid: window.MGAuth.stubUid(s.email), email: s.email, provider: s.provider }); }catch(e){}
   return s;
 }
 function authPreviewSignOut(){
-  /* [PREVIEW update2 real-auth] In real mode sign out of Firebase FIRST,
-     then show the gate — otherwise the resume check in renderAuthGateScreen
-     would see the still-signed-in user and sign them straight back in. */
-  const done = function(){
-    try{ localStorage.removeItem(AUTH_PREVIEW_SESSION_KEY); }catch(e){}
-    renderAuthGateScreen();
-  };
-  try{
-    if(authPreviewRealMode() && window.MGAuth){ window.MGAuth.signOut().then(done, done); return; }
-  }catch(e){}
-  done();
+  try{ localStorage.removeItem(AUTH_PREVIEW_SESSION_KEY); }catch(e){}
+  renderAuthGateScreen();
 }
 function authGateScreenHTML(){
   return '<div class="lang-screen"><div class="lang-card auth-card">'
@@ -427,29 +389,13 @@ function authGateScreenHTML(){
     + '<input id="auth-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••">'
     + '<button class="btn btn-teal" type="submit">' + esc(t('auSignIn')) + '</button>'
     + '</form>'
-    + '<button class="btn auth-google" type="button" onclick="window.MG_authGoogle()">' + esc(t(authPreviewRealMode() ? 'auGoogleReal' : 'auGoogle')) + '</button>'
-    + (authPreviewRealMode()
-      ? '<button class="btn" type="button" onclick="window.MG_authRegister()">' + esc(t('auRegister')) + '</button>'
-      : '<button class="auth-link" type="button" onclick="window.MG_authTestUser()">' + esc(t('auTestUser')) + '</button>')
+    + '<button class="btn auth-google" type="button" onclick="window.MG_authGoogle()">' + esc(t('auGoogle')) + '</button>'
+    + '<button class="auth-link" type="button" onclick="window.MG_authTestUser()">' + esc(t('auTestUser')) + '</button>'
     + '<p id="auth-msg" class="msg err"></p>'
-    + '<p class="muted small auth-note">' + esc(t(authPreviewRealMode() ? 'auRealNote' : 'auNote')) + '</p>'
+    + '<p class="muted small auth-note">' + esc(t('auNote')) + '</p>'
     + '</div></div>';
 }
 function renderAuthGateScreen(){
-  /* [PREVIEW update2 real-auth] Real mode: a redirect result or a persisted
-     Firebase session (page reloaded after a real sign-in) signs the user
-     straight in instead of showing the gate again. Stub mode renders the
-     gate immediately, unchanged. */
-  if(authPreviewRealMode() && window.MGAuth && window.MGAuth.resumeRealSession){
-    window.MGAuth.resumeRealSession().then(function(res){
-      if(res && res.user){ authPreviewRealSignedIn(res, 'google'); return; }
-      renderAuthGateScreenInner();
-    }).catch(function(){ renderAuthGateScreenInner(); });
-    return;
-  }
-  renderAuthGateScreenInner();
-}
-function renderAuthGateScreenInner(){
   authPreviewRememberReturn();
   hideSplash();
   const v = document.getElementById('view');
@@ -473,58 +419,16 @@ function authPreviewSubmit(){
   const pass = ((pw && pw.value) || '');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr(t('auBadEmail')); return false; }
   if(pass.length < 6){ showErr(t('auShortPass')); return false; }
-  if(authPreviewRealMode()){
-    /* [PREVIEW update2 real-auth] Real email sign-in via MGAuth (no stub). */
-    showErr('');
-    window.MGAuth.signInWithEmail(email, pass).then(function(res){
-      authPreviewRealSignedIn(res, 'email');
-    }).catch(function(err){ showErr(authRealErrText(err)); });
-    return true;
-  }
   authPreviewSignIn(email, 'email');
   authPreviewAfterSignIn();
   return true;
 }
 function authPreviewGoogle(){
-  if(authPreviewRealMode()){
-    /* [PREVIEW update2 real-auth] Real Google sign-in via MGAuth (popup,
-       redirect fallback). The stub test-user path is NOT used here. */
-    const msg = document.getElementById('auth-msg');
-    window.MGAuth.signInWithGoogle().then(function(res){
-      if(!res || !res.user) return; /* redirect flow: the result arrives on the next load */
-      authPreviewRealSignedIn(res, 'google');
-    }).catch(function(err){
-      const txt = authRealErrText(err);
-      if(msg) msg.textContent = txt;
-    });
-    return;
-  }
   /* Preview stub: no Google popup, no account — signs in the test user. */
   authPreviewSignIn(AUTH_PREVIEW_TEST_EMAIL, 'google');
   authPreviewAfterSignIn();
 }
-function authPreviewRegister(){
-  /* [PREVIEW update2 real-auth] Real-mode only: create an account with
-     email + password (MGAuth.signUpWithEmail → createUserWithEmailAndPassword).
-     The button only exists on the real-mode gate, so this never runs in
-     stub mode. */
-  if(!authPreviewRealMode()) return false;
-  const em = document.getElementById('auth-email');
-  const pw = document.getElementById('auth-pass');
-  const msg = document.getElementById('auth-msg');
-  const showErr = (txt)=>{ if(msg) msg.textContent = txt; };
-  const email = ((em && em.value) || '').trim();
-  const pass = ((pw && pw.value) || '');
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showErr(t('auBadEmail')); return false; }
-  if(pass.length < 6){ showErr(t('auShortPass')); return false; }
-  showErr('');
-  window.MGAuth.signUpWithEmail(email, pass).then(function(res){
-    authPreviewRealSignedIn(res, 'email');
-  }).catch(function(err){ showErr(authRealErrText(err)); });
-  return true;
-}
 function authPreviewTestUser(){
-  if(authPreviewRealMode()) return; /* no test-user bypass in real mode */
   authPreviewSignIn(AUTH_PREVIEW_TEST_EMAIL, 'email');
   authPreviewAfterSignIn();
 }
@@ -3090,8 +2994,15 @@ function outingMealsHTML(res, source){
   }
   /* One shared used-set across the card's meal rows (breakfast, lunch,
      dinner in order): two rows never show the same restaurant when an
-     alternative exists at the place. */
+     alternative exists at the place. A0: the restaurants this user was
+     served in recent outings for these answers are already used, so
+     this outing's meals differ from the last ones. */
   var used = {};
+  try{
+    var exclMeals = varietyRecentMeals(varietyUserId(),
+      source === "friends" ? friendsOutingKey(ans) : todayOutingKey(ans), 3);
+    exclMeals.forEach(function(k){ used[k] = true; });
+  }catch(e){}
   var rows = MEAL_ORDER.map(function(m){
     var s = sel[m];
     var pick = mealPickVariedUsed(place.id, s.cuisine, used);
@@ -3126,10 +3037,20 @@ function mealCuisine(source, meal, val){
 }
 /* Meals for a saved outing: checked meals only (defaults when the user
    answered nothing). The place is the outing's top pick. */
-function buildOutingMeals(ans, placeId){
+function buildOutingMeals(ans, placeId, source){
   var sel = outingMealSel(ans || {});
   var data = restaurantsData();
   var used = {}; /* restaurants already served by an earlier meal of this outing */
+  /* A0: also the restaurants served in recent outings for these answers
+     (same module history as the card above), so a saved outing's meals
+     differ from the last ones. */
+  if(source){
+    try{
+      var exclMeals = varietyRecentMeals(varietyUserId(),
+        source === "friends" ? friendsOutingKey(ans) : todayOutingKey(ans), 3);
+      exclMeals.forEach(function(k){ used[k] = true; });
+    }catch(e){}
+  }
   return MEAL_ORDER.filter(function(m){ return sel[m].on; }).map(function(m){
     var p = placeId ? mealPickVariedUsed(placeId, sel[m].cuisine, used) : null;
     var rec = p && p.best ? p.best : null;
@@ -3140,7 +3061,7 @@ function buildOutingMeals(ans, placeId){
 function fillSavedOutingMeals(tr, ans, placeId){
   mealsAfterLoad(function(loaded){
     if(!loaded || !tr.days || !tr.days[0]) return;
-    tr.days[0].meals = buildOutingMeals(ans, placeId);
+    tr.days[0].meals = buildOutingMeals(ans, placeId, tr.source);
     persistTripMeals(tr);
   });
 }
@@ -3161,8 +3082,12 @@ function buildBuilderMeals(res){
   var slots = builderMealSlots(res.days);
   var used = {}; /* restaurants already served anywhere in this trip:
     day 1 breakfast, lunch, dinner, day 2 breakfast, ... — no repeat
-    while an alternative exists at the anchor's place. */
-  return (res.dayLists || []).map(function(list){
+    while an alternative exists at the anchor's place. A0: the shared
+    variety module also seeds `used` with the restaurants this user was
+    served in recent plans for these inputs (res._mealExclude, set by
+    the generator), so a new plan picks different restaurants. */
+  (res._mealExclude || []).forEach(function(k){ if(k) used[k] = true; });
+  var out = (res.dayLists || []).map(function(list){
     var anchors = builderDayMealAnchors(list);
     return slots.map(function(meal){
       var pid = anchors[meal] || null;
@@ -3172,6 +3097,24 @@ function buildBuilderMeals(res){
         restaurant: rec ? mealRestaurantRec(rec) : null, loading: !data };
     });
   });
+  return out;
+}
+/* Meal restaurant keys served by a meals array (for the module history).
+   Derived from the served records — never from the builder's `used`
+   set, which was seeded with the excluded keys. Pure: does not mutate
+   its input (buildTrip results must stay byte-identical for the same
+   inputs + seed, even after tripFromBuilder runs). */
+function mealKeysOf(meals){
+  const out = [];
+  (meals || []).forEach(function(day){
+    (day || []).forEach(function(mr){
+      if(mr && mr.restaurant){
+        const k = mealRestKey(mr.restaurant);
+        if(k && out.indexOf(k) < 0) out.push(k);
+      }
+    });
+  });
+  return out;
 }
 function attachTripMeals(tr, res){
   var byDay = buildBuilderMeals(res);
@@ -3361,6 +3304,40 @@ function todayViewFor(p, a){
     nearby: near.map(function(s){ return {id:s.id, name:L(s.name), type:s.type, dist:s._distKm}; }),
     hasCoords: (p.lat!=null && p.lng!=null)};
 }
+/* A0: the outing's input-set key for the shared variety history
+   (answers only — the scope is embedded in the key). */
+function todayOutingKey(a){
+  a = a || todayAns;
+  return varietyHistoryKey("outing-today", [
+    a.people || "2",
+    (a.budgetCap == null || a.budgetCap === Infinity) ? "any" : a.budgetCap,
+    a.gov || "", (a.timeH == null ? 12 : a.timeH)]);
+}
+function friendsOutingKey(a){
+  a = a || friendsAns;
+  return varietyHistoryKey("outing-friends", [
+    a.group || "2",
+    (a.budgetCap == null || a.budgetCap === Infinity) ? "any" : a.budgetCap,
+    (a.interests || []).slice().sort().join(","),
+    a.gov || "", (a.timeH == null ? 12 : a.timeH)]);
+}
+/* The result currently on screen for these answers (cached, so a
+   re-render, a meal toggle, or the save never re-rolls the picks: the
+   user saves exactly what they saw). A new result is generated only
+   when the answers change or the cache is cleared (A5's "create again"
+   button clears it). */
+function todayCurrentResult(){
+  if(todayAns._res && todayAns._resKey === todayOutingKey(todayAns)) return todayAns._res;
+  const r = todayGenerate(todayAns);
+  todayAns._res = r; todayAns._resKey = todayOutingKey(todayAns);
+  return r;
+}
+function friendsCurrentResult(){
+  if(friendsAns._res && friendsAns._resKey === friendsOutingKey(friendsAns)) return friendsAns._res;
+  const r = friendsGenerate(friendsAns);
+  friendsAns._res = r; friendsAns._resKey = friendsOutingKey(friendsAns);
+  return r;
+}
 function todayGenerate(ans){
   var a = {people: ans.people||"2", peopleN: ans.peopleN||2, peopleRange: !!ans.peopleRange,
     budgetCap: (ans.budgetCap==null ? Infinity : ans.budgetCap), gov: ans.gov||"",
@@ -3378,16 +3355,59 @@ function todayGenerate(ans){
     var inGov = cand.filter(function(p){ return p.gov.ar===a.gov || L(p.gov)===a.gov; });
     if(inGov.length >= oc.minGovCandidates) cand = inGov; else relaxedGov = true;
   }
+  /* A0: NO fixed top-3 sort any more. The score (governorate bonus,
+     rating, featured, price, duration fit) is the WEIGHT of a seeded
+     weighted pick from the shared variety module, and the per-user
+     history excludes the places shown in the last N results for these
+     answers. Same answers, new press -> a different 3 places. */
+  var uid = varietyUserId();
+  var key = todayOutingKey(a);
+  var seed = uid + "#outing-today#" + varietyNextCounter(uid, "outing-today");
   var scored = cand.map(function(p){ return {p:p, s:todayScore(p,a,oc)}; });
-  scored.sort(function(x,y){ return y.s-x.s || (avgRating(y.p)||0)-(avgRating(x.p)||0) || (x.p.id<y.p.id?-1:1); });
-  if(!scored.length) return {picks:[], alt:null, relaxedGov:relaxedGov, ans:a};
-  var picks = scored.slice(0,3).map(function(x){ return todayViewFor(x.p, a); });
-  var alt = null, i;
-  for(i=3;i<scored.length;i++){
-    if(scored[i].p.cat !== scored[0].p.cat){ alt = todayViewFor(scored[i].p, a); break; }
+  if(!scored.length) return {picks:[], alt:null, relaxedGov:relaxedGov, ans:a, exhausted:false, seed:seed};
+  var poolIds = scored.map(function(x){ return x.p.id; });
+  var needed = 4; /* 3 picks + the "بديل تاني" alternative */
+  var weightOf = function(x){ return 1 + Math.max(0, x.s); };
+  function drawFrom(list, rng){
+    var picked = varietyWeightedPick(list.map(function(x){ return {item:x.p, weight:weightOf(x)}; }), 3, rng);
+    var rest = list.filter(function(x){ return picked.indexOf(x.p) < 0; });
+    var alt = null;
+    if(rest.length){
+      var diffCat = picked.length ? rest.filter(function(x){ return x.p.cat !== picked[0].cat; }) : [];
+      var altPool = diffCat.length ? diffCat : rest;
+      alt = varietyWeightedPick(altPool.map(function(x){ return {item:x.p, weight:weightOf(x)}; }), 1, rng)[0] || null;
+    }
+    return { picked: picked, alt: alt };
   }
-  if(!alt && scored.length>3) alt = todayViewFor(scored[3].p, a);
-  return {picks:picks, alt:alt, relaxedGov:relaxedGov, ans:a};
+  function shownIds(d){ return d.picked.map(function(p){ return p.id; }).concat(d.alt ? [d.alt.id] : []); }
+  var rot = varietyExcludeLastN(uid, key, poolIds, needed, []);
+  var avail = scored.filter(function(x){ return rot.exclude.indexOf(x.p.id) < 0; });
+  var exhausted = false, draw = null;
+  if(avail.length >= needed){
+    for(var attempt = 0; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
+      var d = drawFrom(avail, varietyRng(attempt === 0 ? seed : seed + ":a" + attempt));
+      draw = d;
+      if(!varietyHasSet(uid, key, shownIds(d))) break;
+    }
+    if(draw && varietyHasSet(uid, key, shownIds(draw))){
+      /* 10 re-seeds still repeat an old set: least-recently shown. */
+      var excl = varietyLeastRecentExclude(uid, key, poolIds, needed, []);
+      var avail2 = scored.filter(function(x){ return excl.indexOf(x.p.id) < 0; });
+      draw = drawFrom(avail2.length ? avail2 : scored, varietyRng(seed + ":fb"));
+      exhausted = true;
+    }
+  } else {
+    /* Rotation cannot fill a fresh set: least-recently shown. */
+    var excl2 = varietyLeastRecentExclude(uid, key, poolIds, needed, []);
+    var avail3 = scored.filter(function(x){ return excl2.indexOf(x.p.id) < 0; });
+    draw = drawFrom(avail3.length ? avail3 : scored, varietyRng(seed + ":fb"));
+    exhausted = true;
+  }
+  if(!draw) draw = drawFrom(scored, varietyRng(seed + ":fb"));
+  var picks = draw.picked.map(function(p){ return todayViewFor(p, a); });
+  var alt = draw.alt ? todayViewFor(draw.alt, a) : null;
+  varietyRecord(uid, key, shownIds(draw), []);
+  return {picks:picks, alt:alt, relaxedGov:relaxedGov, ans:a, exhausted:exhausted, seed:seed};
 }
 function todayGovList(){
   var seen = {}, out = [];
@@ -3463,9 +3483,10 @@ function todayStepHTML(){
   return html;
 }
 function todayResultsHTML(){
-  var res = todayGenerate(todayAns);
+  var res = todayCurrentResult();
   var html = '<div class="wrap"><section class="section"><p><a href="#/home">← '+esc(t("home"))+'</a></p>'
-    + '<h2>🎯 '+esc(outingText("today","results","tdResults"))+'</h2>';
+    + '<h2>🎯 '+esc(outingText("today","results","tdResults"))+'</h2>'
+    + (res.exhausted ? varietyNoteHTML() : '');
   if(!res.picks.length){
     html += '<p class="muted">'+esc(t("tdNoMatch"))+'</p>';
   } else {
@@ -3569,6 +3590,21 @@ function friendsGenerate(ans){
     budgetCap: (ans.budgetCap==null ? Infinity : ans.budgetCap),
     interests: (ans.interests||[]).slice(), gov: ans.gov||"",
     timeH: (ans.timeH==null ? 12 : ans.timeH)};
+  /* A shared link carries the picks (p/a params, decoded by
+     friendsFromQuery into ans._shared): reopening it renders the
+     EXACT picks that were shared — no counter increment, no history
+     record, no re-roll. A shared outing is a saved outcome, like a
+     shared trip. */
+  if(ans._shared && ans._shared.picks && ans._shared.picks.length){
+    var sp = ans._shared.picks.map(function(id){ return getPlace(id); }).filter(Boolean);
+    var sa = ans._shared.alt ? getPlace(ans._shared.alt) : null;
+    if(sp.length){
+      return { picks: sp.map(function(p){ return friendsViewFor(p, a); }),
+        alt: sa ? friendsViewFor(sa, a) : null,
+        relaxedGov: !!ans._shared.relaxedGov, ans: a, exhausted: false,
+        seed: ans._shared.seed || "" };
+    }
+  }
   function passes(p){
     if(a.interests.length && a.interests.indexOf(p.cat)<0) return false;
     var price = friendsPriceOf(p);
@@ -3582,16 +3618,55 @@ function friendsGenerate(ans){
     var inGov = cand.filter(function(p){ return p.gov.ar===a.gov || L(p.gov)===a.gov; });
     if(inGov.length >= oc.minGovCandidates) cand = inGov; else relaxedGov = true;
   }
+  /* A0: same as today — no fixed top-3 sort. The score is the WEIGHT
+     of a seeded weighted pick, and the per-user history excludes the
+     places shown in the last N results for these answers. */
+  var uid = varietyUserId();
+  var key = friendsOutingKey(a);
+  var seed = uid + "#outing-friends#" + varietyNextCounter(uid, "outing-friends");
   var scored = cand.map(function(p){ return {p:p, s:friendsScore(p,a,oc)}; });
-  scored.sort(function(x,y){ return y.s-x.s || (avgRating(y.p)||0)-(avgRating(x.p)||0) || (x.p.id<y.p.id?-1:1); });
-  if(!scored.length) return {picks:[], alt:null, relaxedGov:relaxedGov, ans:a};
-  var picks = scored.slice(0,3).map(function(x){ return friendsViewFor(x.p, a); });
-  var alt = null, i;
-  for(i=3;i<scored.length;i++){
-    if(scored[i].p.cat !== scored[0].p.cat){ alt = friendsViewFor(scored[i].p, a); break; }
+  if(!scored.length) return {picks:[], alt:null, relaxedGov:relaxedGov, ans:a, exhausted:false, seed:seed};
+  var poolIds = scored.map(function(x){ return x.p.id; });
+  var needed = 4; /* 3 picks + the "بديل تاني" alternative */
+  var weightOf = function(x){ return 1 + Math.max(0, x.s); };
+  function drawFrom(list, rng){
+    var picked = varietyWeightedPick(list.map(function(x){ return {item:x.p, weight:weightOf(x)}; }), 3, rng);
+    var rest = list.filter(function(x){ return picked.indexOf(x.p) < 0; });
+    var alt = null;
+    if(rest.length){
+      var diffCat = picked.length ? rest.filter(function(x){ return x.p.cat !== picked[0].cat; }) : [];
+      var altPool = diffCat.length ? diffCat : rest;
+      alt = varietyWeightedPick(altPool.map(function(x){ return {item:x.p, weight:weightOf(x)}; }), 1, rng)[0] || null;
+    }
+    return { picked: picked, alt: alt };
   }
-  if(!alt && scored.length>3) alt = friendsViewFor(scored[3].p, a);
-  return {picks:picks, alt:alt, relaxedGov:relaxedGov, ans:a};
+  function shownIds(d){ return d.picked.map(function(p){ return p.id; }).concat(d.alt ? [d.alt.id] : []); }
+  var rot = varietyExcludeLastN(uid, key, poolIds, needed, []);
+  var avail = scored.filter(function(x){ return rot.exclude.indexOf(x.p.id) < 0; });
+  var exhausted = false, draw = null;
+  if(avail.length >= needed){
+    for(var attempt = 0; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
+      var d = drawFrom(avail, varietyRng(attempt === 0 ? seed : seed + ":a" + attempt));
+      draw = d;
+      if(!varietyHasSet(uid, key, shownIds(d))) break;
+    }
+    if(draw && varietyHasSet(uid, key, shownIds(draw))){
+      var excl = varietyLeastRecentExclude(uid, key, poolIds, needed, []);
+      var avail2 = scored.filter(function(x){ return excl.indexOf(x.p.id) < 0; });
+      draw = drawFrom(avail2.length ? avail2 : scored, varietyRng(seed + ":fb"));
+      exhausted = true;
+    }
+  } else {
+    var excl2 = varietyLeastRecentExclude(uid, key, poolIds, needed, []);
+    var avail3 = scored.filter(function(x){ return excl2.indexOf(x.p.id) < 0; });
+    draw = drawFrom(avail3.length ? avail3 : scored, varietyRng(seed + ":fb"));
+    exhausted = true;
+  }
+  if(!draw) draw = drawFrom(scored, varietyRng(seed + ":fb"));
+  var picks = draw.picked.map(function(p){ return friendsViewFor(p, a); });
+  var alt = draw.alt ? friendsViewFor(draw.alt, a) : null;
+  varietyRecord(uid, key, shownIds(draw), []);
+  return {picks:picks, alt:alt, relaxedGov:relaxedGov, ans:a, exhausted:exhausted, seed:seed};
 }
 function friendsCostHTML(v, a){
   if(v.price==null) return '<b>'+esc(t("tdCost"))+':</b> '+esc(t("tdCostUnknown"));
@@ -3658,9 +3733,10 @@ function friendsStepHTML(){
   return html;
 }
 function friendsResultsHTML(){
-  var res = friendsGenerate(friendsAns);
+  var res = friendsCurrentResult();
   var html = '<div class="wrap"><section class="section"><p><a href="#/home">← '+esc(t("home"))+'</a></p>'
-    + '<h2>👥 '+esc(outingText("friends","results","foResults"))+'</h2>';
+    + '<h2>👥 '+esc(outingText("friends","results","foResults"))+'</h2>'
+    + (res.exhausted ? varietyNoteHTML() : '');
   if(!res.picks.length){
     html += '<p class="muted">'+esc(t("foNoMatch"))+'</p>';
   } else {
@@ -3685,6 +3761,7 @@ function friendsGo(){
   renderFriends();
 }
 function friendsSet(field, value){
+  friendsAns._shared = null; /* answers changed: shared picks no longer apply */
   if(field==="group"){
     friendsAns.group = value;
     friendsAns.groupN = value==="2"?2 : value==="35"?4 : value==="610"?8 : 12;
@@ -3699,8 +3776,9 @@ function friendsSet(field, value){
   }
   renderFriends();
 }
-function friendsGov(v){ friendsAns.gov = v||""; }
+function friendsGov(v){ friendsAns.gov = v||""; friendsAns._shared = null; }
 function friendsToggleInterest(id){
+  friendsAns._shared = null; /* answers changed: shared picks no longer apply */
   if(id===""){ friendsAns.interests = []; }
   else {
     var i = friendsAns.interests.indexOf(id);
@@ -3716,10 +3794,13 @@ function friendsRestart(){
 }
 
 /* ---------- friends outing: shareable link (sh*) ----------
-   URL format: #/friends?g=<group>&b=<budget|any>&i=<cat,cat>&gov=<ar name>&t=<hours>
+   URL format: #/friends?g=<group>&b=<budget|any>&i=<cat,cat>&gov=<ar name>&t=<hours>&p=<pick ids>&a=<alt id>&r=1
    g: "2"|"35"|"610"|"10"; b: 0|500|1500|5000|"any"; i: comma-separated
    category ids (validated against categories); gov: Arabic governorate
-   name (URL-encoded); t: 2|5|12. friendsFromQuery() decodes a shared link
+   name (URL-encoded); t: 2|5|12. p/a: the pick ids + alt id ON SCREEN
+   (added by friendsShareURL from the cached current result), so a
+   shared link reopens the EXACT outing — like a shared trip; r=1 when
+   the governorate filter was relaxed. friendsFromQuery() decodes a shared link
    into friendsAns (step 3 = results) — called from route() only, so the
    interactive question flow is never disturbed. friendsShare() tries
    navigator.share first, then clipboard copy, then a legacy execCommand
@@ -3743,6 +3824,21 @@ function friendsFromQuery(q){
   }
   if(q.gov!=null && q.gov!=="") friendsAns.gov = q.gov;
   if(q.t!=null && ["2","5","12"].indexOf(q.t)>=0) friendsAns.timeH = +q.t;
+  /* Shared picks (p = pick ids, a = alt id, r = relaxed-gov flag):
+     a link that carries them reopens the EXACT outing that was
+     shared. Unknown ids are dropped; with no valid pick the link
+     behaves like an answers-only link (fresh generate). */
+  var shared = null;
+  if(q.p != null && q.p !== ""){
+    var pids = q.p.split(",").map(function(s){ return s.trim(); })
+      .filter(function(id){ return id && getPlace(id); });
+    if(pids.length){
+      shared = { picks: pids, alt: null, relaxedGov: q.r === "1" };
+      if(q.a != null && q.a !== "" && getPlace(q.a)) shared.alt = q.a;
+    }
+  }
+  friendsAns._shared = shared;
+  friendsAns._res = null; friendsAns._resKey = null;
   friendsAns.step = 3;
   return true;
 }
@@ -3753,6 +3849,15 @@ function friendsShareURL(){
   if(friendsAns.interests.length) p.set("i", friendsAns.interests.join(","));
   if(friendsAns.gov) p.set("gov", friendsAns.gov);
   p.set("t", String(friendsAns.timeH));
+  /* The picks that are on screen (the cached current result): a shared
+     link reopens the EXACT outing, like a shared trip. No cached result
+     (e.g. the link is built before the results exist) -> answers only. */
+  var cur = (friendsAns._res && friendsAns._resKey === friendsOutingKey(friendsAns)) ? friendsAns._res : null;
+  if(cur && cur.picks && cur.picks.length){
+    p.set("p", cur.picks.map(function(v){ return v.place.id; }).join(","));
+    if(cur.alt) p.set("a", cur.alt.place.id);
+    if(cur.relaxedGov) p.set("r", "1");
+  }
   return location.href.split("#")[0] + "#/friends?" + p.toString();
 }
 function friendsShareText(res){
@@ -3767,7 +3872,10 @@ function friendsShareText(res){
   return lines.join("\n");
 }
 function friendsShare(){
-  var res = friendsGenerate(friendsAns);
+  /* The share text must describe the picks ON SCREEN (the cached
+     current result), not a fresh generate — a direct generate here
+     would advance the counter and could describe different picks. */
+  var res = friendsCurrentResult();
   if(!res.picks.length) return Promise.resolve(false);
   var url = friendsShareURL(), text = friendsShareText(res);
   var msg = document.getElementById("sh-msg");
@@ -4007,7 +4115,11 @@ function builderSeedGov(seedIds, cats, viable){
    seed: user id + per-user build counter; see builderUserId), excludeIds
    (place ids to leave out of the pool — the history fallback), reusedPool
    (true when the pool was exhausted and least-recently shown places were
-   reused: the plan carries the existing bdShortPool 'fewer places' note)}.
+   reused: the plan carries the existing bdShortPool 'fewer places' note),
+   catsOverride (a wider pool for this build — the A0 widen rule: exact
+   type + adjacent categories in the same governorate), widened (true
+   when catsOverride was used: the result carries adjacentIds, the place
+   ids whose category is NOT the exact type, so the UI can label them)}.
    Pure GIVEN its inputs INCLUDING the seed: the same inputs + the same
    seed always build the same trip (no Math.random, no clock); a different
    seed builds a different valid trip. Returns {ok:true,...} or
@@ -4016,7 +4128,7 @@ function builderSeedGov(seedIds, cats, viable){
 function buildTrip(o){
   o = o || {};
   const type = BUILDER_TYPES[o.type] ? o.type : "outing";
-  const cats = BUILDER_TYPES[type].cats;
+  const cats = (o.catsOverride && o.catsOverride.length) ? o.catsOverride.slice() : BUILDER_TYPES[type].cats;
   const companions = BUILDER_COMPANIONS[o.companions] ? o.companions : "solo";
   const days = Math.max(1, Math.min(14, +o.days || 3));
   const people = Math.max(1, Math.min(20, +o.people || 2));
@@ -4163,6 +4275,15 @@ function buildTrip(o){
     if(pr == null) unknownCount++;
     else perPersonKnown += pr;
   });
+  /* Widened builds (A0): which stops are NOT the exact type — the UI
+     labels each with its real category, never as the exact type. */
+  const adjacentIds = [];
+  dayLists.forEach(function(list){
+    list.forEach(function(pid){
+      const pp = getPlace(pid);
+      if(pp && BUILDER_TYPES[type].cats.indexOf(pp.cat) < 0 && adjacentIds.indexOf(pid) < 0) adjacentIds.push(pid);
+    });
+  });
   /* stableKey is the canonical input string (with the resolved governorate
      and the variety seed): tripFromBuilder hashes it for the trip id. It
      includes cuisinePref, so a cuisine-only change gets a new id instead
@@ -4176,7 +4297,7 @@ function buildTrip(o){
     gov, days: effDays, requestedDays: days, dayLists, dayServices,
     perPersonKnown, groupKnown: perPersonKnown * people, unknownCount,
     budgetOk: budgetCap == null || perPersonKnown * people <= budgetCap,
-    notes, startDate, stableKey, seed };
+    notes, startDate, stableKey, seed, widened: !!o.widened, adjacentIds };
 }
 /* Trip id: the hash of the builder result's canonical input string
    (which includes the variety seed). Same inputs + same seed -> same id
@@ -4207,6 +4328,9 @@ function tripFromBuilder(res){
     startDate: res.startDate, endDate: end.toISOString().slice(0, 10),
     days, dayServices: res.dayServices, cuisinePref: res.cuisinePref || "any",
     seed: res.seed || "",
+    /* A0: which stops came from adjacent categories (labelled with
+       their real category in the result and the day view). */
+    adjacentIds: res.adjacentIds || [], widened: !!res.widened,
     /* Builder inputs, stored so the saved trip can be REGENERATED
        (owner 2026-11-29): a new plan from the same inputs. days here is
        the REQUESTED days (the form value), so the history key of a
@@ -4325,65 +4449,247 @@ function builderHistoryKey(res){
     res.budgetCap == null ? "" : res.budgetCap,
     res.gov && res.gov.ar ? res.gov.ar : ""].join("|");
 }
-function builderHistoryHas(uid, key, dayLists){
+/* [A0] the planner's history helpers are thin delegations to the shared
+   variety module (same store, same behaviour). */
+function builderHistoryHas(uid, key, dayLists){ return varietyHas(uid, key, dayLists); }
+function builderHistoryHasSet(uid, key, dayLists){ return varietyHasSet(uid, key, dayLists); }
+function builderHistoryRecord(uid, key, dayLists, mealKeys){ varietyRecord(uid, key, dayLists, mealKeys); }
+/* Last-shown rank of each place id for an input set: the history index of
+   the most recent plan containing it, or -1 if never shown. Older =
+   less recent = reused first in the fallback. [A0: delegates to the
+   shared variety module.] */
+function builderLastShownRank(uid, key){ return varietyLastShownRank(uid, key); }
+/* Fallback exclusion: from the valid pool for this governorate/type,
+   keep the least-recently shown places (unseen first) — enough to fill
+   the plan plus a small slack for the budget filter — and exclude the
+   most-recently shown rest. Explicit seed picks are never excluded.
+   [A0: delegates to the shared variety module.] */
+function builderFallbackExclude(uid, key, govAr, cats, needed, seedIds){
+  return varietyLeastRecentExclude(uid, key,
+    builderPool(govAr, cats).map(function(p){ return p.id; }), needed, seedIds);
+}
+function builderClearState(){ LS.set(BUILDER_STATE_KEY, { users: {} }); }
+/* ---------- ONE shared variety + history module (owner 2026-11-29, A0) ----------
+   "Everything must use the same distribution." Every generator that
+   picks places or meals for the user calls THESE functions — no generator
+   keeps its own ranking, top-N sort, or ad-hoc pick:
+     1. trip planner (buildTrip via buildAutoTrip) + Regenerate / create-again
+     2. short outing today (todayGenerate) and friends (friendsGenerate)
+     3. chatbot plan mode (botGeneratePlan)
+     4. chatbot food/nearby (botFoodListHTML / botFoodRender)
+     5. meals in plans/outings (buildBuilderMeals / botPlanMeals /
+        buildOutingMeals / outingMealsHTML — the meal pick itself stays
+        nearest-unused with the brand-dedupe; the module seeds its
+        used-set from the meal history, so a new plan picks different
+        restaurants)
+   What the module provides, in ONE place:
+   - Seeded pick: varietyRng (seeded RNG) + varietyWeightedPick (quality /
+     rating / fit is a WEIGHT, never a fixed sort — the top-scored item
+     is the most likely, not a fixed top-N).
+   - Per-user history: one localStorage store (mg_builder_v1, the same
+     store the planner already used), entries {k, d, m} — k = the input-set
+     key (the scope is embedded in it, so scopes never collide), d = the
+     place ids shown (per day for the planner, flat for outings/bot), m =
+     the meal restaurant keys served. A saved trip/outing is NEVER in
+     this history's path: history only affects NEW creates/regenerations;
+     reopening a saved trip renders its stored stops, and a share link
+     renders the shared trip as stored.
+   - Exclude-last-N: varietyExcludeLastN — exclude the places used in
+     the last N plans/outcomes for these inputs, N as large as the pool
+     allows (largest N whose exclusion still leaves needed+3 places).
+   - Least-recently-shown fallback: varietyLeastRecentExclude — only
+     reuse the least-recently shown places once the pool is exhausted.
+   - Exhausted note: a result that reuses places because the pool is
+     exhausted carries exhausted=true (planner: the existing bdShortPool
+     note; outings/bot: the same note via varietyNoteHTML).
+   - Widen-pool rule: varietyWidenCats — when the exact type pool runs
+     out, fill from ADJACENT categories in the same governorate. The
+     data has only six real categories (religious, cultural,
+     entertainment, therapeutic, sports, safari) — there are NO
+     museums/markets/parks/viewpoints categories in the data, so the
+     adjacent set is the real ones (for historical: religious +
+     entertainment; museums ARE cultural places in this data). A place
+     from an adjacent category is labelled with its real category
+     (placeAdjacentChip), never presented as the exact type.
+   The existing builder* helpers below are thin delegations to this
+   module, so the planner's behaviour and its test seams do not change. */
+function varietyUserId(){ return builderUserId(); }
+function varietyHistoryKey(scope, parts){
+  const p = (parts || []).join("|");
+  return scope === "planner" ? p : scope + "|" + p;
+}
+function varietyPlaceSet(dayLists){
+  const set = {};
+  (dayLists || []).forEach(function(d){
+    if(Array.isArray(d)) d.forEach(function(id){ set[id] = true; });
+    else if(d) set[d] = true;
+  });
+  return Object.keys(set).sort();
+}
+function varietyHas(uid, key, dayLists){
   const u = builderUserState(uid);
   const want = JSON.stringify(dayLists);
   return u.history.some(function(h){ return h.k === key && JSON.stringify(h.d) === want; });
 }
-function builderHistoryRecord(uid, key, dayLists){
+function varietyHasSet(uid, key, dayLists){
+  const u = builderUserState(uid);
+  const want = JSON.stringify(varietyPlaceSet(dayLists));
+  return u.history.some(function(h){ return h.k === key && JSON.stringify(varietyPlaceSet(h.d)) === want; });
+}
+function varietyRecord(uid, key, dayLists, mealKeys){
   const s = builderState();
   const u = builderUserState(uid);
-  u.history.push({ k: key, d: dayLists });
+  u.history.push({ k: key, d: dayLists, m: (mealKeys || []).slice() });
   if(u.history.length > BUILDER_HISTORY_MAX) u.history = u.history.slice(u.history.length - BUILDER_HISTORY_MAX);
   s.users[uid] = u;
   builderSaveState(s);
 }
-/* Last-shown rank of each place id for an input set: the history index of
-   the most recent plan containing it, or -1 if never shown. Older =
-   less recent = reused first in the fallback. */
-function builderLastShownRank(uid, key){
+function varietyRecordMeals(uid, key, mealKeys){
+  const s = builderState();
+  const u = builderUserState(uid);
+  for(let i = u.history.length - 1; i >= 0; i--){
+    if(u.history[i].k === key){
+      const m = u.history[i].m || [];
+      (mealKeys || []).forEach(function(k){ if(k && m.indexOf(k) < 0) m.push(k); });
+      u.history[i].m = m;
+      break;
+    }
+  }
+  s.users[uid] = u;
+  builderSaveState(s);
+}
+function varietyLastShownRank(uid, key){
   const u = builderUserState(uid);
   const rank = {};
   u.history.forEach(function(h, i){
     if(h.k !== key) return;
     (h.d || []).forEach(function(day){
-      (day || []).forEach(function(id){ rank[id] = i; });
+      if(Array.isArray(day)) day.forEach(function(id){ rank[id] = i; });
+      else if(day) rank[day] = i;
     });
   });
   return rank;
 }
-/* Fallback exclusion: from the valid pool for this governorate/type,
-   keep the least-recently shown places (unseen first) — enough to fill
-   the plan plus a small slack for the budget filter — and exclude the
-   most-recently shown rest. Explicit seed picks are never excluded. */
-function builderFallbackExclude(uid, key, govAr, cats, needed, seedIds){
-  const rank = builderLastShownRank(uid, key);
-  const seeds = new Set(seedIds || []);
-  const pool = builderPool(govAr, cats).filter(function(p){ return !seeds.has(p.id); });
-  pool.sort(function(a, b){
-    const ra = rank[a.id] == null ? -1 : rank[a.id];
-    const rb = rank[b.id] == null ? -1 : rank[b.id];
-    return ra - rb || (a.id < b.id ? -1 : 1);
-  });
-  const keep = Math.max(needed + 3, 3);
-  return pool.slice(keep).map(function(p){ return p.id; });
-}
-function builderClearState(){ LS.set(BUILDER_STATE_KEY, { users: {} }); }
-/* Places used in the last n plans for an input set (most recent n
-   history entries for that key), minus explicit seed picks (seeds are
-   never excluded — the user chose them). */
-function builderRecentPlaces(uid, key, n, seedIds){
+function varietyRecentPlaces(uid, key, n, seedIds){
   const u = builderUserState(uid);
   const hist = u.history.filter(function(h){ return h.k === key; });
   const seeds = new Set(seedIds || []);
   const used = new Set();
   for(let i = Math.max(0, hist.length - n); i < hist.length; i++){
-    (hist[i].d || []).forEach(function(day){
-      (day || []).forEach(function(id){ if(!seeds.has(id)) used.add(id); });
-    });
+    varietyPlaceSet(hist[i].d).forEach(function(id){ if(!seeds.has(id)) used.add(id); });
   }
   return Array.from(used);
 }
+function varietyRecentMeals(uid, key, n){
+  const u = builderUserState(uid);
+  const hist = u.history.filter(function(h){ return h.k === key; });
+  const out = [];
+  for(let i = Math.max(0, hist.length - n); i < hist.length; i++){
+    (hist[i].m || []).forEach(function(k){ if(out.indexOf(k) < 0) out.push(k); });
+  }
+  return out;
+}
+function varietyShownMeals(uid, key){
+  const u = builderUserState(uid);
+  const out = [];
+  u.history.forEach(function(h){
+    if(h.k !== key) return;
+    (h.m || []).forEach(function(k){ if(out.indexOf(k) < 0) out.push(k); });
+  });
+  return out;
+}
+/* Largest N whose exclusion still leaves needed+3 places in the pool. */
+function varietyExcludeLastN(uid, key, poolIds, needed, seedIds){
+  const seeds = new Set(seedIds || []);
+  const poolSet = new Set((poolIds || []).filter(function(id){ return !seeds.has(id); }));
+  const keep = needed + 3;
+  const u = builderUserState(uid);
+  const histLen = u.history.filter(function(h){ return h.k === key; }).length;
+  for(let n = histLen; n >= 1; n--){
+    const used = varietyRecentPlaces(uid, key, n, seedIds);
+    let inPool = 0;
+    used.forEach(function(id){ if(poolSet.has(id)) inPool++; });
+    if(poolSet.size - inPool >= keep) return { exclude: used, n: n };
+  }
+  return { exclude: [], n: 0 };
+}
+/* Keep the needed+3 least-recently shown places, exclude the rest. */
+function varietyLeastRecentExclude(uid, key, poolIds, needed, seedIds){
+  const rank = varietyLastShownRank(uid, key);
+  const seeds = new Set(seedIds || []);
+  const pool = (poolIds || []).filter(function(id){ return !seeds.has(id); });
+  pool.sort(function(a, b){
+    const ra = rank[a] == null ? -1 : rank[a];
+    const rb = rank[b] == null ? -1 : rank[b];
+    return ra - rb || (a < b ? -1 : 1);
+  });
+  const keep = Math.max(needed + 3, 3);
+  return pool.slice(keep);
+}
+function varietyRng(seedStr){ return builderRng(builderHash(seedStr)); }
+/* Weighted pick without replacement: scored = [{item, weight}] with
+   weight > 0 (quality/rating/fit is the weight — the top-scored item is
+   the most likely pick, never a fixed top-N). skipFn(item) excludes an
+   item from a single draw's eligible set (e.g. the bot-plan budget cap).
+   Deterministic given the seeded rng: same seed -> same picks. */
+function varietyWeightedPick(scored, n, rng, skipFn){
+  const remaining = (scored || []).filter(function(x){ return x && x.weight > 0; });
+  const out = [];
+  while(out.length < n && remaining.length){
+    const eligible = skipFn ? remaining.filter(function(x){ return !skipFn(x.item); }) : remaining;
+    if(!eligible.length) break;
+    let total = 0;
+    eligible.forEach(function(x){ total += x.weight; });
+    let r = rng() * total, pick = eligible[eligible.length - 1];
+    for(let i = 0; i < eligible.length; i++){ r -= eligible[i].weight; if(r <= 0){ pick = eligible[i]; break; } }
+    out.push(pick.item);
+    remaining.splice(remaining.indexOf(pick), 1);
+  }
+  return out;
+}
+/* Per-scope build counter (the planner keeps its own builderNextCounter
+   for compatibility; every other scope counts here, in the same store). */
+function varietyNextCounter(uid, scope){
+  if(scope === "planner") return builderNextCounter(uid);
+  const s = builderState();
+  const u = builderUserState(uid);
+  u.counters = u.counters || {};
+  u.counters[scope] = (u.counters[scope] || 0) + 1;
+  s.users[uid] = u;
+  builderSaveState(s);
+  return u.counters[scope];
+}
+/* Widen-pool rule (A0): the exact type's cats + the adjacent categories
+   that exist in the data for the same governorate. */
+const VARIETY_ADJACENT_CATS = {
+  historical: ["religious", "entertainment"],
+  religious: ["cultural", "entertainment"],
+  entertainment: ["cultural", "sports"],
+  outing: ["religious"],
+  family: ["religious"]
+};
+function varietyWidenCats(type){
+  const exact = BUILDER_TYPES[type] ? BUILDER_TYPES[type].cats : [];
+  const out = exact.slice();
+  (VARIETY_ADJACENT_CATS[type] || []).forEach(function(c){ if(out.indexOf(c) < 0) out.push(c); });
+  return out;
+}
+/* The honest exhausted-pool note (the existing bdShortPool wording). */
+function varietyNoteHTML(){ return '<div class="bd-note">ℹ️ ' + esc(t("bdShortPool")) + '</div>'; }
+/* Label for a place that came from an adjacent category: its REAL
+   category (icon + name), never the exact type. "" when the place IS the
+   exact type. */
+function placeAdjacentChip(p, type){
+  if(!p || !type || !BUILDER_TYPES[type]) return "";
+  if(BUILDER_TYPES[type].cats.indexOf(p.cat) >= 0) return "";
+  const c = catOf(p.cat);
+  return ' <span class="bd-adj" title="' + esc(t("bdAdjacentNote")) + '">🏷️ ' + esc(c ? (c.icon || "") : "") + ' ' + esc(c ? L(c.name) : p.cat) + '</span>';
+}
+/* Places used in the last n plans for an input set (most recent n
+   history entries for that key), minus explicit seed picks (seeds are
+   never excluded — the user chose them). [A0: delegates to the shared
+   variety module.] */
+function builderRecentPlaces(uid, key, n, seedIds){ return varietyRecentPlaces(uid, key, n, seedIds); }
 /* ROTATION (owner 2026-11-29): for a new create, exclude the places used
    in the last N plans for this input set, with N AS LARGE AS the pool
    allows — the largest N such that the pool minus those places still
@@ -4392,21 +4698,11 @@ function builderRecentPlaces(uid, key, n, seedIds){
    44-place pool and 9 places per plan, N=3 (44-27=17 left); a bigger
    pool excludes more history, a smaller pool fewer. Returns
    {exclude, n}; n=0 means the pool cannot exclude even the last plan —
-   the caller then uses the least-recently-shown fallback instead. */
+   the caller then uses the least-recently-shown fallback instead.
+   [A0: delegates to the shared variety module.] */
 function builderRotationExclude(uid, key, govAr, cats, needed, seedIds){
-  const seeds = new Set(seedIds || []);
-  const poolSet = new Set(builderPool(govAr, cats)
-    .filter(function(p){ return !seeds.has(p.id); }).map(function(p){ return p.id; }));
-  const keep = needed + 3;
-  const u = builderUserState(uid);
-  const histLen = u.history.filter(function(h){ return h.k === key; }).length;
-  for(let n = histLen; n >= 1; n--){
-    const used = builderRecentPlaces(uid, key, n, seedIds);
-    let inPool = 0;
-    used.forEach(function(id){ if(poolSet.has(id)) inPool++; });
-    if(poolSet.size - inPool >= keep) return { exclude: used, n: n };
-  }
-  return { exclude: [], n: 0 };
+  return varietyExcludeLastN(uid, key,
+    builderPool(govAr, cats).map(function(p){ return p.id; }), needed, seedIds);
 }
 function builderCompanionsChanged(){
   if(window._bdTravTouched) return;
@@ -4429,9 +4725,17 @@ function builderPickGov(govAr){
    N as large as the pool allows (builderRotationExclude). Every day's
    set is fresh, not a reorder. The history is the backstop check: if a
    seeded build still reproduces a previous plan for the same input
-   set, re-seed and rebuild (bounded: 10 attempts). If the pool is
-   exhausted (no fresh set can be filled), fall back to the
-   least-recently shown places with the honest bdShortPool note.
+   set, re-seed and rebuild (bounded: 10 attempts). A plan counts as a
+   repeat when its ordered dayLists OR its place SET matches a recorded
+   plan — a regrouped repeat of the same places counts. If the exact
+   pool is exhausted, the widen rule fills from adjacent categories in
+   the same governorate (varietyWidenCats), each labelled with its real
+   category. If no fresh set can be filled at all, fall back to the
+   least-recently shown places with the honest bdShortPool note — and
+   the note guard marks ANY accepted repeat with the note. All of it
+   runs through the shared variety module (A0); the phases are:
+   A exact-pool rotation, A-plain no-exclusion re-seeds, B widened-pool
+   rotation, C least-recently-shown fallback.
    A new build ALWAYS renders the FRESH build result from its inputs +
    seed. It must never show stored content: an earlier build of the same
    inputs may have been saved and then edited, imported from a share
@@ -4469,71 +4773,118 @@ function buildAutoTrip(){
   }
   const key = builderHistoryKey(first);
   const needed = first.days * BUILDER_PER_DAY;
-  const rot = builderRotationExclude(uid, key, first.gov.ar,
-    BUILDER_TYPES[first.type].cats, needed, seedIds);
-  let res = null, fallback = false;
-  if(rot.n >= 1){
-    /* Rotation: the new plan is built from the pool MINUS the last N
-       plans' places, so every day's set is fresh — not a reorder, not
-       a meal change. Re-seed (same exclusion) until the plan differs
-       from EVERY recorded plan for these inputs (it can still equal an
-       older plan outside the last N). If a rotation build refuses
-       (budget filter after exclusion), shrink N and retry. */
+  const govAr = first.gov.ar;
+  const exactCats = BUILDER_TYPES[first.type].cats;
+  /* A0 widen rule: when the exact type pool runs out, fill from the
+     adjacent categories in the same governorate (varietyWidenCats). */
+  const wideCats = varietyWidenCats(first.type);
+  const canWiden = wideCats.length > exactCats.length;
+  /* A plan is FRESH only when it differs from EVERY recorded plan for
+     these inputs in BOTH the ordered dayLists AND the place SET — a
+     regrouped repeat of the same places counts as a repeat (owner
+     2026-11-29: presses 5/6/7/9 reused an earlier plan's set with
+     different day groupings and no note — the old check compared
+     dayLists only, so those repeats escaped it entirely). */
+  function isFresh(r){
+    return r && r.ok && !builderHistoryHas(uid, key, r.dayLists)
+      && !builderHistoryHasSet(uid, key, r.dayLists);
+  }
+  /* One rotation phase over the given cats: exclude the last N plans'
+     places (N as large as the pool allows), re-seed until the plan is
+     fresh; shrink N on a budget refusal. Returns {res, fresh} where res
+     is the accepted build, or the last build tried (a repeat / refusal),
+     or null when rotation cannot run (n < 1). The governorate is pinned
+     to the resolved one — a re-seed must not drift to another
+     governorate. Seed suffixes differ per phase so two builds never
+     share a stableKey (trip id) with different content. */
+  function rotationPhase(cats, isWide){
+    const rot = builderRotationExclude(uid, key, govAr, cats, needed, seedIds);
     let n = rot.n, exclude = rot.exclude;
+    if(n < 1) return { res: null, fresh: false };
+    let last = null;
     for(let attempt = 0; attempt < BUILDER_MAX_ATTEMPTS && n >= 1; attempt++){
-      const r = buildTrip(Object.assign({}, opts,
-        { seed: attempt === 0 ? baseSeed : baseSeed + ":a" + attempt, excludeIds: exclude }));
+      const r = buildTrip(Object.assign({}, opts, {
+        seed: attempt === 0
+          ? (isWide ? baseSeed + ":w" : baseSeed)
+          : baseSeed + (isWide ? ":w" : ":a") + attempt,
+        excludeIds: exclude, catsOverride: cats, widened: isWide, gov: govAr }));
       if(!r.ok){
         if(r.reason === "budgetTooLow" && n > 1){
           n--;
           exclude = builderRecentPlaces(uid, key, n, seedIds);
           continue;
         }
-        res = r; break;
+        return { res: r, fresh: false, refused: true };
       }
-      if(!builderHistoryHas(uid, key, r.dayLists)){ res = r; break; }
-      res = r; /* reproduced an older plan outside the last N — re-seed */
+      last = r;
+      if(isFresh(r)) return { res: r, fresh: true };
     }
-    if(res && res.ok && builderHistoryHas(uid, key, res.dayLists)){
-      /* 10 re-seeds still reproduce an old plan: rebuild once from the
-         least-recently shown places, with the honest 'fewer places'
-         note. Bounded — one fallback build, then accept. */
-      const exclude2 = builderFallbackExclude(uid, key, first.gov.ar,
-        BUILDER_TYPES[first.type].cats, needed, seedIds);
-      const r2 = buildTrip(Object.assign({}, opts,
-        { seed: baseSeed + ":fb", excludeIds: exclude2, reusedPool: true }));
-      if(r2.ok){ res = r2; fallback = true; }
-    }
-    if(res && !res.ok && res.reason === "budgetTooLow"){
-      /* Rotation refused at every N: the no-exclusion build (`first`)
-         was OK, so fall through to the plain path below. */
-      res = null;
-    }
+    return { res: last, fresh: false };
   }
-  if(!res){
-    /* No rotation (pool too small to exclude even the last plan) or the
-       rotation refused: re-seed the plain build until it differs from
-       every recorded plan, then the least-recently-shown fallback.
-       `first` is attempt 0. */
-    res = first;
+  let res = null, fresh = false, fallback = false;
+  let candidate = null; /* last repeat, kept only if nothing fresh exists */
+  /* Phase A: exact-pool rotation. */
+  const phaseA = rotationPhase(exactCats, false);
+  if(phaseA.fresh){ res = phaseA.res; fresh = true; }
+  else if(phaseA.res && phaseA.res.ok) candidate = phaseA.res;
+  /* Phase A-plain: no-exclusion re-seeds (`first` is attempt 0). The
+     plain pool is bigger than the rotation pool, so it can find a fresh
+     chain the rotation missed. */
+  if(!fresh){
+    let cur = first;
     for(let attempt = 1; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
-      if(!builderHistoryHas(uid, key, res.dayLists)) break;
+      if(isFresh(cur)){ res = cur; fresh = true; break; }
       const r = buildTrip(Object.assign({}, opts,
-        { seed: baseSeed + ":a" + attempt }));
-      if(!r.ok){ res = r; break; }
-      res = r;
+        { seed: baseSeed + ":p" + attempt, gov: govAr }));
+      if(!r.ok) break; /* a refusal is not a candidate — `cur` (an ok
+        repeat) stays the candidate below */
+      cur = r;
     }
-    if(res && res.ok && builderHistoryHas(uid, key, res.dayLists)){
-      const exclude = builderFallbackExclude(uid, key, first.gov.ar,
-        BUILDER_TYPES[first.type].cats, needed, seedIds);
-      const r2 = buildTrip(Object.assign({}, opts,
-        { seed: baseSeed + ":fb", excludeIds: exclude, reusedPool: true }));
-      if(r2.ok){ res = r2; fallback = true; }
-    }
+    if(!fresh && isFresh(cur)){ res = cur; fresh = true; }
+    else if(!fresh && cur && cur.ok && !candidate) candidate = cur;
   }
+  /* Phase B: widened-pool rotation (only when widening exists). */
+  if(!fresh && canWiden){
+    const phaseW = rotationPhase(wideCats, true);
+    if(phaseW.fresh){ res = phaseW.res; fresh = true; }
+    else if(phaseW.res && phaseW.res.ok && !candidate) candidate = phaseW.res;
+  }
+  /* Phase C: least-recently-shown fallback from the widened pool when
+     available (else the exact pool), with the honest note. Bounded —
+     one fallback build, then accept. If it refuses, keep the repeat
+     candidate — the guard below still marks it with the note. */
+  if(!fresh){
+    const fbCats = canWiden ? wideCats : exactCats;
+    const exclude = builderFallbackExclude(uid, key, govAr, fbCats, needed, seedIds);
+    const r2 = buildTrip(Object.assign({}, opts, {
+      seed: baseSeed + (canWiden ? ":fbw" : ":fb"),
+      excludeIds: exclude, catsOverride: fbCats, widened: canWiden,
+      gov: govAr, reusedPool: true }));
+    if(r2.ok){ res = r2; fallback = true; }
+    else res = candidate || r2;
+  }
+  if(!res) res = candidate || first;
   if(res && res.ok){
-    builderHistoryRecord(uid, builderHistoryKey(res), res.dayLists);
+    /* NOTE GUARD (A1/a): whenever the shown plan repeats a plan this
+       user has already seen for these inputs (same ordered days OR same
+       place set), the honest note MUST appear — even if the repeat came
+       through a path that did not set reusedPool. */
+    if(!isFresh(res)){
+      fallback = true;
+      if(res.notes.indexOf("bdShortPool") < 0) res.notes.push("bdShortPool");
+    }
     res.fallback = fallback;
+    /* Meal variety (A0): exclude the restaurants this user was already
+       served in recent plans for these inputs, so a new plan picks
+       different restaurants, not the same ones. The meal keys served by
+       this plan are recorded with it. */
+    res._mealExclude = varietyRecentMeals(uid, key, 3);
+    if(restaurantsData()){
+      res._meals = buildBuilderMeals(res);
+      builderHistoryRecord(uid, key, res.dayLists, mealKeysOf(res._meals));
+    } else {
+      builderHistoryRecord(uid, key, res.dayLists, []);
+    }
   }
   window._lastBuilder = res;
   /* [FIX determinism] the bot-handoff flag is consumed by the build, not
@@ -4570,10 +4921,20 @@ function regenerateFromTrip(tripId){
   if(!tr || !tr.inputs) return;
   const inp = tr.inputs;
   const uid = builderUserId();
+  /* A0: the shown plan's meals are recorded too, so the new plan picks
+     different restaurants (same module history). */
+  const mealKeys = [];
+  (tr.days || []).forEach(function(d){
+    (d.meals || []).forEach(function(mr){
+      const k = mr && mr.restaurant ? mealRestKey(mr.restaurant) : null;
+      if(k && mealKeys.indexOf(k) < 0) mealKeys.push(k);
+    });
+  });
   builderHistoryRecord(uid, builderHistoryKey({ type: inp.type, companions: inp.companions,
     people: inp.people, requestedDays: inp.days, visitor: inp.visitor,
     cuisinePref: inp.cuisinePref, budgetCap: inp.budgetCap, gov: { ar: inp.govAr } }),
-    (tr.days || []).map(function(d){ return (d.stops || []).map(function(s){ return s.placeId; }); }));
+    (tr.days || []).map(function(d){ return (d.stops || []).map(function(s){ return s.placeId; }); }),
+    mealKeys);
   window._regenInputs = inp;
   location.hash = "#/planner";
   setTimeout(function(){
@@ -4660,7 +5021,8 @@ function builderResultHTML(res){
       ? '<div class="muted small">✅ ' + esc(t("bdWithinBudget")) + ' (' + fmt(res.budgetCap) + ' ' + esc(t("egp")) + ')</div>'
       : '<div class="muted small">⚠️ ' + esc(t("bdOverBudget")) + ' (' + fmt(res.budgetCap) + ' ' + esc(t("egp")) + ')</div>')
     : '';
-  const notes = res.notes.map(n=>'<div class="bd-note">ℹ️ ' + esc(t(n)) + '</div>').join("");
+  const notes = res.notes.map(n=>'<div class="bd-note">ℹ️ ' + esc(t(n)) + '</div>').join("")
+    + (res.widened ? '<div class="bd-note">ℹ️ ' + esc(t("bdAdjacentNote")) + '</div>' : "");
   const daysHTML = res.dayLists.map((list, di)=>{
     const day = di + 1;
     const svc = res.dayServices[di] || {};
@@ -4671,7 +5033,7 @@ function builderResultHTML(res){
       const priceTxt = pr == null ? esc(t("bdUnknownPrice")) : (pr === 0 ? esc(t("free")) : fmt(pr) + " " + esc(t("egp")));
       const prev = j > 0 ? getPlace(list[j - 1]) : null;
       const leg = prev ? legInfo(prev, p) : null;
-      return '<div>• <a href="#/place/' + p.id + '">' + esc(placeText(p, "name")) + '</a> — ' + esc(L(p.city)) + ' • ' + esc(L(p.duration) || "") + ' • ' + priceTxt + (leg ? ' • <span class="muted small">' + esc(legLabel(leg)) + '</span>' : "") + gtButtonHTML(p.id, false) + '</div>';
+      return '<div>• <a href="#/place/' + p.id + '">' + esc(placeText(p, "name")) + '</a>' + placeAdjacentChip(p, res.type) + ' — ' + esc(L(p.city)) + ' • ' + esc(L(p.duration) || "") + ' • ' + priceTxt + (leg ? ' • <span class="muted small">' + esc(legLabel(leg)) + '</span>' : "") + gtButtonHTML(p.id, false) + '</div>';
     }).join("");
     const rest = svc.restaurantId ? getService(svc.restaurantId) : null;
     const hotel = svc.hotelId ? getService(svc.hotelId) : null;
@@ -4792,6 +5154,7 @@ function tripSharePayload(tr){
     dayServices: tr.dayServices || null, cuisinePref: tr.cuisinePref || "any",
     seed: tr.seed || "",
     inputs: tr.inputs || null,
+    adjacentIds: tr.adjacentIds || [], widened: !!tr.widened,
     source: tr.source || "planner", v: 1 };
 }
 function tripB64Encode(str){
@@ -4872,6 +5235,7 @@ function importSharedTrip(payload){
     days: payload.days, dayServices: payload.dayServices || null,
     cuisinePref: payload.cuisinePref || "any", seed: payload.seed || "",
     inputs: payload.inputs || null,
+    adjacentIds: payload.adjacentIds || [], widened: !!payload.widened,
     createdAt: Date.now(), sample: false, source: payload.source || "shared", sharedVia: "link", v: 1 };
   trips.push(tr); saveTrips(trips);
   return tr;
@@ -4977,17 +5341,29 @@ function saveOuting(ids, source, meals){
   return tr;
 }
 function saveTodayOuting(){
-  const res = todayGenerate(todayAns);
+  /* A0: save EXACTLY what is on screen (the cached result) — never a
+     fresh generate. The meals served are recorded in the module history
+     so the next outing picks different restaurants. */
+  const res = todayCurrentResult();
   const ids = res.picks.map(v=>v.place.id).concat(res.alt ? [res.alt.place.id] : []);
-  const tr = saveOuting(ids, "today", buildOutingMeals(todayAns, ids[0]));
-  if(tr) fillSavedOutingMeals(tr, todayAns, ids[0]);
+  const tr = saveOuting(ids, "today", buildOutingMeals(todayAns, ids[0], "today"));
+  if(tr){
+    fillSavedOutingMeals(tr, todayAns, ids[0]);
+    const mk = (tr.days[0].meals || []).map(function(m){ return m.restaurant ? mealRestKey(m.restaurant) : null; }).filter(Boolean);
+    varietyRecordMeals(varietyUserId(), todayOutingKey(todayAns), mk);
+  }
   renderToday();
 }
 function saveFriendsOuting(){
-  const res = friendsGenerate(friendsAns);
+  /* A0: save EXACTLY what is on screen (the cached result). */
+  const res = friendsCurrentResult();
   const ids = res.picks.map(v=>v.place.id).concat(res.alt ? [res.alt.place.id] : []);
-  const tr = saveOuting(ids, "friends", buildOutingMeals(friendsAns, ids[0]));
-  if(tr) fillSavedOutingMeals(tr, friendsAns, ids[0]);
+  const tr = saveOuting(ids, "friends", buildOutingMeals(friendsAns, ids[0], "friends"));
+  if(tr){
+    fillSavedOutingMeals(tr, friendsAns, ids[0]);
+    const mk = (tr.days[0].meals || []).map(function(m){ return m.restaurant ? mealRestKey(m.restaurant) : null; }).filter(Boolean);
+    varietyRecordMeals(varietyUserId(), friendsOutingKey(friendsAns), mk);
+  }
   renderFriends();
 }
 /* Save button on a results screen, or a "view in My trips" link when this
@@ -5468,6 +5844,7 @@ function renderTripDay(id, day){
     + '</div>'
     + '<div class="day-kicker">'+t("day").toUpperCase()+' '+pad2(day)+' • '+esc(city).toUpperCase()+'</div>'
     + '<h2 class="day-title">'+esc(dayTitle(tr, day))+'</h2>'
+    + (tr.widened ? '<div class="bd-note">ℹ️ ' + esc(t("bdAdjacentNote")) + '</div>' : '')
     + '<div class="timeline">'
     + d.stops.map((st,i)=>{
         const p = getPlace(st.placeId);
@@ -5478,7 +5855,7 @@ function renderTripDay(id, day){
         const thumb = ph ? '<img class="tl-thumb" src="'+esc(ph.thumb||ph.url)+'" alt="" loading="lazy" onerror="this.remove()">' : '<span class="tl-thumb-fallback">'+(catOf(p.cat)?catOf(p.cat).icon:"📍")+'</span>';
         const desc = placeText(p,"desc");
         return '<div class="tl-item'+(i===nowIdx?" now":"")+'"><div class="tl-time">'+esc(st.time)+'</div>'
-          + '<div class="tl-card" onclick="location.hash=\'#/place/'+p.id+'\'"><div class="tl-text"><h3>'+esc(placeText(p,"name"))+'</h3>'
+          + '<div class="tl-card" onclick="location.hash=\'#/place/'+p.id+'\'"><div class="tl-text"><h3>'+esc(placeText(p,"name"))+(tr.inputs && tr.inputs.type ? placeAdjacentChip(p, tr.inputs.type) : "")+'</h3>'
           + (desc? '<p>'+esc(desc.slice(0,90))+(desc.length>90?"…":"")+'</p>' : "")
           + '<div class="muted small">'+esc(priceLabel(p))+(p.hours? ' • '+esc(L(p.hours)) : "")+'</div>' 
           + (leg? '<div class="tl-leg">▲ '+esc(legLabel(leg))+'</div>' : "")
@@ -5631,6 +6008,16 @@ function botGeneratePlan(a){
   const perDay = cfg.pace[a.group] || cfg.placesPerDay;
   const totalWanted = a.days * perDay;
   const cap = cfg.budgetCaps[a.budget] || cfg.budgetCaps.mid;
+  /* A0: NO fixed top-N sort any more. The score (category weight, city /
+     governorate bonus, rating, featured) is the WEIGHT of a seeded
+     weighted pick from the shared variety module, and the per-user
+     history excludes the places shown in the last N bot plans for these
+     answers. Same answers, new press -> different places. */
+  const uid = varietyUserId();
+  const key = varietyHistoryKey("bot-plan", [
+    a.types.slice().sort().join(","), a.city || "any", a.days, a.group,
+    vis, a.budget || "any"]);
+  const seed = uid + "#bot-plan#" + varietyNextCounter(uid, "bot-plan");
   const scored = places.filter(function(p){ return a.types.indexOf(p.cat)>=0; }).map(function(p){
     let s = 0;
     s += (cfg.weights[p.cat]!=null ? cfg.weights[p.cat] : 10);
@@ -5642,15 +6029,55 @@ function botGeneratePlan(a){
     if(p.featured) s += 1;
     return { p: p, s: s, price: priceOf(p), known: priceKnown(p) };
   });
-  scored.sort(function(x,y){ return y.s - x.s || (avgRating(y.p)||0) - (avgRating(x.p)||0); });
-  const chosen = [];
-  let ticketPP = 0;
-  scored.forEach(function(x){
-    if(chosen.length >= totalWanted) return;
-    if(x.price>0 && ticketPP + x.price > cap && chosen.length >= a.days) return;
-    chosen.push(x); ticketPP += x.price;
-  });
+  if(!scored.length) return null;
+  const poolIds = scored.map(function(x){ return x.p.id; });
+  const weightOf = function(x){ return 1 + Math.max(0, x.s); };
+  /* One weighted draw of totalWanted places, honouring the budget cap
+     the same way the old loop did (an over-budget place is skipped for
+     this draw once at least one place per day is chosen). */
+  function drawFrom(list, rng){
+    const chosen = [];
+    let ticketPP = 0;
+    const remaining = list.slice();
+    while(chosen.length < totalWanted && remaining.length){
+      const skip = function(x){
+        return x.price > 0 && ticketPP + x.price > cap && chosen.length >= a.days;
+      };
+      const pick = varietyWeightedPick(
+        remaining.map(function(x){ return { item: x, weight: weightOf(x) }; }), 1, rng, skip)[0];
+      if(!pick) break;
+      chosen.push(pick);
+      ticketPP += pick.price;
+      remaining.splice(remaining.indexOf(pick), 1);
+    }
+    return { chosen: chosen, ticketPP: ticketPP };
+  }
+  function chosenIds(d){ return d.chosen.map(function(x){ return x.p.id; }); }
+  const rot = varietyExcludeLastN(uid, key, poolIds, totalWanted, []);
+  let avail = scored.filter(function(x){ return rot.exclude.indexOf(x.p.id) < 0; });
+  let exhausted = false, draw = null;
+  if(avail.length >= totalWanted){
+    for(let attempt = 0; attempt < BUILDER_MAX_ATTEMPTS; attempt++){
+      const d = drawFrom(avail, varietyRng(attempt === 0 ? seed : seed + ":a" + attempt));
+      draw = d;
+      if(d.chosen.length && !varietyHasSet(uid, key, chosenIds(d))) break;
+    }
+    if(!draw.chosen.length || varietyHasSet(uid, key, chosenIds(draw))){
+      const excl = varietyLeastRecentExclude(uid, key, poolIds, totalWanted, []);
+      const avail2 = scored.filter(function(x){ return excl.indexOf(x.p.id) < 0; });
+      draw = drawFrom(avail2.length ? avail2 : scored, varietyRng(seed + ":fb"));
+      exhausted = true;
+    }
+  } else {
+    const excl2 = varietyLeastRecentExclude(uid, key, poolIds, totalWanted, []);
+    const avail3 = scored.filter(function(x){ return excl2.indexOf(x.p.id) < 0; });
+    draw = drawFrom(avail3.length ? avail3 : scored, varietyRng(seed + ":fb"));
+    exhausted = true;
+  }
+  const chosen = draw.chosen;
+  let ticketPP = draw.ticketPP;
   if(!chosen.length) return null;
+  varietyRecord(uid, key, chosenIds(draw), []);
   const byCity = {};
   chosen.forEach(function(x){ const c = L(x.p.city); (byCity[c] = byCity[c]||[]).push(x); });
   const cityKeys = Object.keys(byCity).sort(function(c1, c2){
@@ -5684,7 +6111,11 @@ function botGeneratePlan(a){
     days: a.days, group: a.group, types: a.types.slice(), city: a.city, visitor: vis,
     daysPlan: daysPlan, placeIds: chosen.map(function(x){ return x.p.id; }),
     tickets: tickets, transport: transport, total: total, perPerson: Math.round(total / gsize),
-    unknownPrice: chosen.some(function(x){ return !x.known; }), travelers: gsize
+    unknownPrice: chosen.some(function(x){ return !x.known; }), travelers: gsize,
+    seed: seed, exhausted: exhausted,
+    /* A0: the meal history for this bot plan (botGenerate records the
+       meal keys after botPlanMeals runs). */
+    _mealExclude: varietyRecentMeals(uid, key, 3), _historyKey: key
   };
 }
 
@@ -6185,12 +6616,13 @@ function planMenuGo(route){
 function botMsgsEl(){ return document.getElementById("bot-msgs"); }
 function botScroll(){ const m = botMsgsEl(); if(m) m.scrollTop = m.scrollHeight; }
 function botSay(html, who){
-  const m = botMsgsEl(); if(!m) return;
+  const m = botMsgsEl(); if(!m) return null;
   const div = document.createElement("div");
   div.className = "bot-msg" + (who==="user" ? " user" : "");
   div.innerHTML = html;
   m.appendChild(div);
   botScroll();
+  return div;
 }
 function botTypingThen(fn, ms){
   const m = botMsgsEl(); if(!m){ fn(); return; }
@@ -6207,6 +6639,7 @@ function botSetInput(html){
 }
 function botStart(){
   bot.answers = { types: [] }; bot.plan = null; bot.started = true; bot.step = "lang";
+  bot.foodShown = null; bot.foodPlaceId = null; bot.foodErrorEl = null;
   const m = botMsgsEl(); if(m) m.innerHTML = "";
   botSay(esc(botText("botWelcome")));
   botAskMode();
@@ -6274,11 +6707,44 @@ function botAskGroup(){
     + '<button type="button" class="bot-chip" data-bot-act="group" data-bot-val="family">'+esc(botText("botGroupFamily"))+'</button>'
     + '<button type="button" class="bot-chip" data-bot-act="group" data-bot-val="friends">'+esc(botText("botGroupFriends"))+'</button></div>');
 }
+/* Bot plan-mode meals (owner 2026-11-29): the bot plan shows meals with
+   the SAME rules as the planner (buildBuilderMeals): 3 meals/day on
+   multi-day plans (lunch only on a 1-day plan), anchors first/mid/last
+   stop of each day, ONE shared used-set across the whole plan
+   (brand-dedupe: no repeated brand on consecutive meals), cuisine
+   "any" (the bot asks no cuisine). Distances come from the dataset
+   (mealDistText); the approximate-location label comes from
+   directionsBtn via mealDirectionsHTML, exactly as in the planner rows.
+   While the dataset loads, restaurant is null + loading:true and the
+   row shows the loading line (or the honest note after give-up). */
+function botPlanMeals(plan){
+  var data = restaurantsData();
+  var slots = builderMealSlots(plan.days);
+  var used = {};
+  /* A0: same as the planner — the shared variety module seeds `used`
+     with the restaurants this user was served in recent bot plans for
+     these inputs (plan._mealExclude, set by botGeneratePlan), so a new
+     bot plan picks different restaurants. */
+  (plan._mealExclude || []).forEach(function(k){ if(k) used[k] = true; });
+  var out = (plan.daysPlan || []).map(function(day){
+    var ids = (day || []).map(function(x){ return x.p.id; });
+    var anchors = builderDayMealAnchors(ids);
+    return slots.map(function(meal){
+      var pid = anchors[meal] || null;
+      var p = pid ? mealPickVariedUsed(pid, "any", used) : null;
+      var rec = p && p.best ? p.best : null;
+      return { meal: meal, placeId: pid, cuisine: "any",
+        restaurant: rec ? mealRestaurantRec(rec) : null, loading: !data };
+    });
+  });
+  return out;
+}
 function botResultHTML(plan){
   const a = bot.answers;
   const typeNames = a.types.map(function(id){ const c = catOf(id); return c ? L(c.name) : id; }).join("، ");
   let h = '<div class="bot-plan"><h3>✨ '+esc(botText("botPlanTitle"))+'</h3>'
-    + '<p class="muted small">'+a.days+' '+esc(botText("botDays"))+' • '+esc(botText("botGroup"+cap(a.group)))+' • '+esc(typeNames)+'</p>';
+    + '<p class="muted small">'+a.days+' '+esc(botText("botDays"))+' • '+esc(botText("botGroup"+cap(a.group)))+' • '+esc(typeNames)+'</p>'
+    + (plan.exhausted ? varietyNoteHTML() : '');
   plan.daysPlan.forEach(function(day, i){
     const cities = [];
     day.forEach(function(x){ const c = L(x.p.city); if(cities.indexOf(c)<0) cities.push(c); });
@@ -6289,6 +6755,10 @@ function botResultHTML(plan){
       }).join("") + '</ul>';
     } else {
       h += '<div class="muted">🌴 '+esc(botText("botFreeDay"))+'</div>';
+    }
+    var dayMeals = (plan._meals && plan._meals[i]) || [];
+    if(dayMeals.length){
+      h += '<div class="bot-meals">' + dayMeals.map(function(mr){ return mealRowHTML(mr, {}); }).join("") + '</div>';
     }
     h += '</div>';
   });
@@ -6311,7 +6781,21 @@ function botGenerate(){
       return;
     }
     bot.plan = plan;
-    botSay(botResultHTML(plan));
+    plan._meals = botPlanMeals(plan);
+    /* A0: the meals served by this bot plan go into the module history,
+       so the next bot plan picks different restaurants. */
+    if(plan._historyKey) varietyRecordMeals(varietyUserId(), plan._historyKey, mealKeysOf(plan._meals));
+    var planMsgEl = botSay(botResultHTML(plan));
+    /* Meals refresh in place when the dataset lands (or gives up):
+       the plan itself never waits on the load. */
+    if(!restaurantsData() && typeof mealsAfterLoad === "function"){
+      mealsAfterLoad(function(){
+        if(!bot.plan || bot.plan !== plan) return;
+        plan._meals = botPlanMeals(plan);
+        if(plan._historyKey) varietyRecordMeals(varietyUserId(), plan._historyKey, mealKeysOf(plan._meals));
+        if(planMsgEl && planMsgEl.parentNode) planMsgEl.innerHTML = botResultHTML(plan);
+      });
+    }
     botSetInput('<button type="button" class="btn btn-teal btn-block" data-bot-act="add-plan">🧳 '+esc(botText("botAddToPlanner"))+'</button>'
       + '<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart" style="margin-top:6px">↺ '+esc(botText("botStartOver"))+'</button>');
   }, 600);
@@ -6360,14 +6844,16 @@ function botAskFoodPlace(){
       }).join("")
     + '</select><button type="button" class="btn btn-teal btn-block" data-bot-act="food-go">✓ ' + esc(botText("botContinue")) + '</button>');
 }
-/* The bot's food pick for a place: the SAVED TRIP's meal wins. If a
-   saved trip has a settled meal restaurant at this place, the bot
-   suggests THAT restaurant first — the bot and the plan never disagree
-   about where to eat. Otherwise the same mealPickVaried logic the plan
-   uses (best overall with an empty used-set). Returns
-   {restaurant (meal record shape), cuisine, fromTrip}. */
+/* The bot's food pick for a place. Precedence (owner 2026-11-29):
+   (1) a SAVED TRIP's meal at this place — the bot and the plan never
+   disagree about where to eat; (2) the CURRENT plan's meal at this
+   place — the bot plan just built (bot.plan._meals) or the planner
+   build on screen (window._lastBuilder._meals); (3) otherwise the same
+   mealPickVaried logic the plan uses (best overall with an empty
+   used-set). Returns {restaurant (meal record shape), cuisine,
+   fromTrip, fromPlan}. */
 function botFoodPickForPlace(pid){
-  var found = null;
+  var found = null, fromPlan = false;
   try{
     getTrips().forEach(function(tr){
       (tr.days || []).forEach(function(d){
@@ -6377,10 +6863,151 @@ function botFoodPickForPlace(pid){
       });
     });
   }catch(e){}
-  if(found) return { restaurant: found.restaurant, cuisine: found.cuisine || "any", fromTrip: true };
+  if(found) return { restaurant: found.restaurant, cuisine: found.cuisine || "any", fromTrip: true, fromPlan: false };
+  try{
+    var sources = [];
+    if(bot.plan && bot.plan._meals) sources.push(bot.plan._meals);
+    if(window._lastBuilder && window._lastBuilder._meals) sources.push(window._lastBuilder._meals);
+    sources.forEach(function(days){
+      (days || []).forEach(function(day){
+        (day || []).forEach(function(mr){
+          if(!found && mr && mr.placeId === pid && mr.restaurant){ found = mr; fromPlan = true; }
+        });
+      });
+    });
+  }catch(e){}
+  if(found) return { restaurant: found.restaurant, cuisine: found.cuisine || "any", fromTrip: false, fromPlan: fromPlan };
   var pick = mealPickVaried(pid, "any", {});
-  if(!pick.best) return { restaurant: null, cuisine: "any", fromTrip: false };
-  return { restaurant: mealRestaurantRec(pick.best), cuisine: "any", fromTrip: false };
+  if(!pick.best) return { restaurant: null, cuisine: "any", fromTrip: false, fromPlan: false };
+  return { restaurant: mealRestaurantRec(pick.best), cuisine: "any", fromTrip: false, fromPlan: false };
+}
+/* Nearest-first order for the bot food answer: distance ascending,
+   unknown distance last, osmId as the deterministic tie-break. (The
+   planner's meal pick keeps its name-quality tiers; the bot food answer
+   is the "3 nearest restaurants" list, so it is distance-first.) */
+function botFoodSortNearest(list){
+  return (list || []).slice().sort(function(a, b){
+    var da = a.distanceM == null ? 1e9 : a.distanceM, db = b.distanceM == null ? 1e9 : b.distanceM;
+    if(da !== db) return da - db;
+    var oa = String(a.osmId || ""), ob = String(b.osmId || "");
+    return oa < ob ? -1 : oa > ob ? 1 : 0;
+  });
+}
+/* The bot food list for a place: exactly 3 restaurants (or fewer when
+   the place has fewer), nearest first. The saved-trip / current-plan
+   meal is pinned FIRST (marked ★) when one exists; the rest are the
+   nearest not already shown. bot.foodShown tracks every restaurant
+   shown for this place in this conversation, so "show more" returns
+   the NEXT 3 with no repeats. Returns the list HTML (or the honest
+   no-restaurant note). Pure render except for marking the shown set. */
+function botFoodListHTML(pid){
+  var p = getPlace(pid);
+  var plan = botFoodPickForPlace(pid);
+  var pick = mealRestaurants(pid, "any");
+  if(!pick.best) return '<span class="muted small">' + esc(botText("mlBotFoodNone")) + '</span>';
+  var shown = bot.foodShown || {};
+  /* A0: the first batch is always the nearest 3 (same order every time
+     for the same inputs). "Show more" never repeats a restaurant already
+     shown — in this conversation OR in an earlier one for this place
+     (the shared variety module's history). */
+  var firstBatch = Object.keys(shown).length === 0;
+  var excludeKeys = {};
+  Object.keys(shown).forEach(function(k){ excludeKeys[k] = true; });
+  if(!firstBatch){
+    try{
+      varietyShownMeals(varietyUserId(), varietyHistoryKey("bot-food", [pid]))
+        .forEach(function(k){ excludeKeys[k] = true; });
+    }catch(e){}
+  }
+  var sorted = botFoodSortNearest(pick.list);
+  var top = null;
+  if(plan.restaurant && (plan.fromTrip || plan.fromPlan) && !excludeKeys[mealRestKey(plan.restaurant)]) top = plan.restaurant;
+  var rest = sorted.filter(function(r){
+    return !excludeKeys[mealRestKey(r)] && (!top || mealRestKey(r) !== mealRestKey(top));
+  });
+  var three = (top ? [top] : []).concat(rest.slice(0, top ? 2 : 3).map(mealRestaurantRec));
+  if(!three.length) return '<span class="muted small">' + esc(botText("mlFoodNoMore")) + '</span>';
+  three.forEach(function(r){ shown[mealRestKey(r)] = true; });
+  bot.foodShown = shown;
+  /* Record this batch in the module history (meal keys, keyed by place),
+     so a later conversation's "show more" never repeats it either. */
+  try{
+    varietyRecord(varietyUserId(), varietyHistoryKey("bot-food", [pid]), [],
+      three.map(function(r){ return mealRestKey(r); }).filter(Boolean));
+  }catch(e){}
+  var h = '<div class="bot-food"><b>🍽️ ' + esc(botText("mlBotFoodTop")) + '</b><ul>'
+    + three.map(function(r, i){
+        var note = "";
+        if(i === 0 && plan.fromTrip) note = ' <span class="muted small">★ ' + esc(t("mlBotFoodPlan")) + '</span>';
+        else if(i === 0 && plan.fromPlan) note = ' <span class="muted small">★ ' + esc(t("mlBotFoodPlanCur")) + '</span>';
+        return '<li><b>' + esc(mealRestName(r)) + '</b> — ' + esc(mealCuisineText(r))
+          + (r.distanceM != null ? ' • ' + esc(mealDistText(r)) : '')
+          + ' ' + mealDirectionsHTML(r, p) + note + '</li>';
+      }).join("") + '</ul></div>';
+  return h;
+}
+/* How many restaurants at this place are still unshown (for the
+   "show more" button). 0 when the data is not loaded yet. A0: counts
+   against the union of this conversation's shown set and the module
+   history for this place. */
+function botFoodRemaining(pid){
+  if(!restaurantsData()) return 0;
+  var shown = bot.foodShown || {};
+  var pick = mealRestaurants(pid, "any");
+  var n = 0;
+  var extra = {};
+  try{
+    varietyShownMeals(varietyUserId(), varietyHistoryKey("bot-food", [pid]))
+      .forEach(function(k){ extra[k] = true; });
+  }catch(e){}
+  (pick.list || []).forEach(function(r){
+    var k = mealRestKey(r);
+    if(!shown[k] && !extra[k]) n++;
+  });
+  return n;
+}
+function botSetFoodInput(pid){
+  var h = '';
+  if(botFoodRemaining(pid) > 0)
+    h += '<button type="button" class="btn btn-teal btn-block" data-bot-act="food-more">➕ ' + esc(botText("mlFoodMore")) + '</button>';
+  h += '<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart" style="margin-top:6px">↺ ' + esc(botText("botStartOver")) + '</button>';
+  botSetInput(h);
+}
+/* Render the bot food answer for a place. If the dataset is not loaded
+   yet, this LOADS it (mealsEnsure -> loadUpdate2Data, the same loader
+   the planner uses) and REPLACES the loading line with the answer when
+   it lands — the old code showed "جارٍ تحميل المطاعم…" and returned
+   forever (owner bug 2026-11-29). If the load gives up (8s, the Preview
+   1 honest give-up), the message becomes a clear error + a retry
+   button; a late arrival still replaces the error with the answer.
+   replaceEl: when retrying, the error message itself is replaced. */
+function botFoodRender(pid, replaceEl){
+  var p = getPlace(pid);
+  if(!p){ botSay(esc(botText("mlBotFoodNone"))); return; }
+  if(restaurantsData()){
+    var h = botFoodListHTML(pid);
+    if(replaceEl && replaceEl.parentNode) replaceEl.innerHTML = h;
+    else botSay(h);
+    botSetFoodInput(pid);
+    return;
+  }
+  var el = replaceEl || botSay('<span class="muted small">⏳ ' + esc(t("mlLoading")) + '</span>');
+  if(replaceEl && replaceEl.parentNode)
+    el.innerHTML = '<span class="muted small">⏳ ' + esc(t("mlLoading")) + '</span>';
+  var settled = false;
+  mealsAfterLoad(function(){
+    if(restaurantsData()){
+      if(settled) return; settled = true;
+      if(el && el.parentNode) el.innerHTML = botFoodListHTML(pid);
+      botSetFoodInput(pid);
+    } else if(_mealsGaveUp){
+      /* Don't settle: a late arrival can still replace the error. */
+      if(el && el.parentNode) el.innerHTML = '<span class="muted small">⚠️ ' + esc(t("mlLoadFailed")) + '</span>';
+      bot.foodErrorEl = el; bot.foodPlaceId = pid;
+      botSetInput('<button type="button" class="btn btn-teal btn-block" data-bot-act="food-retry">↻ ' + esc(t("mlRetry")) + '</button>'
+        + '<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart" style="margin-top:6px">↺ ' + esc(botText("botStartOver")) + '</button>');
+    }
+  });
 }
 function botFoodGo(){
   var selEl = document.getElementById("bot-food-place");
@@ -6389,25 +7016,10 @@ function botFoodGo(){
   if(!p){ botSay(esc(botText("mlBotFoodNone"))); return; }
   botSay(esc(placeText(p, "name")), "user");
   botSetInput("");
-  botTypingThen(function(){
-    var pick = mealRestaurants(pid, "any");
-    if(!pick.loaded){ botSay(esc(t("mlLoading"))); return; }
-    if(!pick.best){ botSay(esc(botText("mlBotFoodNone"))); return; }
-    var plan = botFoodPickForPlace(pid);
-    var top = plan.restaurant || mealRestaurantRec(pick.best);
-    var rest = pick.list.filter(function(r){ return mealRestKey(r) !== mealRestKey(top); });
-    var top3 = [top].concat(rest.slice(0, 2).map(mealRestaurantRec));
-    var h = '<div class="bot-food"><b>🍽️ ' + esc(botText("mlBotFoodTop")) + '</b><ul>'
-      + top3.map(function(r, i){
-          return '<li><b>' + esc(mealRestName(r)) + '</b> — ' + esc(mealCuisineText(r))
-            + (r.distanceM != null ? ' • ' + esc(mealDistText(r)) : '')
-            + ' ' + mealDirectionsHTML(r, p)
-            + (i === 0 && plan.fromTrip ? ' <span class="muted small">★ ' + esc(t("mlBotFoodPlan")) + '</span>' : '')
-            + '</li>';
-        }).join("") + '</ul></div>';
-    botSay(h);
-    botSetInput('<button type="button" class="btn btn-ghost btn-block" data-bot-act="restart">↺ ' + esc(botText("botStartOver")) + '</button>');
-  }, 300);
+  bot.foodPlaceId = pid;
+  bot.foodShown = {};
+  bot.foodErrorEl = null;
+  botTypingThen(function(){ botFoodRender(pid); }, 300);
 }
 
 function botPanelClick(e){
@@ -6517,6 +7129,18 @@ function botPanelClick(e){
     botTypingThen(botAskFoodPlace, 300);
   }
   else if(act==="food-go"){ botFoodGo(); }
+  else if(act==="food-more"){
+    /* A2/A0: show the NEXT 3 restaurants for this place, without
+       repeats (botFoodListHTML excludes the shown set). */
+    var _fpid = bot.foodPlaceId || "";
+    if(_fpid) botFoodRender(_fpid);
+  }
+  else if(act==="food-retry"){
+    /* A2/A0: retry the failed load, replacing the error message. */
+    var _rpid = bot.foodPlaceId || "";
+    var _errEl = bot.foodErrorEl;
+    if(_rpid){ bot.foodErrorEl = null; botFoodRender(_rpid, _errEl); }
+  }
   else if(act==="add-plan"){ botAddToPlanner(); }
   else if(act==="restart"){ botStart(); }
 }
@@ -6858,7 +7482,6 @@ window.MG_gatePass = gateSubmitPasscode;
 window.MG_gateCode = gateSubmitCode;
 window.MG_authSubmit = authPreviewSubmit;
 window.MG_authGoogle = authPreviewGoogle;
-window.MG_authRegister = authPreviewRegister;
 window.MG_authTestUser = authPreviewTestUser;
 window.MG_lockRetry = lockRetry; /* [FIX lock-gate] splash retry button */
 window.MG_t = k => t(k);
@@ -6885,7 +7508,7 @@ return {
   /* Automatic trip builder seams (pure/sync except the map one). */
   _buildTrip: buildTrip, _tripFromBuilder: tripFromBuilder, _builderGovs: todayGovList,
   _mealsForPlace: mealsForPlace, _mealRestaurants: mealRestaurants, _setMealCuisine: setMealCuisine,
-  _mealPickVaried: mealPickVaried, _mealPickVariedUsed: mealPickVariedUsed, _mealNameTier: mealNameTier, _mealRestKey: mealRestKey, _mealBrandKey: mealBrandKey,
+  _mealPickVaried: mealPickVaried, _mealPickVariedUsed: mealPickVariedUsed, _mealNameTier: mealNameTier, _mealRestKey: mealRestKey, _mealBrandKey: mealBrandKey, _mealKeysOf: mealKeysOf,
   _mealDefaultsFor: mealDefaultsFor, _buildOutingMeals: buildOutingMeals, _buildBuilderMeals: buildBuilderMeals,
   _dayMealsFor: dayMealsFor, _mealsEnsure: mealsEnsure, _mealsAfterLoad: mealsAfterLoad,
   _mealsRefreshCurrent: mealsRefreshCurrent, _setMealsLoadTimeout: setMealsLoadTimeout, _refreshDayMeals: refreshDayMeals,
@@ -6895,7 +7518,25 @@ return {
   _builderHash: builderHash, _builderDataVersion: builderDataVersion,
   _builderUserId: builderUserId, _builderNextCounter: builderNextCounter,
   _builderHistoryKey: builderHistoryKey, _builderHistoryHas: builderHistoryHas,
+  _builderHistoryHasSet: builderHistoryHasSet,
   _builderHistoryRecord: builderHistoryRecord, _builderLastShownRank: builderLastShownRank,
+  /* A0 shared variety module (one distribution for every generator). */
+  _varietyUserId: varietyUserId, _varietyHistoryKey: varietyHistoryKey,
+  _varietyHas: varietyHas, _varietyHasSet: varietyHasSet,
+  _varietyRecord: varietyRecord, _varietyRecordMeals: varietyRecordMeals,
+  _varietyLastShownRank: varietyLastShownRank,
+  _varietyRecentPlaces: varietyRecentPlaces, _varietyRecentMeals: varietyRecentMeals,
+  _varietyShownMeals: varietyShownMeals,
+  _varietyExcludeLastN: varietyExcludeLastN,
+  _varietyLeastRecentExclude: varietyLeastRecentExclude,
+  _varietyRng: varietyRng, _varietyWeightedPick: varietyWeightedPick,
+  _varietyNextCounter: varietyNextCounter, _varietyWidenCats: varietyWidenCats,
+  _varietyNoteHTML: varietyNoteHTML, _placeAdjacentChip: placeAdjacentChip,
+  _todayCurrentResult: todayCurrentResult, _friendsCurrentResult: friendsCurrentResult,
+  _todayOutingKey: todayOutingKey, _friendsOutingKey: friendsOutingKey,
+  _botPlanMeals: botPlanMeals, _botResultHTML: botResultHTML, _botGenerateUI: botGenerate,
+  _botFoodListHTML: botFoodListHTML, _botFoodRender: botFoodRender,
+  _botFoodRemaining: botFoodRemaining,
   _builderFallbackExclude: builderFallbackExclude, _builderRotationExclude: builderRotationExclude,
   _builderRecentPlaces: builderRecentPlaces, _builderState: builderState,
   _builderClearState: builderClearState,

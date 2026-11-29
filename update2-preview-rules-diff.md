@@ -18,20 +18,20 @@ on the server; these rules are the enforcement.
 
 ---
 
-## Change 1 — `isSignedIn()` requires a REAL provider (anonymous-auth fix)
+## Change 1 — NEW MasrGuide-only helper `isMgRealSignedIn()` (anonymous-auth fix, SCOPED)
 
-**File line 31** (current):
-```js
-    function isSignedIn() {
-      return request.auth != null;
-    }
-```
+**The shared `isSignedIn()` is UNCHANGED** (file line 31 stays
+`return request.auth != null;`). Instead, a NEW MasrGuide-only helper
+is added in the MasrGuide section (right after the section header,
+before `isMgOwner()`):
 
-**Proposed:**
+**Proposed (new helper):**
 ```js
-    function isSignedIn() {
-      // Real sign-in only: email/password or Google. An anonymous session
-      // (sign_in_provider 'anonymous') is NOT a signed-in user for any gate.
+    // Real sign-in ONLY for MasrGuide: email/password or Google. An
+    // anonymous session (sign_in_provider 'anonymous') is NOT a signed-in
+    // user for any MasrGuide gate. The shared isSignedIn() is UNCHANGED
+    // (the ERP keeps it) — this helper is MasrGuide-only.
+    function isMgRealSignedIn() {
       return request.auth != null
         && request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
     }
@@ -39,20 +39,32 @@ on the server; these rules are the enforcement.
 
 Why: today `request.auth != null` is true for an anonymous user, so an
 anonymous session passes every gate that calls `isSignedIn()` — including
-the whole-site gate. After this change an anonymous user passes NOTHING.
+the whole-site gate. Every MasrGuide call site (see below) now uses
+`isMgRealSignedIn()` instead, so an anonymous user passes NOTHING in
+MasrGuide.
 
-**Blast radius — read this:** `isSignedIn()` is shared by the whole
-merged rules file (ERP + MasrGuide). This change affects the ERP too.
-The ERP is a business app (authenticated users only, no anonymous flow
-is documented in its rules header), so it should be unaffected — but it
-MUST be regression-tested after publishing (sign in to the ERP as the
-owner and as an employee; see the publish plan, section 5). If the ERP
-ever needs an anonymous flow, this change must be scoped to the
-MasrGuide helpers instead of `isSignedIn()`.
+**Scoping — every MasrGuide call site switches (27 sites):**
+`isSignedIn()` is replaced by `isMgRealSignedIn()` at ALL 27 code call
+sites in the MasrGuide section (file lines 756+): the helpers
+`isMgOwner()`, `isAllowlisted()`, `isStaffWith()`, `isDeviceBlocked()`,
+`hasValidSession()`, and the match rules for `mg_admins`, `mg_invites`,
+`mg_subscriptions`, `mg_trips`, `mg_users`, `mg_audit`, `mg_devices`,
+`mg_access_sessions`, `mg_code_uses` (plus `isAccountBlocked()` /
+`mayReadContent()` in Change 2). The public-by-design rules with NO
+sign-in check (`mg_settings` read, `mg_access_codes` get, `mg_invites`
+get, `mg_ratings` / `mg_bookings` / `mg_ad_stats` create) are unchanged.
 
----
+**ERP position — read this:** the ERP is NOT affected by this diff.
+`isSignedIn()` and every ERP collection rule (file lines 1–755) are
+byte-identical to the deployed rules — verified by diff (the ERP
+section of the proposed file is identical to the deployed file). NO
+ERP regression test is needed for THIS diff, so the publish plan's
+ERP test step (section 5) does not apply to it. (If the shared
+`isSignedIn()` is ever changed in a future diff, an ERP regression
+test becomes REQUIRED before publishing — sign in to the ERP as the
+owner and as an employee.)
 
-## Change 2 — `mayReadContent()` gains `isSignedIn()` + `isAccountBlocked()`
+## Change 2 — `mayReadContent()` gains `isMgRealSignedIn()` + `isAccountBlocked()`
 
 **File lines 795–813** (current). `isDeviceBlocked()` (795), `accessMode()`
 (800) and `hasValidSession()` (804) are UNCHANGED. `mayReadContent()`
@@ -74,12 +86,12 @@ MasrGuide helpers instead of `isSignedIn()`.
       return get(/databases/$(database)/documents/mg_users/$(request.auth.uid));
     }
     function isAccountBlocked() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && exists(/databases/$(database)/documents/mg_users/$(request.auth.uid))
         && (userDoc().data.blocked == true || userDoc().data.status == 'blocked');
     }
     function mayReadContent() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && !isAccountBlocked()
         && !isDeviceBlocked()
         && (accessMode() == 'public' || accessMode() == null || hasValidSession());
@@ -88,7 +100,7 @@ MasrGuide helpers instead of `isSignedIn()`.
 
 Why: today `mayReadContent()` does not require a signed-in user at all —
 when the access mode is `public` (the default) anyone can read content.
-Adding `isSignedIn()` makes the WHOLE site require sign-in (the Update 2
+Adding `isMgRealSignedIn()` makes the WHOLE site require sign-in (the Update 2
 gate). Adding `!isAccountBlocked()` makes a blocked account unable to
 read anything, even if it is signed in. The owner and staff keep their
 existing bypasses (`mg_places` read is `mayReadContent() || isMgOwner()
@@ -114,13 +126,13 @@ existing bypasses (`mg_places` read is `mayReadContent() || isMgOwner()
 ```js
     match /mg_trips/{tripId} {
       allow read: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.userId)
-        || (isSignedIn() && request.auth.uid in resource.data.get('coCreatorUids', []))
-        || (isSignedIn() && request.auth.uid in resource.data.get('sharedWith', []));
-      allow create: if isSignedIn()
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.userId)
+        || (isMgRealSignedIn() && request.auth.uid in resource.data.get('coCreatorUids', []))
+        || (isMgRealSignedIn() && request.auth.uid in resource.data.get('sharedWith', []));
+      allow create: if isMgRealSignedIn()
         && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.userId);
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.userId);
     }
 ```
 
@@ -162,9 +174,9 @@ owner-only.
 ```js
     match /mg_users/{uid} {
       allow get: if isMgOwner() || isStaffWith('users', 'view')
-        || (isSignedIn() && request.auth.uid == uid);
+        || (isMgRealSignedIn() && request.auth.uid == uid);
       allow list: if isMgOwner() || isStaffWith('users', 'view');
-      allow create: if isSignedIn() && request.auth.uid == uid
+      allow create: if isMgRealSignedIn() && request.auth.uid == uid
         && (!('role' in request.resource.data)
             || request.resource.data.role == 'user')
         && (!('status' in request.resource.data)
@@ -172,7 +184,7 @@ owner-only.
         && (!('blocked' in request.resource.data)
             || request.resource.data.blocked == false);
       allow update: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == uid
+        || (isMgRealSignedIn() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt', 'name', 'email']))
         || (isStaffWith('users', 'edit')
             && (!('role' in resource.data) || resource.data.role == 'user')
@@ -210,6 +222,7 @@ Authentication → Sign-in method):
 
 ## Unchanged (cited so the owner can verify nothing else moved)
 
+- `isSignedIn()` (line 31): UNCHANGED — `return request.auth != null;` (the ERP keeps it); the provider check lives in the new MasrGuide-only `isMgRealSignedIn()` (Change 1).
 - `mg_settings` read (lines 898–899): `allow read: if true;` — the
   sign-in screen needs the access mode. No change.
 - `mg_access_codes` get (lines 1034–1035): `allow get: if true;` — the

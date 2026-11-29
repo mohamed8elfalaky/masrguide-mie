@@ -29,10 +29,7 @@ service cloud.firestore {
 
     // ------------------------- Helpers ------------------------------------
     function isSignedIn() {
-      // Real sign-in only: email/password or Google. An anonymous session
-      // (sign_in_provider 'anonymous') is NOT a signed-in user for any gate.
-      return request.auth != null
-        && request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
+      return request.auth != null;
     }
 
     // Org id from the custom claim (preferred) — set at login.
@@ -757,9 +754,17 @@ service cloud.firestore {
 // ===========================================================================
 
     // ------------------------- MasrGuide ----------------------------------
+    // Real sign-in ONLY for MasrGuide: email/password or Google. An
+    // anonymous session (sign_in_provider 'anonymous') is NOT a signed-in
+    // user for any MasrGuide gate. The shared isSignedIn() is UNCHANGED
+    // (the ERP keeps it) — this helper is MasrGuide-only.
+    function isMgRealSignedIn() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider in ['password', 'google.com'];
+    }
     // Owner allowlist (root of trust).
     function isMgOwner() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && request.auth.uid == 'rKUGHi6NZpRoKDBTPqeZamu8uWF2'
         && request.auth.token.email == 'mo.elfalaky7@gmail.com'
         && request.auth.token.email_verified == true;
@@ -772,7 +777,7 @@ service cloud.firestore {
     // Any allowlisted account: owner, or a staff doc with matching email,
     // verified email, not revoked.
     function isAllowlisted() {
-      return isMgOwner() || (isSignedIn()
+      return isMgOwner() || (isMgRealSignedIn()
         && request.auth.token.email_verified == true
         && staffDoc().data.email == request.auth.token.email
         && staffDoc().data.revoked != true);
@@ -780,7 +785,7 @@ service cloud.firestore {
     // Granular staff permission: role staff, not revoked, email matches,
     // and permissions[module][action] == true.
     function isStaffWith(module, action) {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && request.auth.token.email_verified == true
         && staffDoc().data.role == 'staff'
         && staffDoc().data.email == request.auth.token.email
@@ -796,7 +801,7 @@ service cloud.firestore {
 
     // ---- Device block + access mode (public-content gate) ----
     function isDeviceBlocked() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && exists(/databases/$(database)/documents/mg_devices/$(request.auth.uid))
         && get(/databases/$(database)/documents/mg_devices/$(request.auth.uid)).data.blocked == true;
     }
@@ -805,7 +810,7 @@ service cloud.firestore {
         ? get(/databases/$(database)/documents/mg_settings/access).data.mode : 'public';
     }
     function hasValidSession() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && exists(/databases/$(database)/documents/mg_access_sessions/$(request.auth.uid))
         && get(/databases/$(database)/documents/mg_access_sessions/$(request.auth.uid)).data.revoked != true
         && get(/databases/$(database)/documents/mg_access_sessions/$(request.auth.uid)).data.expiresAt > request.time.toMillis();
@@ -818,12 +823,12 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/mg_users/$(request.auth.uid));
     }
     function isAccountBlocked() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && exists(/databases/$(database)/documents/mg_users/$(request.auth.uid))
         && (userDoc().data.blocked == true || userDoc().data.status == 'blocked');
     }
     function mayReadContent() {
-      return isSignedIn()
+      return isMgRealSignedIn()
         && !isAccountBlocked()
         && !isDeviceBlocked()
         && (accessMode() == 'public' || accessMode() == null || hasValidSession());
@@ -839,10 +844,10 @@ service cloud.firestore {
     // valid invite (see mg_invites). The owner doc can never be updated or
     // deleted, and its role can never change.
     match /mg_admins/{uid} {
-      allow get: if isMgOwner() || (isSignedIn() && request.auth.uid == uid);
+      allow get: if isMgOwner() || (isMgRealSignedIn() && request.auth.uid == uid);
       allow list: if isMgOwner();
       allow create: if isMgOwner()
-        || (isSignedIn() && request.auth.token.email_verified == true
+        || (isMgRealSignedIn() && request.auth.token.email_verified == true
             && request.auth.uid == uid
             && request.resource.data.email == request.auth.token.email
             && request.resource.data.role == 'staff'
@@ -869,7 +874,7 @@ service cloud.firestore {
       allow list: if isMgOwner();
       allow create: if isMgOwner();
       allow update: if isMgOwner()
-        || (isSignedIn() && request.auth.token.email_verified == true
+        || (isMgRealSignedIn() && request.auth.token.email_verified == true
             && resource.data.email == request.auth.token.email
             && resource.data.used == false
             && request.resource.data.diff(resource.data).changedKeys().hasOnly(['used', 'usedBy'])
@@ -950,7 +955,7 @@ service cloud.firestore {
     }
     match /mg_subscriptions/{subId} {
       allow read: if isMgOwner() || isStaffWith('reports', 'view')
-        || (isSignedIn() && request.auth.uid == resource.data.userId);
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.userId);
       allow create, update, delete: if isMgOwner();
     }
 
@@ -979,22 +984,22 @@ service cloud.firestore {
     // Saved trips of signed-in users (anonymous users keep trips locally).
     match /mg_trips/{tripId} {
       allow read: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.userId)
-        || (isSignedIn() && request.auth.uid in resource.data.get('coCreatorUids', []))
-        || (isSignedIn() && request.auth.uid in resource.data.get('sharedWith', []));
-      allow create: if isSignedIn()
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.userId)
+        || (isMgRealSignedIn() && request.auth.uid in resource.data.get('coCreatorUids', []))
+        || (isMgRealSignedIn() && request.auth.uid in resource.data.get('sharedWith', []));
+      allow create: if isMgRealSignedIn()
         && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.userId);
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.userId);
     }
 
     // App users (public accounts): self-read/create (role 'user' only);
     // staff with users.* manage PUBLIC users only; owner manages.
     match /mg_users/{uid} {
       allow get: if isMgOwner() || isStaffWith('users', 'view')
-        || (isSignedIn() && request.auth.uid == uid);
+        || (isMgRealSignedIn() && request.auth.uid == uid);
       allow list: if isMgOwner() || isStaffWith('users', 'view');
-      allow create: if isSignedIn() && request.auth.uid == uid
+      allow create: if isMgRealSignedIn() && request.auth.uid == uid
         && (!('role' in request.resource.data)
             || request.resource.data.role == 'user')
         && (!('status' in request.resource.data)
@@ -1002,7 +1007,7 @@ service cloud.firestore {
         && (!('blocked' in request.resource.data)
             || request.resource.data.blocked == false);
       allow update: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == uid
+        || (isMgRealSignedIn() && request.auth.uid == uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt', 'name', 'email']))
         || (isStaffWith('users', 'edit')
             && (!('role' in resource.data) || resource.data.role == 'user')
@@ -1024,7 +1029,7 @@ service cloud.firestore {
     // their own entries; the owner reads all. NOBODY updates or deletes.
     match /mg_audit/{logId} {
       allow read: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.by);
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.by);
       allow create: if isAllowlisted()
         && request.resource.data.by == request.auth.uid;
       allow update, delete: if false;
@@ -1038,16 +1043,16 @@ service cloud.firestore {
     // allowed so it can check its own blocked state.
     match /mg_devices/{deviceId} {
       allow get: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == deviceId);
+        || (isMgRealSignedIn() && request.auth.uid == deviceId);
       allow list: if isMgOwner();
       allow create: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == deviceId
+        || (isMgRealSignedIn() && request.auth.uid == deviceId
             && request.resource.data.deviceId == deviceId
             && request.resource.data.blocked == false
             && !('blockedAt' in request.resource.data)
             && !('blockedBy' in request.resource.data));
       allow update: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == deviceId
+        || (isMgRealSignedIn() && request.auth.uid == deviceId
             && request.resource.data.blocked == resource.data.blocked
             && request.resource.data.diff(resource.data).changedKeys()
                .hasOnly(['lastSeen', 'ua', 'deviceType', 'browser', 'os', 'tz', 'lang', 'ipCity', 'ipCountry']));
@@ -1070,8 +1075,8 @@ service cloud.firestore {
     // delete any session.
     match /mg_access_sessions/{sessionId} {
       allow read: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == resource.data.deviceId);
-      allow create: if isSignedIn() && request.auth.uid == sessionId
+        || (isMgRealSignedIn() && request.auth.uid == resource.data.deviceId);
+      allow create: if isMgRealSignedIn() && request.auth.uid == sessionId
         && request.resource.data.deviceId == request.auth.uid
         && request.resource.data.mode in ['passcode', 'code']
         && request.resource.data.expiresAt is int
@@ -1085,7 +1090,7 @@ service cloud.firestore {
                     || exists(/databases/$(database)/documents/mg_code_uses/$(request.resource.data.codeHash))
                     || exists(/databases/$(database)/documents/mg_code_uses/$(request.resource.data.codeHash + '_' + request.auth.uid)))));
       allow update: if isMgOwner()
-        || (isSignedIn() && request.auth.uid == sessionId
+        || (isMgRealSignedIn() && request.auth.uid == sessionId
             && request.resource.data.deviceId == resource.data.deviceId
             && request.resource.data.revoked == resource.data.revoked
             && request.resource.data.mode == resource.data.mode);
@@ -1098,7 +1103,7 @@ service cloud.firestore {
     // marker proves the code was consumed by this device. No updates.
     match /mg_code_uses/{useId} {
       allow read: if isMgOwner();
-      allow create: if isSignedIn()
+      allow create: if isMgRealSignedIn()
         && request.resource.data.codeHash is string
         && request.resource.data.deviceId == request.auth.uid
         && (useId == request.resource.data.codeHash
@@ -1165,7 +1170,7 @@ service cloud.firestore {
 // right AFTER the mg_page_versions block (the end of the MasrGuide
 // block, before the "// Default deny" catch-all).
 // It reuses the helpers from firestore-mg-rules-final.txt: isMgOwner(),
-// isStaffWith(), staffDoc(), isAllowlisted(), isSignedIn().
+// isStaffWith(), staffDoc(), isAllowlisted(), isSignedIn(), isMgRealSignedIn().
 // The admin must also add 'requests' to PERM_MODULES so the owner can
 // grant requests.view/edit/delete to staff (see admin-booking patch).
 //
