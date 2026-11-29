@@ -1,0 +1,3917 @@
+{
+ "generated": "2026-11-29T15:19:58.031Z",
+ "model": "v2d",
+ "claim_labels": "V = measured on held-out with numbers in this file; M = unmeasured/guess (flagged in LOG.md)",
+ "method": "Canonical harness ~/workspace/mie-training/eval/harness.js; fresh engine state per row; E.extract(text) -> E.classify(masked); p<0.35 -> other (gated). Raw = argmax rawIntent vs gold, computed from the same harness rows. Baseline = prototype n-model (11 chunks). v1 = training/model-v1.json. v2a = training/model-v2a.json (78,450 rows, handW=1). v2d = training/model-v2.json. No training on held-out; ~/workspace/mie-training untouched.",
+ "training": {
+  "model": "v2d",
+  "hyperparameters": {
+   "lr": 4,
+   "l2": 1e-05,
+   "epochs": 100,
+   "batch": 256,
+   "seed": 7,
+   "handW": 20,
+   "genN": null
+  },
+  "training_set": {
+   "file": "training-data-v2d/train-v2d.csv",
+   "rows": 128508,
+   "sha256": "251316f9ed514e9c346026cad2ac4e8f8e4c01f1bcae2e1c12afb9a61c74b2c0",
+   "by_source": {
+    "dialect_530k": 100000,
+    "synthetic_validation": 1715,
+    "synthetic_train": 10498,
+    "big271k_other": 15000,
+    "grammar": 900,
+    "paraphrase55": 218,
+    "hand": 122,
+    "hand55": 55
+   },
+   "by_intent": {
+    "compare": 8557,
+    "discover": 8824,
+    "get_there": 7734,
+    "activities": 14373,
+    "nearby_help": 6967,
+    "booking": 4380,
+    "place_info": 9386,
+    "plan_trip": 9536,
+    "greet_help": 5840,
+    "weather": 9374,
+    "other": 17719,
+    "budget": 8653,
+    "edit_plan": 12673,
+    "food": 4492
+   }
+  },
+  "training_time": {
+   "featurisation_seconds": 477.1,
+   "fit_seconds": 376.899,
+   "total_seconds": 853.999,
+   "train_subsample_sanity": {
+    "n": 2000,
+    "acc": 0.9985,
+    "meanPT": 0.955774560335073,
+    "lowConf": 1
+   }
+  },
+  "serialized": {
+   "bytes": 2278918,
+   "nnz": 172197
+  },
+  "train_script": "train_intent_v2.js",
+  "train_script_sha256": "5e1f24fa7eebd9180f4b4ab2da5441ed762ca2b915a5ec86e91bd19dfef10638",
+  "data_builder": "build-v2d.js",
+  "data_manifest": "training-data-v2d/MANIFEST.json",
+  "dialect_corpus_source": {
+   "rows": 530712,
+   "train_csv_gz_sha256": "4d2eb327835936ee4b2533d6522f8bd54d90bf0ffd806157efc088d1921113c9",
+   "sample": "v2 60k sample reused verbatim + 40k stratified top-up = 100,000 (see MANIFEST.json)"
+  },
+  "leakage": {
+   "heldout_norms_checked_against": 12924,
+   "dropped_heldout_collision_by_source": {
+    "hand": 3,
+    "synthetic_train": 127,
+    "synthetic_validation": 22,
+    "dialect_530k": 4
+   },
+   "dropped_norm_duplicate_same_intent_by_source": {
+    "synthetic_train": 175,
+    "synthetic_validation": 63,
+    "big271k_other": 1534,
+    "paraphrase55": 50
+   },
+   "dropped_norm_conflict_diff_intent_by_source": {},
+   "final_leakage_recheck_collisions": 0,
+   "note_32row_test_set": "NOT sent yet; not checked; DO NOT train on it.",
+   "owner41_held_out": true
+  },
+  "composition": {
+   "total_rows": 128508,
+   "by_source": {
+    "dialect_530k": 100000,
+    "synthetic_validation": 1715,
+    "synthetic_train": 10498,
+    "big271k_other": 15000,
+    "grammar": 900,
+    "paraphrase55": 218,
+    "hand": 122,
+    "hand55": 55
+   },
+   "by_intent": {
+    "compare": 8557,
+    "discover": 8824,
+    "get_there": 7734,
+    "activities": 14373,
+    "nearby_help": 6967,
+    "booking": 4380,
+    "place_info": 9386,
+    "plan_trip": 9536,
+    "greet_help": 5840,
+    "weather": 9374,
+    "other": 17719,
+    "budget": 8653,
+    "edit_plan": 12673,
+    "food": 4492
+   },
+   "by_dialect": {
+    "iraqi": 12435,
+    "egyptian": 12571,
+    "gulf": 12471,
+    "sudanese": 10400,
+    "maghreb": 11928,
+    "franco": 16556,
+    "mixed_en": 13476,
+    "levant": 10436
+   },
+   "dialect_sample_by_dialect": {
+    "egyptian": 12436,
+    "gulf": 12436,
+    "levant": 10401,
+    "maghreb": 11928,
+    "sudanese": 10400,
+    "iraqi": 12435,
+    "franco": 16508,
+    "mixed_en": 13456
+   },
+   "hand55": {
+    "rows_in_brief": 55,
+    "kept": 55,
+    "by_intent": {
+     "plan_trip": 29,
+     "discover": 11,
+     "food": 5,
+     "get_there": 3,
+     "budget": 4,
+     "edit_plan": 3
+    },
+    "by_dialect_tag": {
+     "eg": 24,
+     "typo": 3,
+     "lev": 7,
+     "gulf": 7,
+     "franco": 10,
+     "mix": 4
+    },
+    "by_dialect_mapped": {
+     "egyptian": 27,
+     "levant": 7,
+     "gulf": 7,
+     "franco": 10,
+     "mixed_en": 4
+    },
+    "dialect_tag_map": {
+     "eg": "egyptian",
+     "lev": "levant",
+     "gulf": "gulf",
+     "franco": "franco",
+     "mix": "mixed_en",
+     "typo": "egyptian"
+    }
+   },
+   "paraphrases": {
+    "per_row_target": 4,
+    "kept": 218,
+    "tried": 268,
+    "per_intent": {
+     "plan_trip": 116,
+     "discover": 44,
+     "food": 20,
+     "get_there": 12,
+     "budget": 16,
+     "edit_plan": 10
+    },
+    "per_dialect": {
+     "egyptian": 108,
+     "levant": 28,
+     "gulf": 28,
+     "franco": 38,
+     "mixed_en": 16
+    },
+    "per_intent_dialect": {
+     "plan_trip/egyptian": 56,
+     "plan_trip/levant": 16,
+     "plan_trip/gulf": 16,
+     "plan_trip/franco": 16,
+     "plan_trip/mixed_en": 12,
+     "discover/egyptian": 16,
+     "discover/levant": 8,
+     "discover/gulf": 8,
+     "discover/franco": 8,
+     "discover/mixed_en": 4,
+     "food/egyptian": 12,
+     "food/gulf": 4,
+     "food/franco": 4,
+     "get_there/egyptian": 4,
+     "get_there/levant": 4,
+     "get_there/franco": 4,
+     "budget/egyptian": 12,
+     "budget/franco": 4,
+     "edit_plan/egyptian": 8,
+     "edit_plan/franco": 2
+    }
+   },
+   "reuse": {
+    "dialect_60k_reused": 60000,
+    "dialect_60k_heldout_dropped": 0,
+    "dialect_topup": 40000
+   }
+  }
+ },
+ "evals": {
+  "baseline_owner41": {
+   "model": "baseline",
+   "set": "owner41",
+   "gated": {
+    "correct": 31,
+    "total": 41,
+    "accuracy": 0.7560975609756098
+   },
+   "raw": {
+    "correct": 31,
+    "total": 41,
+    "accuracy": 0.7560975609756098
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 0,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 0
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 6,
+    "compare": 2,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 3,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 1
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 6,
+    "compare": 2,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 3,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 1
+   },
+   "per_intent_support": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 7,
+    "compare": 4,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 4,
+    "nearby_help": null,
+    "weather": 4,
+    "greet_help": 3,
+    "other": 4,
+    "booking": 4,
+    "activities": 4
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 6,
+     "get_there": 1
+    },
+    "place_info": {
+     "place_info": 3,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 4
+    },
+    "booking": {
+     "other": 1,
+     "booking": 3
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 1,
+     "weather": 1,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "edit_plan": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "other": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "greet_help": 1,
+     "other": 3
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 6,
+     "get_there": 1
+    },
+    "place_info": {
+     "place_info": 3,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 4
+    },
+    "booking": {
+     "other": 1,
+     "booking": 3
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 1,
+     "weather": 1,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "edit_plan": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "other": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "greet_help": 1,
+     "other": 3
+    }
+   }
+  },
+  "v1_owner41": {
+   "model": "v1",
+   "set": "owner41",
+   "gated": {
+    "correct": 27,
+    "total": 41,
+    "accuracy": 0.6585365853658537
+   },
+   "raw": {
+    "correct": 30,
+    "total": 41,
+    "accuracy": 0.7317073170731707
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 5,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 3,
+    "would_have_been_wrong_raw": 2
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 1,
+    "edit_plan": null,
+    "discover": 4,
+    "compare": 2,
+    "get_there": 3,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 4,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 2,
+    "edit_plan": null,
+    "discover": 5,
+    "compare": 2,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 4,
+    "activities": 2
+   },
+   "per_intent_support": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 7,
+    "compare": 4,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 4,
+    "nearby_help": null,
+    "weather": 4,
+    "greet_help": 3,
+    "other": 4,
+    "booking": 4,
+    "activities": 4
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 4,
+     "get_there": 1,
+     "other": 2
+    },
+    "place_info": {
+     "place_info": 2,
+     "discover": 2
+    },
+    "get_there": {
+     "get_there": 3,
+     "other": 1
+    },
+    "booking": {
+     "booking": 4
+    },
+    "plan_trip": {
+     "other": 2,
+     "plan_trip": 1
+    },
+    "activities": {
+     "activities": 2,
+     "weather": 1,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "compare": 1,
+     "other": 3
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 5,
+     "get_there": 1,
+     "food": 1
+    },
+    "place_info": {
+     "place_info": 2,
+     "discover": 2
+    },
+    "get_there": {
+     "get_there": 4
+    },
+    "booking": {
+     "booking": 4
+    },
+    "plan_trip": {
+     "plan_trip": 2,
+     "budget": 1
+    },
+    "activities": {
+     "activities": 2,
+     "weather": 1,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "compare": 1,
+     "other": 3
+    }
+   }
+  },
+  "v2a_owner41": {
+   "model": "v2a",
+   "set": "owner41",
+   "gated": {
+    "correct": 29,
+    "total": 41,
+    "accuracy": 0.7073170731707317
+   },
+   "raw": {
+    "correct": 29,
+    "total": 41,
+    "accuracy": 0.7073170731707317
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 2,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 2
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 5,
+    "compare": 2,
+    "get_there": 3,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 5,
+    "compare": 2,
+    "get_there": 3,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 2
+   },
+   "per_intent_support": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 7,
+    "compare": 4,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 4,
+    "nearby_help": null,
+    "weather": 4,
+    "greet_help": 3,
+    "other": 4,
+    "booking": 4,
+    "activities": 4
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 5,
+     "get_there": 1,
+     "activities": 1
+    },
+    "place_info": {
+     "place_info": 2,
+     "other": 2
+    },
+    "get_there": {
+     "get_there": 3,
+     "other": 1
+    },
+    "booking": {
+     "booking": 3,
+     "get_there": 1
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 2,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "other": 3,
+     "get_there": 1
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 5,
+     "get_there": 1,
+     "activities": 1
+    },
+    "place_info": {
+     "place_info": 2,
+     "other": 1,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 3,
+     "nearby_help": 1
+    },
+    "booking": {
+     "booking": 3,
+     "get_there": 1
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 2,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "other": 3,
+     "get_there": 1
+    }
+   }
+  },
+  "v2d_owner41": {
+   "model": "v2d",
+   "set": "owner41",
+   "gated": {
+    "correct": 30,
+    "total": 41,
+    "accuracy": 0.7317073170731707
+   },
+   "raw": {
+    "correct": 30,
+    "total": 41,
+    "accuracy": 0.7317073170731707
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 1
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 6,
+    "compare": 2,
+    "get_there": 3,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 6,
+    "compare": 2,
+    "get_there": 3,
+    "food": null,
+    "budget": null,
+    "place_info": 2,
+    "nearby_help": null,
+    "weather": 3,
+    "greet_help": 3,
+    "other": 3,
+    "booking": 3,
+    "activities": 2
+   },
+   "per_intent_support": {
+    "plan_trip": 3,
+    "edit_plan": null,
+    "discover": 7,
+    "compare": 4,
+    "get_there": 4,
+    "food": null,
+    "budget": null,
+    "place_info": 4,
+    "nearby_help": null,
+    "weather": 4,
+    "greet_help": 3,
+    "other": 4,
+    "booking": 4,
+    "activities": 4
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 6,
+     "get_there": 1
+    },
+    "place_info": {
+     "place_info": 2,
+     "other": 1,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 3,
+     "other": 1
+    },
+    "booking": {
+     "booking": 3,
+     "get_there": 1
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 2,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "other": 3,
+     "get_there": 1
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 6,
+     "get_there": 1
+    },
+    "place_info": {
+     "place_info": 2,
+     "other": 1,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 3,
+     "discover": 1
+    },
+    "booking": {
+     "booking": 3,
+     "get_there": 1
+    },
+    "plan_trip": {
+     "plan_trip": 3
+    },
+    "activities": {
+     "activities": 2,
+     "discover": 2
+    },
+    "compare": {
+     "compare": 2,
+     "plan_trip": 1,
+     "get_there": 1
+    },
+    "weather": {
+     "weather": 3,
+     "compare": 1
+    },
+    "greet_help": {
+     "greet_help": 3
+    },
+    "other": {
+     "other": 3,
+     "get_there": 1
+    }
+   }
+  },
+  "baseline_instinct102": {
+   "model": "baseline",
+   "set": "instinct102",
+   "gated": {
+    "correct": 90,
+    "total": 102,
+    "accuracy": 0.8823529411764706
+   },
+   "raw": {
+    "correct": 91,
+    "total": 102,
+    "accuracy": 0.8921568627450981
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 1,
+    "would_have_been_wrong_raw": 0
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 11,
+    "compare": 7,
+    "get_there": 11,
+    "food": 6,
+    "budget": 6,
+    "place_info": 6,
+    "nearby_help": 4,
+    "weather": 4,
+    "greet_help": 5,
+    "other": 6,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 11,
+    "compare": 7,
+    "get_there": 11,
+    "food": 6,
+    "budget": 6,
+    "place_info": 7,
+    "nearby_help": 4,
+    "weather": 4,
+    "greet_help": 5,
+    "other": 6,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_support": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 13,
+    "compare": 7,
+    "get_there": 12,
+    "food": 8,
+    "budget": 6,
+    "place_info": 8,
+    "nearby_help": 5,
+    "weather": 4,
+    "greet_help": 6,
+    "other": 9,
+    "booking": null,
+    "activities": null
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "plan_trip": 16
+    },
+    "edit_plan": {
+     "edit_plan": 8
+    },
+    "discover": {
+     "discover": 11,
+     "activities": 1,
+     "weather": 1
+    },
+    "compare": {
+     "compare": 7
+    },
+    "get_there": {
+     "get_there": 11,
+     "food": 1
+    },
+    "food": {
+     "food": 6,
+     "discover": 2
+    },
+    "budget": {
+     "budget": 6
+    },
+    "place_info": {
+     "place_info": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 4,
+     "food": 1
+    },
+    "weather": {
+     "weather": 4
+    },
+    "greet_help": {
+     "greet_help": 5,
+     "other": 1
+    },
+    "other": {
+     "other": 6,
+     "place_info": 1,
+     "discover": 1,
+     "food": 1
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "plan_trip": 16
+    },
+    "edit_plan": {
+     "edit_plan": 8
+    },
+    "discover": {
+     "discover": 11,
+     "activities": 1,
+     "weather": 1
+    },
+    "compare": {
+     "compare": 7
+    },
+    "get_there": {
+     "get_there": 11,
+     "food": 1
+    },
+    "food": {
+     "food": 6,
+     "discover": 2
+    },
+    "budget": {
+     "budget": 6
+    },
+    "place_info": {
+     "place_info": 7,
+     "discover": 1
+    },
+    "nearby_help": {
+     "nearby_help": 4,
+     "food": 1
+    },
+    "weather": {
+     "weather": 4
+    },
+    "greet_help": {
+     "greet_help": 5,
+     "other": 1
+    },
+    "other": {
+     "other": 6,
+     "place_info": 1,
+     "discover": 1,
+     "food": 1
+    }
+   }
+  },
+  "v1_instinct102": {
+   "model": "v1",
+   "set": "instinct102",
+   "gated": {
+    "correct": 65,
+    "total": 102,
+    "accuracy": 0.6372549019607843
+   },
+   "raw": {
+    "correct": 70,
+    "total": 102,
+    "accuracy": 0.6862745098039216
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 11,
+    "of_those_correct_after_gate": 1,
+    "would_have_been_correct_raw": 6,
+    "would_have_been_wrong_raw": 5
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 13,
+    "edit_plan": 0,
+    "discover": 8,
+    "compare": 4,
+    "get_there": 9,
+    "food": 6,
+    "budget": 4,
+    "place_info": 3,
+    "nearby_help": 4,
+    "weather": 3,
+    "greet_help": 5,
+    "other": 6,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 13,
+    "edit_plan": 2,
+    "discover": 10,
+    "compare": 4,
+    "get_there": 9,
+    "food": 7,
+    "budget": 5,
+    "place_info": 3,
+    "nearby_help": 4,
+    "weather": 3,
+    "greet_help": 5,
+    "other": 5,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_support": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 13,
+    "compare": 7,
+    "get_there": 12,
+    "food": 8,
+    "budget": 6,
+    "place_info": 8,
+    "nearby_help": 5,
+    "weather": 4,
+    "greet_help": 6,
+    "other": 9,
+    "booking": null,
+    "activities": null
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "plan_trip": 13,
+     "budget": 2,
+     "other": 1
+    },
+    "edit_plan": {
+     "budget": 3,
+     "other": 5
+    },
+    "discover": {
+     "discover": 8,
+     "other": 2,
+     "food": 1,
+     "activities": 1,
+     "nearby_help": 1
+    },
+    "compare": {
+     "plan_trip": 2,
+     "compare": 4,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 9,
+     "food": 1,
+     "nearby_help": 1,
+     "other": 1
+    },
+    "food": {
+     "food": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "budget": {
+     "budget": 4,
+     "other": 1,
+     "edit_plan": 1
+    },
+    "place_info": {
+     "place_info": 3,
+     "other": 3,
+     "food": 2
+    },
+    "nearby_help": {
+     "nearby_help": 4,
+     "food": 1
+    },
+    "weather": {
+     "weather": 3,
+     "other": 1
+    },
+    "greet_help": {
+     "greet_help": 5,
+     "other": 1
+    },
+    "other": {
+     "other": 6,
+     "booking": 2,
+     "food": 1
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "plan_trip": 13,
+     "budget": 2,
+     "other": 1
+    },
+    "edit_plan": {
+     "budget": 3,
+     "other": 3,
+     "edit_plan": 2
+    },
+    "discover": {
+     "discover": 10,
+     "food": 1,
+     "activities": 1,
+     "nearby_help": 1
+    },
+    "compare": {
+     "plan_trip": 2,
+     "compare": 4,
+     "discover": 1
+    },
+    "get_there": {
+     "get_there": 9,
+     "food": 2,
+     "nearby_help": 1
+    },
+    "food": {
+     "food": 7,
+     "discover": 1
+    },
+    "budget": {
+     "budget": 5,
+     "edit_plan": 1
+    },
+    "place_info": {
+     "place_info": 3,
+     "food": 3,
+     "nearby_help": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 4,
+     "food": 1
+    },
+    "weather": {
+     "weather": 3,
+     "activities": 1
+    },
+    "greet_help": {
+     "greet_help": 5,
+     "other": 1
+    },
+    "other": {
+     "other": 5,
+     "nearby_help": 1,
+     "booking": 2,
+     "food": 1
+    }
+   }
+  },
+  "v2a_instinct102": {
+   "model": "v2a",
+   "set": "instinct102",
+   "gated": {
+    "correct": 77,
+    "total": 102,
+    "accuracy": 0.7549019607843137
+   },
+   "raw": {
+    "correct": 78,
+    "total": 102,
+    "accuracy": 0.7647058823529411
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 6,
+    "of_those_correct_after_gate": 1,
+    "would_have_been_correct_raw": 2,
+    "would_have_been_wrong_raw": 4
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 11,
+    "edit_plan": 4,
+    "discover": 9,
+    "compare": 6,
+    "get_there": 10,
+    "food": 7,
+    "budget": 5,
+    "place_info": 6,
+    "nearby_help": 5,
+    "weather": 3,
+    "greet_help": 4,
+    "other": 7,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 12,
+    "edit_plan": 4,
+    "discover": 9,
+    "compare": 6,
+    "get_there": 11,
+    "food": 7,
+    "budget": 5,
+    "place_info": 6,
+    "nearby_help": 5,
+    "weather": 3,
+    "greet_help": 4,
+    "other": 6,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_support": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 13,
+    "compare": 7,
+    "get_there": 12,
+    "food": 8,
+    "budget": 6,
+    "place_info": 8,
+    "nearby_help": 5,
+    "weather": 4,
+    "greet_help": 6,
+    "other": 9,
+    "booking": null,
+    "activities": null
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "budget": 3,
+     "plan_trip": 11,
+     "other": 2
+    },
+    "edit_plan": {
+     "edit_plan": 4,
+     "other": 3,
+     "budget": 1
+    },
+    "discover": {
+     "discover": 9,
+     "food": 1,
+     "activities": 1,
+     "other": 2
+    },
+    "compare": {
+     "plan_trip": 1,
+     "compare": 6
+    },
+    "get_there": {
+     "get_there": 10,
+     "food": 1,
+     "other": 1
+    },
+    "food": {
+     "food": 7,
+     "discover": 1
+    },
+    "budget": {
+     "budget": 5,
+     "other": 1
+    },
+    "place_info": {
+     "place_info": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 5
+    },
+    "weather": {
+     "weather": 3,
+     "other": 1
+    },
+    "greet_help": {
+     "greet_help": 4,
+     "other": 2
+    },
+    "other": {
+     "other": 7,
+     "booking": 2
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "budget": 3,
+     "plan_trip": 12,
+     "other": 1
+    },
+    "edit_plan": {
+     "edit_plan": 4,
+     "other": 3,
+     "budget": 1
+    },
+    "discover": {
+     "discover": 9,
+     "food": 3,
+     "activities": 1
+    },
+    "compare": {
+     "plan_trip": 1,
+     "compare": 6
+    },
+    "get_there": {
+     "get_there": 11,
+     "food": 1
+    },
+    "food": {
+     "food": 7,
+     "discover": 1
+    },
+    "budget": {
+     "budget": 5,
+     "other": 1
+    },
+    "place_info": {
+     "place_info": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 5
+    },
+    "weather": {
+     "weather": 3,
+     "discover": 1
+    },
+    "greet_help": {
+     "greet_help": 4,
+     "other": 2
+    },
+    "other": {
+     "other": 6,
+     "booking": 2,
+     "food": 1
+    }
+   }
+  },
+  "v2d_instinct102": {
+   "model": "v2d",
+   "set": "instinct102",
+   "gated": {
+    "correct": 78,
+    "total": 102,
+    "accuracy": 0.7647058823529411
+   },
+   "raw": {
+    "correct": 80,
+    "total": 102,
+    "accuracy": 0.7843137254901961
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 3,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 2,
+    "would_have_been_wrong_raw": 1
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 13,
+    "edit_plan": 4,
+    "discover": 9,
+    "compare": 6,
+    "get_there": 11,
+    "food": 6,
+    "budget": 4,
+    "place_info": 6,
+    "nearby_help": 5,
+    "weather": 3,
+    "greet_help": 4,
+    "other": 7,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 14,
+    "edit_plan": 4,
+    "discover": 10,
+    "compare": 6,
+    "get_there": 11,
+    "food": 6,
+    "budget": 4,
+    "place_info": 6,
+    "nearby_help": 5,
+    "weather": 3,
+    "greet_help": 4,
+    "other": 7,
+    "booking": null,
+    "activities": null
+   },
+   "per_intent_support": {
+    "plan_trip": 16,
+    "edit_plan": 8,
+    "discover": 13,
+    "compare": 7,
+    "get_there": 12,
+    "food": 8,
+    "budget": 6,
+    "place_info": 8,
+    "nearby_help": 5,
+    "weather": 4,
+    "greet_help": 6,
+    "other": 9,
+    "booking": null,
+    "activities": null
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "plan_trip": 13,
+     "budget": 1,
+     "other": 2
+    },
+    "edit_plan": {
+     "edit_plan": 4,
+     "other": 3,
+     "budget": 1
+    },
+    "discover": {
+     "discover": 9,
+     "nearby_help": 1,
+     "activities": 1,
+     "other": 2
+    },
+    "compare": {
+     "plan_trip": 1,
+     "compare": 6
+    },
+    "get_there": {
+     "get_there": 11,
+     "food": 1
+    },
+    "food": {
+     "food": 6,
+     "nearby_help": 1,
+     "discover": 1
+    },
+    "budget": {
+     "budget": 4,
+     "other": 2
+    },
+    "place_info": {
+     "place_info": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 5
+    },
+    "weather": {
+     "weather": 3,
+     "discover": 1
+    },
+    "greet_help": {
+     "greet_help": 4,
+     "other": 2
+    },
+    "other": {
+     "other": 7,
+     "booking": 2
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "plan_trip": 14,
+     "budget": 1,
+     "other": 1
+    },
+    "edit_plan": {
+     "edit_plan": 4,
+     "other": 3,
+     "budget": 1
+    },
+    "discover": {
+     "discover": 10,
+     "nearby_help": 1,
+     "activities": 1,
+     "food": 1
+    },
+    "compare": {
+     "plan_trip": 1,
+     "compare": 6
+    },
+    "get_there": {
+     "get_there": 11,
+     "food": 1
+    },
+    "food": {
+     "food": 6,
+     "nearby_help": 1,
+     "discover": 1
+    },
+    "budget": {
+     "budget": 4,
+     "other": 2
+    },
+    "place_info": {
+     "place_info": 6,
+     "discover": 1,
+     "other": 1
+    },
+    "nearby_help": {
+     "nearby_help": 5
+    },
+    "weather": {
+     "weather": 3,
+     "discover": 1
+    },
+    "greet_help": {
+     "greet_help": 4,
+     "other": 2
+    },
+    "other": {
+     "other": 7,
+     "booking": 2
+    }
+   }
+  },
+  "baseline_synthetic3000": {
+   "model": "baseline",
+   "set": "synthetic3000",
+   "gated": {
+    "correct": 2995,
+    "total": 3000,
+    "accuracy": 0.9983333333333333
+   },
+   "raw": {
+    "correct": 2995,
+    "total": 3000,
+    "accuracy": 0.9983333333333333
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 0,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 0
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 250,
+    "edit_plan": 249,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 246,
+    "booking": 250,
+    "activities": 250
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 250,
+    "edit_plan": 249,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 246,
+    "booking": 250,
+    "activities": 250
+   },
+   "per_intent_support": {
+    "plan_trip": 250,
+    "edit_plan": 250,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 250,
+    "booking": 250,
+    "activities": 250
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 250
+    },
+    "edit_plan": {
+     "edit_plan": 249,
+     "discover": 1
+    },
+    "other": {
+     "other": 246,
+     "plan_trip": 1,
+     "place_info": 2,
+     "greet_help": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 250
+    },
+    "compare": {
+     "compare": 250
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 250
+    },
+    "edit_plan": {
+     "edit_plan": 249,
+     "discover": 1
+    },
+    "other": {
+     "other": 246,
+     "plan_trip": 1,
+     "place_info": 2,
+     "greet_help": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 250
+    },
+    "compare": {
+     "compare": 250
+    }
+   }
+  },
+  "v1_synthetic3000": {
+   "model": "v1",
+   "set": "synthetic3000",
+   "gated": {
+    "correct": 2999,
+    "total": 3000,
+    "accuracy": 0.9996666666666667
+   },
+   "raw": {
+    "correct": 2998,
+    "total": 3000,
+    "accuracy": 0.9993333333333333
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1,
+    "of_those_correct_after_gate": 1,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 1
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 250,
+    "edit_plan": 249,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 250,
+    "booking": 250,
+    "activities": 250
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 250,
+    "edit_plan": 249,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 249,
+    "booking": 250,
+    "activities": 250
+   },
+   "per_intent_support": {
+    "plan_trip": 250,
+    "edit_plan": 250,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 250,
+    "booking": 250,
+    "activities": 250
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 250
+    },
+    "edit_plan": {
+     "edit_plan": 249,
+     "discover": 1
+    },
+    "other": {
+     "other": 250
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 250
+    },
+    "compare": {
+     "compare": 250
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 250
+    },
+    "edit_plan": {
+     "edit_plan": 249,
+     "discover": 1
+    },
+    "other": {
+     "other": 249,
+     "greet_help": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 250
+    },
+    "compare": {
+     "compare": 250
+    }
+   }
+  },
+  "v2a_synthetic3000": {
+   "model": "v2a",
+   "set": "synthetic3000",
+   "gated": {
+    "correct": 2993,
+    "total": 3000,
+    "accuracy": 0.9976666666666667
+   },
+   "raw": {
+    "correct": 2993,
+    "total": 3000,
+    "accuracy": 0.9976666666666667
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 0,
+    "of_those_correct_after_gate": 0,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 0
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 250,
+    "edit_plan": 248,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 247,
+    "other": 249,
+    "booking": 250,
+    "activities": 249
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 250,
+    "edit_plan": 248,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 247,
+    "other": 249,
+    "booking": 250,
+    "activities": 249
+   },
+   "per_intent_support": {
+    "plan_trip": 250,
+    "edit_plan": 250,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 250,
+    "booking": 250,
+    "activities": 250
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 247,
+     "other": 1,
+     "edit_plan": 2
+    },
+    "edit_plan": {
+     "edit_plan": 248,
+     "other": 1,
+     "discover": 1
+    },
+    "other": {
+     "other": 249,
+     "plan_trip": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 249,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 250
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 247,
+     "other": 1,
+     "edit_plan": 2
+    },
+    "edit_plan": {
+     "edit_plan": 248,
+     "other": 1,
+     "discover": 1
+    },
+    "other": {
+     "other": 249,
+     "plan_trip": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 249,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 250
+    }
+   }
+  },
+  "v2d_synthetic3000": {
+   "model": "v2d",
+   "set": "synthetic3000",
+   "gated": {
+    "correct": 2991,
+    "total": 3000,
+    "accuracy": 0.997
+   },
+   "raw": {
+    "correct": 2990,
+    "total": 3000,
+    "accuracy": 0.9966666666666667
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1,
+    "of_those_correct_after_gate": 1,
+    "would_have_been_correct_raw": 0,
+    "would_have_been_wrong_raw": 1
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 250,
+    "edit_plan": 248,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 247,
+    "other": 247,
+    "booking": 250,
+    "activities": 249
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 250,
+    "edit_plan": 248,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 247,
+    "other": 246,
+    "booking": 250,
+    "activities": 249
+   },
+   "per_intent_support": {
+    "plan_trip": 250,
+    "edit_plan": 250,
+    "discover": 500,
+    "compare": 250,
+    "get_there": 250,
+    "food": null,
+    "budget": null,
+    "place_info": 250,
+    "nearby_help": null,
+    "weather": 250,
+    "greet_help": 250,
+    "other": 250,
+    "booking": 250,
+    "activities": 250
+   },
+   "confusion_gated": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 247,
+     "other": 1,
+     "edit_plan": 2
+    },
+    "edit_plan": {
+     "edit_plan": 248,
+     "other": 1,
+     "discover": 1
+    },
+    "other": {
+     "other": 247,
+     "place_info": 1,
+     "plan_trip": 1,
+     "discover": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 249,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 250
+    }
+   },
+   "confusion_raw": {
+    "discover": {
+     "discover": 500
+    },
+    "place_info": {
+     "place_info": 250
+    },
+    "plan_trip": {
+     "plan_trip": 250
+    },
+    "get_there": {
+     "get_there": 250
+    },
+    "weather": {
+     "weather": 250
+    },
+    "greet_help": {
+     "greet_help": 247,
+     "other": 1,
+     "edit_plan": 2
+    },
+    "edit_plan": {
+     "edit_plan": 248,
+     "other": 1,
+     "discover": 1
+    },
+    "other": {
+     "other": 246,
+     "place_info": 1,
+     "plan_trip": 1,
+     "activities": 1,
+     "discover": 1
+    },
+    "booking": {
+     "booking": 250
+    },
+    "activities": {
+     "activities": 249,
+     "discover": 1
+    },
+    "compare": {
+     "compare": 250
+    }
+   }
+  },
+  "baseline_dialect10080": {
+   "model": "baseline",
+   "set": "dialect10080",
+   "gated": {
+    "correct": 6002,
+    "total": 10080,
+    "accuracy": 0.5954365079365079
+   },
+   "raw": {
+    "correct": 6238,
+    "total": 10080,
+    "accuracy": 0.6188492063492064
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1041,
+    "of_those_correct_after_gate": 13,
+    "would_have_been_correct_raw": 249,
+    "would_have_been_wrong_raw": 792
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 570,
+    "edit_plan": 323,
+    "discover": 415,
+    "compare": 345,
+    "get_there": 455,
+    "food": 591,
+    "budget": 217,
+    "place_info": 585,
+    "nearby_help": 311,
+    "weather": 379,
+    "greet_help": 662,
+    "other": 595,
+    "booking": 552,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 598,
+    "edit_plan": 328,
+    "discover": 428,
+    "compare": 366,
+    "get_there": 498,
+    "food": 602,
+    "budget": 236,
+    "place_info": 601,
+    "nearby_help": 362,
+    "weather": 397,
+    "greet_help": 668,
+    "other": 582,
+    "booking": 566,
+    "activities": 6
+   },
+   "per_intent_support": {
+    "plan_trip": 720,
+    "edit_plan": 720,
+    "discover": 720,
+    "compare": 720,
+    "get_there": 720,
+    "food": 720,
+    "budget": 720,
+    "place_info": 720,
+    "nearby_help": 720,
+    "weather": 720,
+    "greet_help": 720,
+    "other": 720,
+    "booking": 720,
+    "activities": 720
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "plan_trip": 570,
+     "other": 78,
+     "edit_plan": 5,
+     "get_there": 8,
+     "place_info": 21,
+     "compare": 23,
+     "discover": 2,
+     "greet_help": 5,
+     "budget": 6,
+     "food": 1,
+     "nearby_help": 1
+    },
+    "edit_plan": {
+     "edit_plan": 323,
+     "plan_trip": 108,
+     "place_info": 95,
+     "other": 60,
+     "get_there": 98,
+     "compare": 23,
+     "greet_help": 10,
+     "food": 3
+    },
+    "discover": {
+     "activities": 143,
+     "discover": 415,
+     "food": 4,
+     "place_info": 73,
+     "other": 81,
+     "edit_plan": 3,
+     "greet_help": 1
+    },
+    "compare": {
+     "compare": 345,
+     "place_info": 132,
+     "greet_help": 7,
+     "plan_trip": 27,
+     "get_there": 84,
+     "other": 105,
+     "edit_plan": 15,
+     "discover": 1,
+     "food": 3,
+     "weather": 1
+    },
+    "get_there": {
+     "get_there": 455,
+     "place_info": 61,
+     "discover": 22,
+     "other": 114,
+     "compare": 38,
+     "nearby_help": 9,
+     "greet_help": 7,
+     "food": 11,
+     "edit_plan": 3
+    },
+    "food": {
+     "food": 591,
+     "discover": 77,
+     "greet_help": 9,
+     "other": 35,
+     "place_info": 4,
+     "compare": 4
+    },
+    "budget": {
+     "other": 117,
+     "budget": 217,
+     "place_info": 148,
+     "food": 3,
+     "plan_trip": 140,
+     "compare": 50,
+     "get_there": 6,
+     "greet_help": 14,
+     "edit_plan": 19,
+     "discover": 6
+    },
+    "place_info": {
+     "place_info": 585,
+     "other": 75,
+     "edit_plan": 5,
+     "greet_help": 13,
+     "food": 9,
+     "get_there": 3,
+     "compare": 24,
+     "discover": 3,
+     "plan_trip": 2,
+     "weather": 1
+    },
+    "nearby_help": {
+     "nearby_help": 311,
+     "other": 203,
+     "food": 78,
+     "discover": 46,
+     "get_there": 7,
+     "place_info": 32,
+     "compare": 28,
+     "edit_plan": 5,
+     "greet_help": 9,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 379,
+     "place_info": 210,
+     "other": 86,
+     "compare": 12,
+     "greet_help": 20,
+     "food": 2,
+     "edit_plan": 4,
+     "get_there": 3,
+     "nearby_help": 1,
+     "discover": 3
+    },
+    "greet_help": {
+     "greet_help": 662,
+     "place_info": 22,
+     "other": 21,
+     "edit_plan": 15
+    },
+    "booking": {
+     "booking": 552,
+     "other": 68,
+     "compare": 17,
+     "place_info": 52,
+     "food": 7,
+     "plan_trip": 19,
+     "discover": 1,
+     "edit_plan": 3,
+     "greet_help": 1
+    },
+    "activities": {
+     "place_info": 334,
+     "other": 206,
+     "discover": 62,
+     "edit_plan": 6,
+     "compare": 58,
+     "food": 13,
+     "activities": 2,
+     "greet_help": 34,
+     "nearby_help": 2,
+     "get_there": 3
+    },
+    "other": {
+     "other": 595,
+     "greet_help": 100,
+     "edit_plan": 17,
+     "place_info": 8
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "plan_trip": 598,
+     "edit_plan": 10,
+     "budget": 12,
+     "get_there": 15,
+     "place_info": 35,
+     "compare": 30,
+     "discover": 5,
+     "greet_help": 8,
+     "other": 4,
+     "food": 1,
+     "nearby_help": 2
+    },
+    "edit_plan": {
+     "edit_plan": 328,
+     "plan_trip": 130,
+     "place_info": 110,
+     "get_there": 104,
+     "compare": 30,
+     "greet_help": 11,
+     "food": 3,
+     "other": 3,
+     "nearby_help": 1
+    },
+    "discover": {
+     "activities": 146,
+     "discover": 428,
+     "food": 8,
+     "place_info": 87,
+     "edit_plan": 8,
+     "compare": 1,
+     "other": 32,
+     "greet_help": 5,
+     "weather": 2,
+     "get_there": 1,
+     "nearby_help": 2
+    },
+    "compare": {
+     "compare": 366,
+     "place_info": 161,
+     "greet_help": 13,
+     "plan_trip": 33,
+     "get_there": 91,
+     "other": 16,
+     "edit_plan": 30,
+     "discover": 3,
+     "nearby_help": 2,
+     "food": 4,
+     "weather": 1
+    },
+    "get_there": {
+     "get_there": 498,
+     "place_info": 87,
+     "discover": 27,
+     "nearby_help": 16,
+     "compare": 44,
+     "other": 10,
+     "greet_help": 14,
+     "edit_plan": 12,
+     "food": 12
+    },
+    "food": {
+     "food": 602,
+     "discover": 85,
+     "greet_help": 10,
+     "other": 10,
+     "place_info": 7,
+     "compare": 6
+    },
+    "budget": {
+     "get_there": 14,
+     "budget": 236,
+     "place_info": 179,
+     "food": 5,
+     "plan_trip": 150,
+     "compare": 57,
+     "other": 17,
+     "discover": 10,
+     "greet_help": 19,
+     "edit_plan": 28,
+     "nearby_help": 5
+    },
+    "place_info": {
+     "place_info": 601,
+     "other": 21,
+     "edit_plan": 8,
+     "greet_help": 18,
+     "food": 14,
+     "weather": 8,
+     "compare": 32,
+     "get_there": 6,
+     "discover": 6,
+     "plan_trip": 4,
+     "activities": 2
+    },
+    "nearby_help": {
+     "nearby_help": 362,
+     "get_there": 24,
+     "food": 103,
+     "discover": 55,
+     "other": 28,
+     "compare": 47,
+     "place_info": 64,
+     "edit_plan": 21,
+     "greet_help": 15,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 397,
+     "place_info": 238,
+     "get_there": 4,
+     "compare": 15,
+     "greet_help": 27,
+     "other": 19,
+     "food": 3,
+     "edit_plan": 9,
+     "nearby_help": 1,
+     "activities": 3,
+     "discover": 4
+    },
+    "greet_help": {
+     "greet_help": 668,
+     "place_info": 28,
+     "edit_plan": 18,
+     "other": 5,
+     "compare": 1
+    },
+    "booking": {
+     "booking": 566,
+     "other": 27,
+     "compare": 22,
+     "place_info": 63,
+     "food": 10,
+     "get_there": 1,
+     "nearby_help": 4,
+     "plan_trip": 20,
+     "discover": 2,
+     "edit_plan": 3,
+     "greet_help": 2
+    },
+    "activities": {
+     "place_info": 388,
+     "other": 29,
+     "discover": 89,
+     "edit_plan": 26,
+     "get_there": 12,
+     "compare": 90,
+     "food": 15,
+     "activities": 6,
+     "greet_help": 57,
+     "nearby_help": 8
+    },
+    "other": {
+     "other": 582,
+     "greet_help": 110,
+     "edit_plan": 20,
+     "place_info": 8
+    }
+   }
+  },
+  "v1_dialect10080": {
+   "model": "v1",
+   "set": "dialect10080",
+   "gated": {
+    "correct": 3757,
+    "total": 10080,
+    "accuracy": 0.372718253968254
+   },
+   "raw": {
+    "correct": 4483,
+    "total": 10080,
+    "accuracy": 0.44474206349206347
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 3050,
+    "of_those_correct_after_gate": 36,
+    "would_have_been_correct_raw": 762,
+    "would_have_been_wrong_raw": 2288
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 159,
+    "edit_plan": 74,
+    "discover": 266,
+    "compare": 224,
+    "get_there": 260,
+    "food": 524,
+    "budget": 158,
+    "place_info": 174,
+    "nearby_help": 260,
+    "weather": 149,
+    "greet_help": 384,
+    "other": 488,
+    "booking": 626,
+    "activities": 11
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 237,
+    "edit_plan": 112,
+    "discover": 329,
+    "compare": 338,
+    "get_there": 358,
+    "food": 563,
+    "budget": 212,
+    "place_info": 255,
+    "nearby_help": 335,
+    "weather": 190,
+    "greet_help": 410,
+    "other": 452,
+    "booking": 654,
+    "activities": 38
+   },
+   "per_intent_support": {
+    "plan_trip": 720,
+    "edit_plan": 720,
+    "discover": 720,
+    "compare": 720,
+    "get_there": 720,
+    "food": 720,
+    "budget": 720,
+    "place_info": 720,
+    "nearby_help": 720,
+    "weather": 720,
+    "greet_help": 720,
+    "other": 720,
+    "booking": 720,
+    "activities": 720
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "other": 322,
+     "budget": 192,
+     "plan_trip": 159,
+     "greet_help": 14,
+     "compare": 6,
+     "get_there": 7,
+     "food": 9,
+     "edit_plan": 4,
+     "discover": 2,
+     "nearby_help": 5
+    },
+    "edit_plan": {
+     "other": 367,
+     "budget": 122,
+     "greet_help": 53,
+     "nearby_help": 19,
+     "plan_trip": 48,
+     "place_info": 3,
+     "food": 31,
+     "edit_plan": 74,
+     "discover": 2,
+     "get_there": 1
+    },
+    "discover": {
+     "activities": 138,
+     "discover": 266,
+     "other": 233,
+     "food": 39,
+     "edit_plan": 5,
+     "nearby_help": 24,
+     "greet_help": 12,
+     "weather": 2,
+     "place_info": 1
+    },
+    "compare": {
+     "compare": 224,
+     "other": 336,
+     "nearby_help": 24,
+     "get_there": 63,
+     "place_info": 3,
+     "greet_help": 12,
+     "discover": 8,
+     "food": 26,
+     "plan_trip": 10,
+     "budget": 8,
+     "weather": 1,
+     "edit_plan": 5
+    },
+    "get_there": {
+     "get_there": 260,
+     "other": 318,
+     "food": 52,
+     "discover": 29,
+     "nearby_help": 35,
+     "compare": 5,
+     "greet_help": 12,
+     "edit_plan": 9
+    },
+    "food": {
+     "food": 524,
+     "discover": 71,
+     "other": 107,
+     "booking": 1,
+     "edit_plan": 3,
+     "nearby_help": 2,
+     "greet_help": 12
+    },
+    "budget": {
+     "other": 380,
+     "budget": 158,
+     "nearby_help": 35,
+     "edit_plan": 16,
+     "plan_trip": 50,
+     "discover": 20,
+     "greet_help": 30,
+     "place_info": 6,
+     "food": 24,
+     "booking": 1
+    },
+    "place_info": {
+     "other": 343,
+     "place_info": 174,
+     "food": 81,
+     "nearby_help": 46,
+     "edit_plan": 10,
+     "greet_help": 33,
+     "discover": 15,
+     "weather": 9,
+     "plan_trip": 8,
+     "activities": 1
+    },
+    "nearby_help": {
+     "nearby_help": 260,
+     "food": 71,
+     "discover": 46,
+     "other": 298,
+     "greet_help": 27,
+     "edit_plan": 13,
+     "compare": 5
+    },
+    "weather": {
+     "weather": 149,
+     "greet_help": 55,
+     "other": 359,
+     "food": 29,
+     "edit_plan": 20,
+     "nearby_help": 72,
+     "activities": 1,
+     "place_info": 6,
+     "discover": 27,
+     "compare": 1,
+     "booking": 1
+    },
+    "greet_help": {
+     "other": 193,
+     "greet_help": 384,
+     "edit_plan": 100,
+     "compare": 42,
+     "place_info": 1
+    },
+    "booking": {
+     "booking": 626,
+     "nearby_help": 5,
+     "other": 66,
+     "food": 8,
+     "plan_trip": 5,
+     "greet_help": 4,
+     "edit_plan": 1,
+     "budget": 3,
+     "discover": 2
+    },
+    "activities": {
+     "food": 94,
+     "other": 443,
+     "edit_plan": 12,
+     "weather": 15,
+     "discover": 20,
+     "nearby_help": 79,
+     "activities": 11,
+     "greet_help": 41,
+     "place_info": 3,
+     "booking": 2
+    },
+    "other": {
+     "other": 488,
+     "greet_help": 147,
+     "edit_plan": 85
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "greet_help": 29,
+     "budget": 257,
+     "nearby_help": 31,
+     "place_info": 10,
+     "compare": 21,
+     "plan_trip": 237,
+     "other": 61,
+     "edit_plan": 15,
+     "food": 38,
+     "get_there": 13,
+     "discover": 7,
+     "booking": 1
+    },
+    "edit_plan": {
+     "other": 100,
+     "edit_plan": 112,
+     "budget": 177,
+     "place_info": 11,
+     "compare": 5,
+     "greet_help": 71,
+     "nearby_help": 58,
+     "plan_trip": 72,
+     "discover": 29,
+     "food": 76,
+     "weather": 1,
+     "get_there": 6,
+     "activities": 2
+    },
+    "discover": {
+     "activities": 145,
+     "discover": 329,
+     "food": 72,
+     "edit_plan": 10,
+     "nearby_help": 71,
+     "greet_help": 29,
+     "weather": 10,
+     "other": 45,
+     "compare": 1,
+     "place_info": 5,
+     "booking": 3
+    },
+    "compare": {
+     "compare": 338,
+     "greet_help": 24,
+     "nearby_help": 61,
+     "plan_trip": 18,
+     "get_there": 77,
+     "food": 86,
+     "budget": 16,
+     "other": 37,
+     "place_info": 10,
+     "weather": 8,
+     "discover": 28,
+     "edit_plan": 16,
+     "booking": 1
+    },
+    "get_there": {
+     "get_there": 358,
+     "food": 102,
+     "nearby_help": 79,
+     "discover": 51,
+     "other": 48,
+     "plan_trip": 5,
+     "compare": 30,
+     "greet_help": 30,
+     "edit_plan": 15,
+     "place_info": 2
+    },
+    "food": {
+     "food": 563,
+     "discover": 89,
+     "edit_plan": 9,
+     "other": 27,
+     "booking": 3,
+     "greet_help": 20,
+     "nearby_help": 3,
+     "compare": 4,
+     "place_info": 2
+    },
+    "budget": {
+     "discover": 46,
+     "budget": 212,
+     "place_info": 36,
+     "food": 77,
+     "nearby_help": 123,
+     "other": 52,
+     "greet_help": 49,
+     "edit_plan": 34,
+     "plan_trip": 66,
+     "weather": 2,
+     "compare": 19,
+     "get_there": 3,
+     "booking": 1
+    },
+    "place_info": {
+     "place_info": 255,
+     "greet_help": 49,
+     "food": 147,
+     "nearby_help": 96,
+     "discover": 41,
+     "get_there": 19,
+     "other": 43,
+     "edit_plan": 19,
+     "compare": 2,
+     "weather": 22,
+     "plan_trip": 22,
+     "activities": 5
+    },
+    "nearby_help": {
+     "nearby_help": 335,
+     "food": 112,
+     "discover": 84,
+     "greet_help": 53,
+     "edit_plan": 48,
+     "other": 60,
+     "compare": 26,
+     "booking": 1,
+     "place_info": 1
+    },
+    "weather": {
+     "weather": 190,
+     "greet_help": 70,
+     "food": 84,
+     "edit_plan": 40,
+     "nearby_help": 165,
+     "other": 66,
+     "discover": 49,
+     "place_info": 34,
+     "activities": 8,
+     "compare": 9,
+     "get_there": 3,
+     "booking": 2
+    },
+    "greet_help": {
+     "other": 146,
+     "greet_help": 410,
+     "edit_plan": 107,
+     "compare": 54,
+     "place_info": 3
+    },
+    "booking": {
+     "booking": 654,
+     "nearby_help": 14,
+     "food": 19,
+     "compare": 2,
+     "weather": 3,
+     "greet_help": 9,
+     "discover": 4,
+     "other": 5,
+     "plan_trip": 5,
+     "budget": 4,
+     "edit_plan": 1
+    },
+    "activities": {
+     "food": 183,
+     "greet_help": 85,
+     "edit_plan": 36,
+     "place_info": 27,
+     "discover": 84,
+     "weather": 20,
+     "nearby_help": 165,
+     "other": 61,
+     "activities": 38,
+     "compare": 17,
+     "booking": 4
+    },
+    "other": {
+     "other": 452,
+     "edit_plan": 96,
+     "greet_help": 167,
+     "compare": 5
+    }
+   }
+  },
+  "v2a_dialect10080": {
+   "model": "v2a",
+   "set": "dialect10080",
+   "gated": {
+    "correct": 6340,
+    "total": 10080,
+    "accuracy": 0.628968253968254
+   },
+   "raw": {
+    "correct": 6854,
+    "total": 10080,
+    "accuracy": 0.6799603174603175
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1982,
+    "of_those_correct_after_gate": 57,
+    "would_have_been_correct_raw": 571,
+    "would_have_been_wrong_raw": 1411
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 310,
+    "edit_plan": 412,
+    "discover": 336,
+    "compare": 574,
+    "get_there": 446,
+    "food": 706,
+    "budget": 451,
+    "place_info": 133,
+    "nearby_help": 555,
+    "weather": 544,
+    "greet_help": 572,
+    "other": 589,
+    "booking": 710,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 330,
+    "edit_plan": 451,
+    "discover": 456,
+    "compare": 604,
+    "get_there": 510,
+    "food": 712,
+    "budget": 474,
+    "place_info": 282,
+    "nearby_help": 608,
+    "weather": 549,
+    "greet_help": 607,
+    "other": 532,
+    "booking": 710,
+    "activities": 29
+   },
+   "per_intent_support": {
+    "plan_trip": 720,
+    "edit_plan": 720,
+    "discover": 720,
+    "compare": 720,
+    "get_there": 720,
+    "food": 720,
+    "budget": 720,
+    "place_info": 720,
+    "nearby_help": 720,
+    "weather": 720,
+    "greet_help": 720,
+    "other": 720,
+    "booking": 720,
+    "activities": 720
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "budget": 331,
+     "plan_trip": 310,
+     "other": 56,
+     "compare": 15,
+     "get_there": 5,
+     "edit_plan": 2,
+     "activities": 1
+    },
+    "edit_plan": {
+     "edit_plan": 412,
+     "plan_trip": 135,
+     "other": 168,
+     "food": 2,
+     "budget": 2,
+     "get_there": 1
+    },
+    "discover": {
+     "activities": 195,
+     "discover": 336,
+     "booking": 1,
+     "other": 179,
+     "food": 8,
+     "nearby_help": 1
+    },
+    "compare": {
+     "compare": 574,
+     "discover": 7,
+     "plan_trip": 37,
+     "other": 44,
+     "budget": 45,
+     "get_there": 10,
+     "edit_plan": 2,
+     "activities": 1
+    },
+    "get_there": {
+     "get_there": 446,
+     "other": 234,
+     "discover": 2,
+     "nearby_help": 24,
+     "food": 5,
+     "activities": 7,
+     "compare": 2
+    },
+    "food": {
+     "food": 706,
+     "other": 10,
+     "discover": 4
+    },
+    "budget": {
+     "other": 187,
+     "budget": 451,
+     "plan_trip": 60,
+     "discover": 2,
+     "activities": 1,
+     "place_info": 5,
+     "compare": 12,
+     "food": 2
+    },
+    "place_info": {
+     "other": 502,
+     "discover": 33,
+     "place_info": 133,
+     "compare": 11,
+     "activities": 8,
+     "food": 10,
+     "get_there": 12,
+     "edit_plan": 3,
+     "weather": 3,
+     "greet_help": 3,
+     "budget": 1,
+     "booking": 1
+    },
+    "nearby_help": {
+     "nearby_help": 555,
+     "food": 36,
+     "other": 116,
+     "activities": 9,
+     "compare": 3,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 544,
+     "other": 82,
+     "place_info": 77,
+     "discover": 16,
+     "booking": 1
+    },
+    "greet_help": {
+     "other": 148,
+     "greet_help": 572
+    },
+    "booking": {
+     "booking": 710,
+     "other": 2,
+     "plan_trip": 6,
+     "compare": 2
+    },
+    "activities": {
+     "other": 574,
+     "discover": 95,
+     "weather": 3,
+     "place_info": 1,
+     "booking": 3,
+     "food": 10,
+     "compare": 27,
+     "activities": 2,
+     "plan_trip": 3,
+     "edit_plan": 1,
+     "greet_help": 1
+    },
+    "other": {
+     "other": 589,
+     "edit_plan": 50,
+     "greet_help": 78,
+     "place_info": 3
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "budget": 342,
+     "plan_trip": 330,
+     "compare": 25,
+     "get_there": 6,
+     "other": 5,
+     "greet_help": 2,
+     "edit_plan": 6,
+     "food": 1,
+     "activities": 2,
+     "discover": 1
+    },
+    "edit_plan": {
+     "edit_plan": 451,
+     "plan_trip": 151,
+     "compare": 6,
+     "get_there": 72,
+     "food": 13,
+     "other": 19,
+     "nearby_help": 1,
+     "budget": 4,
+     "discover": 1,
+     "weather": 1,
+     "activities": 1
+    },
+    "discover": {
+     "activities": 199,
+     "discover": 456,
+     "booking": 2,
+     "other": 26,
+     "food": 18,
+     "compare": 3,
+     "nearby_help": 14,
+     "greet_help": 1,
+     "place_info": 1
+    },
+    "compare": {
+     "compare": 604,
+     "discover": 11,
+     "plan_trip": 37,
+     "weather": 3,
+     "budget": 46,
+     "get_there": 10,
+     "edit_plan": 7,
+     "activities": 1,
+     "other": 1
+    },
+    "get_there": {
+     "get_there": 510,
+     "food": 18,
+     "nearby_help": 94,
+     "discover": 10,
+     "activities": 44,
+     "other": 16,
+     "greet_help": 5,
+     "edit_plan": 5,
+     "compare": 16,
+     "weather": 1,
+     "place_info": 1
+    },
+    "food": {
+     "food": 712,
+     "other": 3,
+     "discover": 4,
+     "greet_help": 1
+    },
+    "budget": {
+     "compare": 53,
+     "budget": 474,
+     "plan_trip": 62,
+     "food": 14,
+     "other": 47,
+     "discover": 8,
+     "get_there": 6,
+     "place_info": 31,
+     "activities": 5,
+     "weather": 5,
+     "edit_plan": 11,
+     "greet_help": 4
+    },
+    "place_info": {
+     "place_info": 282,
+     "compare": 74,
+     "discover": 93,
+     "activities": 60,
+     "other": 69,
+     "get_there": 54,
+     "greet_help": 19,
+     "nearby_help": 7,
+     "edit_plan": 20,
+     "food": 24,
+     "weather": 14,
+     "budget": 3,
+     "booking": 1
+    },
+    "nearby_help": {
+     "nearby_help": 608,
+     "food": 51,
+     "discover": 3,
+     "other": 16,
+     "activities": 33,
+     "compare": 8,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 549,
+     "place_info": 90,
+     "discover": 47,
+     "other": 15,
+     "compare": 3,
+     "budget": 3,
+     "food": 4,
+     "activities": 6,
+     "get_there": 2,
+     "booking": 1
+    },
+    "greet_help": {
+     "other": 111,
+     "greet_help": 607,
+     "discover": 1,
+     "compare": 1
+    },
+    "booking": {
+     "booking": 710,
+     "compare": 3,
+     "plan_trip": 6,
+     "food": 1
+    },
+    "activities": {
+     "compare": 147,
+     "other": 49,
+     "discover": 199,
+     "edit_plan": 33,
+     "weather": 38,
+     "place_info": 40,
+     "food": 48,
+     "get_there": 27,
+     "plan_trip": 40,
+     "booking": 8,
+     "activities": 29,
+     "greet_help": 43,
+     "nearby_help": 18,
+     "budget": 1
+    },
+    "other": {
+     "other": 532,
+     "edit_plan": 76,
+     "greet_help": 102,
+     "place_info": 9,
+     "discover": 1
+    }
+   }
+  },
+  "v2d_dialect10080": {
+   "model": "v2d",
+   "set": "dialect10080",
+   "gated": {
+    "correct": 6384,
+    "total": 10080,
+    "accuracy": 0.6333333333333333
+   },
+   "raw": {
+    "correct": 6922,
+    "total": 10080,
+    "accuracy": 0.6867063492063492
+   },
+   "gate_effect": {
+    "rows_forced_to_other": 1846,
+    "of_those_correct_after_gate": 34,
+    "would_have_been_correct_raw": 572,
+    "would_have_been_wrong_raw": 1274
+   },
+   "per_intent_gated_correct": {
+    "plan_trip": 376,
+    "edit_plan": 428,
+    "discover": 366,
+    "compare": 571,
+    "get_there": 444,
+    "food": 697,
+    "budget": 448,
+    "place_info": 120,
+    "nearby_help": 565,
+    "weather": 541,
+    "greet_help": 535,
+    "other": 581,
+    "booking": 710,
+    "activities": 2
+   },
+   "per_intent_raw_correct": {
+    "plan_trip": 394,
+    "edit_plan": 456,
+    "discover": 465,
+    "compare": 603,
+    "get_there": 512,
+    "food": 704,
+    "budget": 474,
+    "place_info": 305,
+    "nearby_help": 619,
+    "weather": 544,
+    "greet_help": 559,
+    "other": 547,
+    "booking": 710,
+    "activities": 30
+   },
+   "per_intent_support": {
+    "plan_trip": 720,
+    "edit_plan": 720,
+    "discover": 720,
+    "compare": 720,
+    "get_there": 720,
+    "food": 720,
+    "budget": 720,
+    "place_info": 720,
+    "nearby_help": 720,
+    "weather": 720,
+    "greet_help": 720,
+    "other": 720,
+    "booking": 720,
+    "activities": 720
+   },
+   "confusion_gated": {
+    "plan_trip": {
+     "budget": 287,
+     "plan_trip": 376,
+     "other": 36,
+     "compare": 13,
+     "get_there": 5,
+     "edit_plan": 2,
+     "activities": 1
+    },
+    "edit_plan": {
+     "edit_plan": 428,
+     "plan_trip": 146,
+     "other": 144,
+     "food": 1,
+     "get_there": 1
+    },
+    "discover": {
+     "activities": 190,
+     "discover": 366,
+     "booking": 1,
+     "other": 159,
+     "food": 3,
+     "nearby_help": 1
+    },
+    "compare": {
+     "compare": 571,
+     "discover": 14,
+     "plan_trip": 35,
+     "other": 46,
+     "budget": 46,
+     "get_there": 6,
+     "edit_plan": 2
+    },
+    "get_there": {
+     "get_there": 444,
+     "other": 259,
+     "food": 1,
+     "activities": 8,
+     "nearby_help": 7,
+     "compare": 1
+    },
+    "food": {
+     "food": 697,
+     "other": 16,
+     "discover": 7
+    },
+    "budget": {
+     "other": 195,
+     "budget": 448,
+     "plan_trip": 60,
+     "place_info": 5,
+     "compare": 10,
+     "food": 1,
+     "discover": 1
+    },
+    "place_info": {
+     "other": 530,
+     "place_info": 120,
+     "discover": 34,
+     "compare": 7,
+     "activities": 8,
+     "get_there": 10,
+     "edit_plan": 2,
+     "food": 5,
+     "greet_help": 2,
+     "budget": 1,
+     "booking": 1
+    },
+    "nearby_help": {
+     "nearby_help": 565,
+     "food": 19,
+     "other": 126,
+     "discover": 1,
+     "activities": 7,
+     "compare": 1,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 541,
+     "other": 81,
+     "place_info": 78,
+     "discover": 18,
+     "edit_plan": 1,
+     "booking": 1
+    },
+    "greet_help": {
+     "other": 185,
+     "greet_help": 535
+    },
+    "booking": {
+     "booking": 710,
+     "other": 5,
+     "plan_trip": 5
+    },
+    "activities": {
+     "other": 582,
+     "discover": 94,
+     "place_info": 1,
+     "compare": 24,
+     "food": 7,
+     "plan_trip": 6,
+     "activities": 2,
+     "edit_plan": 1,
+     "booking": 1,
+     "weather": 1,
+     "greet_help": 1
+    },
+    "other": {
+     "other": 581,
+     "edit_plan": 47,
+     "greet_help": 92
+    }
+   },
+   "confusion_raw": {
+    "plan_trip": {
+     "budget": 291,
+     "plan_trip": 394,
+     "compare": 20,
+     "get_there": 6,
+     "other": 2,
+     "greet_help": 1,
+     "edit_plan": 3,
+     "discover": 1,
+     "activities": 2
+    },
+    "edit_plan": {
+     "edit_plan": 456,
+     "plan_trip": 195,
+     "other": 31,
+     "get_there": 29,
+     "food": 5,
+     "weather": 1,
+     "compare": 3
+    },
+    "discover": {
+     "activities": 194,
+     "discover": 465,
+     "booking": 2,
+     "other": 39,
+     "food": 8,
+     "compare": 1,
+     "nearby_help": 9,
+     "greet_help": 1,
+     "edit_plan": 1
+    },
+    "compare": {
+     "compare": 603,
+     "discover": 16,
+     "plan_trip": 38,
+     "weather": 2,
+     "budget": 47,
+     "get_there": 6,
+     "other": 3,
+     "edit_plan": 5
+    },
+    "get_there": {
+     "get_there": 512,
+     "food": 13,
+     "discover": 20,
+     "nearby_help": 74,
+     "activities": 54,
+     "other": 27,
+     "compare": 13,
+     "greet_help": 1,
+     "edit_plan": 4,
+     "weather": 1,
+     "place_info": 1
+    },
+    "food": {
+     "food": 704,
+     "other": 6,
+     "discover": 9,
+     "greet_help": 1
+    },
+    "budget": {
+     "compare": 42,
+     "budget": 474,
+     "plan_trip": 61,
+     "food": 11,
+     "other": 68,
+     "discover": 9,
+     "nearby_help": 1,
+     "get_there": 3,
+     "place_info": 35,
+     "activities": 3,
+     "edit_plan": 7,
+     "weather": 4,
+     "greet_help": 2
+    },
+    "place_info": {
+     "place_info": 305,
+     "compare": 65,
+     "discover": 111,
+     "activities": 54,
+     "other": 93,
+     "edit_plan": 15,
+     "greet_help": 15,
+     "get_there": 33,
+     "food": 13,
+     "weather": 10,
+     "budget": 3,
+     "nearby_help": 1,
+     "booking": 1,
+     "plan_trip": 1
+    },
+    "nearby_help": {
+     "nearby_help": 619,
+     "food": 28,
+     "activities": 33,
+     "other": 25,
+     "discover": 6,
+     "compare": 8,
+     "booking": 1
+    },
+    "weather": {
+     "weather": 544,
+     "place_info": 93,
+     "discover": 54,
+     "other": 16,
+     "compare": 4,
+     "budget": 2,
+     "edit_plan": 1,
+     "activities": 4,
+     "get_there": 1,
+     "booking": 1
+    },
+    "greet_help": {
+     "other": 161,
+     "greet_help": 559
+    },
+    "booking": {
+     "booking": 710,
+     "compare": 3,
+     "plan_trip": 6,
+     "food": 1
+    },
+    "activities": {
+     "compare": 157,
+     "other": 81,
+     "discover": 186,
+     "edit_plan": 25,
+     "plan_trip": 41,
+     "weather": 34,
+     "place_info": 53,
+     "activities": 30,
+     "get_there": 20,
+     "booking": 6,
+     "greet_help": 43,
+     "budget": 2,
+     "food": 34,
+     "nearby_help": 8
+    },
+    "other": {
+     "other": 547,
+     "edit_plan": 68,
+     "greet_help": 104,
+     "discover": 1
+    }
+   }
+  }
+ },
+ "watch_confusions": {
+  "owner41": {
+   "baseline": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 1
+   },
+   "baseline_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 1
+   },
+   "v1": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 2,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 2
+   },
+   "v1_raw": {
+    "plan_trip_to_budget": 1,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 2
+   },
+   "v2a": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 2,
+    "place_info_to_discover": 0
+   },
+   "v2a_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "v2d": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "v2d_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 2,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   }
+  },
+  "instinct102": {
+   "baseline": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "baseline_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 1
+   },
+   "v1": {
+    "plan_trip_to_budget": 2,
+    "plan_trip_to_other": 1,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 3,
+    "place_info_to_discover": 0
+   },
+   "v1_raw": {
+    "plan_trip_to_budget": 2,
+    "plan_trip_to_other": 1,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 0
+   },
+   "v2a": {
+    "plan_trip_to_budget": 3,
+    "plan_trip_to_other": 2,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "v2a_raw": {
+    "plan_trip_to_budget": 3,
+    "plan_trip_to_other": 1,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "v2d": {
+    "plan_trip_to_budget": 1,
+    "plan_trip_to_other": 2,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   },
+   "v2d_raw": {
+    "plan_trip_to_budget": 1,
+    "plan_trip_to_other": 1,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 1,
+    "place_info_to_other": 1,
+    "place_info_to_discover": 1
+   }
+  },
+  "synthetic3000": {
+   "baseline": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "baseline_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v1": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v1_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 0,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v2a": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v2a_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v2d": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   },
+   "v2d_raw": {
+    "plan_trip_to_budget": 0,
+    "plan_trip_to_other": 0,
+    "activities_to_discover": 1,
+    "activities_to_other": 0,
+    "discover_to_activities": 0,
+    "place_info_to_other": 0,
+    "place_info_to_discover": 0
+   }
+  },
+  "dialect10080": {
+   "baseline": {
+    "plan_trip_to_budget": 6,
+    "plan_trip_to_other": 78,
+    "activities_to_discover": 62,
+    "activities_to_other": 206,
+    "discover_to_activities": 143,
+    "place_info_to_other": 75,
+    "place_info_to_discover": 3
+   },
+   "baseline_raw": {
+    "plan_trip_to_budget": 12,
+    "plan_trip_to_other": 4,
+    "activities_to_discover": 89,
+    "activities_to_other": 29,
+    "discover_to_activities": 146,
+    "place_info_to_other": 21,
+    "place_info_to_discover": 6
+   },
+   "v1": {
+    "plan_trip_to_budget": 192,
+    "plan_trip_to_other": 322,
+    "activities_to_discover": 20,
+    "activities_to_other": 443,
+    "discover_to_activities": 138,
+    "place_info_to_other": 343,
+    "place_info_to_discover": 15
+   },
+   "v1_raw": {
+    "plan_trip_to_budget": 257,
+    "plan_trip_to_other": 61,
+    "activities_to_discover": 84,
+    "activities_to_other": 61,
+    "discover_to_activities": 145,
+    "place_info_to_other": 43,
+    "place_info_to_discover": 41
+   },
+   "v2a": {
+    "plan_trip_to_budget": 331,
+    "plan_trip_to_other": 56,
+    "activities_to_discover": 95,
+    "activities_to_other": 574,
+    "discover_to_activities": 195,
+    "place_info_to_other": 502,
+    "place_info_to_discover": 33
+   },
+   "v2a_raw": {
+    "plan_trip_to_budget": 342,
+    "plan_trip_to_other": 5,
+    "activities_to_discover": 199,
+    "activities_to_other": 49,
+    "discover_to_activities": 199,
+    "place_info_to_other": 69,
+    "place_info_to_discover": 93
+   },
+   "v2d": {
+    "plan_trip_to_budget": 287,
+    "plan_trip_to_other": 36,
+    "activities_to_discover": 94,
+    "activities_to_other": 582,
+    "discover_to_activities": 190,
+    "place_info_to_other": 530,
+    "place_info_to_discover": 34
+   },
+   "v2d_raw": {
+    "plan_trip_to_budget": 291,
+    "plan_trip_to_other": 2,
+    "activities_to_discover": 186,
+    "activities_to_other": 81,
+    "discover_to_activities": 194,
+    "place_info_to_other": 93,
+    "place_info_to_discover": 111
+   }
+  }
+ },
+ "verdict": {
+  "dialect10080": "v2d BEATS v1 and baseline, gated and raw; beats v2a by +0.4 gated / +0.7 raw (V).",
+  "owner41": "v2d beats v1 (73.2% vs 65.9% gated) but trails baseline by 1 row (30/41 vs 31/41) (V).",
+  "instinct102": "v2d beats v1 (76.5% vs 63.7% gated) and v2a (75.5%) but trails baseline (88.2%) (V).",
+  "synthetic3000": "v2d 99.7% gated/raw — 9 rows below v1 (100.0% gated), 4 below baseline/v2a (99.8%) (V).",
+  "activities_dialect": "STILL BROKEN: 2/720 gated, 30/720 raw — structural corpus problem, same as v1/v2a (V).",
+  "plan_trip_dialect": "Improved vs v2a: 376/720 gated (v2a 310), 394/720 raw (v2a 330); plan_trip->budget still 287 gated / 291 raw (V)."
+ },
+ "files_written": {
+  "model-v2.json": {
+   "sha256": "b1376c792da533caffbab4954136aed44280f5cfe8b5a0bc93de44f27bf0bf41",
+   "bytes": 2279133
+  },
+  "train_intent_v2.js": {
+   "sha256": "5e1f24fa7eebd9180f4b4ab2da5441ed762ca2b915a5ec86e91bd19dfef10638",
+   "bytes": 15012
+  },
+  "training-data-v2d/train-v2d.csv": {
+   "sha256": "251316f9ed514e9c346026cad2ac4e8f8e4c01f1bcae2e1c12afb9a61c74b2c0",
+   "bytes": 12186534,
+   "rows": 128508
+  },
+  "training-data-v2d/MANIFEST.json": {
+   "sha256": "86b89c267ddcf5dfbcad3b53064527471841e3ebab434dad5b91283007a04cc8"
+  },
+  "training-data-v2d/MIX.md": {
+   "sha256": "8afaa98dae26a3b1f7c27f2a39d36a24598c3e0417bec73be6743464b79eeaf3"
+  },
+  "eval-v2/v2d-owner41.json": {
+   "sha256": "8fccf56782e9f25e2f84fe6f1572ac439172539250cf523eebb7f995135ceb89"
+  },
+  "eval-v2/v2d-instinct102.json": {
+   "sha256": "043121e4fd8d7b9e18b1edea287f6fa5b78802246e7ee5d030c6bc5f2ef0055c"
+  },
+  "eval-v2/v2d-synthetic3000.json": {
+   "sha256": "724081621d05bbb75d2f11194f71930be1af087df41865c8478c856ece27490c"
+  },
+  "eval-v2/v2d-dialect10080.json": {
+   "sha256": "0fa901d05077a4c1a3869acaf39f89405324cb15208d5217340ff2c68cd8212f"
+  },
+  "eval-v2/compare-v2d.json": {
+   "sha256": "650129dd42f45be07c71c7c614993b95c9bd8cad4e724fcbb54093746f889914"
+  },
+  "eval-v2/compare-v2d.md": {
+   "sha256": "58280421400c6c8acd183d648dea547d4a8f092b53b6f6ddd8c35844c26135d7"
+  }
+ }
+}
