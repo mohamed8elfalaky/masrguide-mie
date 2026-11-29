@@ -6840,7 +6840,12 @@ function botGtUseLocation(){
     bot.answers.gt = bot.answers.gt || {};
     bot.answers.gt.govId = near.govId; bot.answers.gt.town = near.town;
     bot.answers.gt.deviceLoc = loc; bot.answers.gt.deviceNear = near;
-    botGtShowAnswer();
+    /* Item 5: the place comes AFTER the origin now, so a device fix
+       lands on the place question (not the answer) unless a place is
+       already set. botGtShowAnswer still renders from the device
+       (gtAnswerHTMLDevice) once the place is picked. */
+    if(bot.answers.gt.placeId) botGtShowAnswer();
+    else botTypingThen(botAskGtPlace, 300);
   }, function(reason){
     botSay(esc(botLocFailText(reason)));
   });
@@ -7596,7 +7601,7 @@ function botPanelClick(e){
   else if(act==="mode-go"){
     botSay(esc(t("gtBotGo")), "user");
     bot.answers.gt = {};
-    botTypingThen(function(){ botGtEnsureData(botAskGtPlace); }, 300);
+    botTypingThen(function(){ botGtEnsureData(botAskGtGov); }, 300);
   }
   else if(act==="gt-place-go"){
     var _pe = document.getElementById("bot-gt-place");
@@ -7605,7 +7610,11 @@ function botPanelClick(e){
     bot.answers.gt.placeId = _pid;
     var _pp = getPlace(_pid);
     botSay(esc(_pp ? placeText(_pp,"name") : _pid), "user");
-    botTypingThen(botAskGtGov, 300);
+    /* Item 5: the place is the LAST step, so show the answer directly —
+       botGtShowAnswer already has its own typing pause. (Routing through
+       botTypingThen here would double the delay and leave a stale
+       callback pending when the bot restarts.) */
+    botGtShowAnswer();
   }
   else if(act==="gt-gov-go"){
     var _ge = document.getElementById("bot-gt-gov");
@@ -7621,7 +7630,10 @@ function botPanelClick(e){
     bot.answers.gt.govId = "cairo";
     var _cg = gtGovById("cairo");
     bot.answers.gt.town = _cg ? gtCapitalTown(_cg) : null;
-    botGtShowAnswer();
+    /* Item 5: the place comes AFTER the origin now, so a skip lands on
+       the place question (not the answer) unless a place is already set. */
+    if(bot.answers.gt.placeId) botGtShowAnswer();
+    else botTypingThen(botAskGtPlace, 300);
   }
   else if(act==="gt-town-go"){
     var _te = document.getElementById("bot-gt-town");
@@ -7632,7 +7644,7 @@ function botPanelClick(e){
     if(!_tw) return;
     bot.answers.gt.town = _tw;
     botSay(esc(lang==="ar" ? (_tw.nameAr||_tw.nameEn) : (_tw.nameEn||_tw.nameAr)), "user");
-    botGtShowAnswer();
+    botTypingThen(botAskGtPlace, 300);
   }
   else if(act==="continue"){
     botSay(esc(botText("botContinue")), "user");
