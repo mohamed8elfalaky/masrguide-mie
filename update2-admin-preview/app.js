@@ -101,6 +101,28 @@ function refreshAdminRole(){
     var badge = $("#user-role"); if(badge) badge.textContent = roleBadgeText(res);
   });
 }
+/* ---------- real Google sign-in (flag ON only) ----------
+   The stub form is hidden when the flag is ON (see boot); this button is the
+   only way in. MGAuth.signInWithGoogle does the popup (redirect fallback),
+   the admin check (mg_admins) and the blocked check (mg_users). A signed-in
+   user who is NOT an admin is signed out and refused here — the admin preview
+   admits admins only (the user app admits any signed-in user). */
+function signInWithGoogleReal(){
+  var m = $("#login-msg");
+  if(!window.MGAuth) return;
+  window.MGAuth.signInWithGoogle().then(function(res){
+    if(!res || !res.user) return; /* redirect flow: the result arrives on the next load */
+    if(!res.admin || !res.admin.role){
+      return window.MGAuth.signOut().then(function(){
+        if(m){ m.textContent = "هذا الحساب ليس إدارياً • This account is not an admin."; m.hidden = false; }
+      });
+    }
+    adminRes = res.admin;
+    render();
+  }).catch(function(err){
+    if(m){ m.textContent = String(err && err.message ? err.message : err); m.hidden = false; }
+  });
+}
 
 /* ---------- accounts (mock + local overrides) ---------- */
 function overrides(){ return lsGet(ACCOUNTS_KEY, {}) || {}; }
@@ -251,6 +273,32 @@ function render(){
   showSection(currentSec);
 }
 function boot(){
+  if(window.MGAuth && window.MGAuth.isRealAuth()){
+    /* Real auth ON: the stub path is REMOVED — hide the stub form, show the
+       real Google button. The stub login is unreachable while the flag is on. */
+    var stubForm = $("#stub-login-form"); if(stubForm) stubForm.hidden = true;
+    var gBtn = $("#btn-google-real");
+    if(gBtn){ gBtn.hidden = false; gBtn.addEventListener("click", signInWithGoogleReal); }
+    var note = $("#real-auth-note"); if(note) note.hidden = false;
+    var sub = $("#login-sub");
+    if(sub) sub.textContent = "مصادقة حقيقية عبر Firebase — سجّل الدخول بحساب Google. لا دخول تجريبي هنا.";
+    /* Pick up a redirect sign-in result (popup fell back to redirect). */
+    window.MGAuth.getRedirectResult().then(function(res){
+      if(res && res.user){
+        if(!res.admin || !res.admin.role){
+          return window.MGAuth.signOut().then(function(){
+            var m = $("#login-msg");
+            if(m){ m.textContent = "هذا الحساب ليس إدارياً • This account is not an admin."; m.hidden = false; }
+          });
+        }
+        adminRes = res.admin;
+        render();
+      }
+    }).catch(function(err){
+      var m = $("#login-msg");
+      if(m){ m.textContent = String(err && err.message ? err.message : err); m.hidden = false; }
+    });
+  }
   $("#btn-login").addEventListener("click", function(){
     var email = $("#login-email").value;
     var m = $("#login-msg");

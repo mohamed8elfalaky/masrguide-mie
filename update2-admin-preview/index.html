@@ -15,13 +15,17 @@
   <div class="login-card">
     <div class="login-logo">🇪🇬 MasrGuide</div>
     <h1>لوحة تحكم الإدارة — معاينة</h1>
-    <p class="muted">دخول تجريبي — جلسة محلية فقط على هذا الجهاز. لا Firebase، لا حساب حقيقي، ولا كلمة مرور حقيقية.</p>
+    <p id="login-sub" class="muted">دخول تجريبي — جلسة محلية فقط على هذا الجهاز. لا Firebase، لا حساب حقيقي، ولا كلمة مرور حقيقية.</p>
+    <div id="stub-login-form">
     <label>البريد الإلكتروني</label>
     <input id="login-email" type="email" dir="ltr" value="admin@masrguide.preview" autocomplete="username">
     <label>كلمة المرور (تجريبية — أي قيمة مقبولة)</label>
     <input id="login-pass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
     <button id="btn-login" class="btn primary block">دخول</button>
     <p class="tiny muted">الحساب التجريبي: admin@masrguide.preview — الدخول من هذا النموذج فقط. تُفحص صلاحية الإدارة بنفس منطق موقع الإدارة الحقيقي (MGAuth: المالك بالبريد/UID، أو وثيقة mg_admins) — أي بريد آخر ليس إدارياً في هذه المعاينة.</p>
+    </div>
+    <button id="btn-google-real" class="btn primary block" hidden>تسجيل الدخول عبر Google (حقيقي)</button>
+    <p id="real-auth-note" class="tiny muted" hidden>المصادقة الحقيقية مفعّلة (?auth=real) — الدخول عبر Google فقط، ولا يوجد دخول تجريبي هنا. يتطلب إعداد Firebase (انظر update2-preview-auth-setup.md).</p>
     <div id="login-msg" class="msg" hidden></div>
   </div>
 </div>
