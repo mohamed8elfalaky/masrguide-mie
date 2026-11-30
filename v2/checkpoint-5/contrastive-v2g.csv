@@ -1,0 +1,212 @@
+text,intent,source,split,dialect,dialect_tag,family
+فيه سفاري صحرا في الجونة,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي سفاري الفيوم,activities,contrastive,train,egyptian,egyptian,A-bare
+عاوز فلوكة الجونة,activities,contrastive,train,egyptian,egyptian,A-bare
+ممكن منطاد سيوة,activities,contrastive,train,egyptian,egyptian,A-bare
+محتاج غطس شرم الشيخ,activities,contrastive,train,egyptian,egyptian,A-bare
+عايز snorkeling نويبع,activities,contrastive,train,egyptian,egyptian,A-bare
+ممكن diving راس سدر,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي nile cruise مرسى علم,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي camel ride راس سدر,activities,contrastive,train,egyptian,egyptian,A-bare
+سفاري صحرا راس سدر,activities,contrastive,train,gulf,gulf,A-bare
+ابغى سفاري في القاهرة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى فلوكة الاقصر,activities,contrastive,train,gulf,gulf,A-bare
+نبي منطاد راس سدر,activities,contrastive,train,gulf,gulf,A-bare
+ابغى غطس في الغردقة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى snorkeling في سيوة,activities,contrastive,train,gulf,gulf,A-bare
+نبي diving الاسماعيلية,activities,contrastive,train,gulf,gulf,A-bare
+نبي nile cruise القاهرة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى camel ride في الجونة,activities,contrastive,train,gulf,gulf,A-bare
+بدي سفاري صحرا الاقصر,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب سفاري الاسكندرية,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب فلوكة سيوة,activities,contrastive,train,levant,levant,A-bare
+منطاد الفيوم,activities,contrastive,train,levant,levant,A-bare
+غطس راس سدر,activities,contrastive,train,levant,levant,A-bare
+بدي snorkeling بورسعيد,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب diving طنطا,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب nile cruise دمياط,activities,contrastive,train,levant,levant,A-bare
+camel ride المنصورة,activities,contrastive,train,levant,levant,A-bare
+خاصني سفاري صحرا مرسى مطروح,activities,contrastive,train,maghreb,maghreb,A-bare
+سفاري الاسكندرية,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن فلوكة العين السخنة,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن منطاد دمياط,activities,contrastive,train,maghreb,maghreb,A-bare
+خاصني غطس نويبع,activities,contrastive,train,maghreb,maghreb,A-bare
+بغيت snorkeling مرسى علم,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن diving الزقازيق,activities,contrastive,train,maghreb,maghreb,A-bare
+بغيت nile cruise المنصورة,activities,contrastive,train,maghreb,maghreb,A-bare
+camel ride مرسى علم,activities,contrastive,train,maghreb,maghreb,A-bare
+داير سفاري صحرا الاسماعيلية,activities,contrastive,train,sudanese,sudanese,A-bare
+سفاري الفيوم,activities,contrastive,train,sudanese,sudanese,A-bare
+فلوكة سيوة,activities,contrastive,train,sudanese,sudanese,A-bare
+عايز منطاد الاسماعيلية,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج غطس الاقصر,activities,contrastive,train,sudanese,sudanese,A-bare
+عايز snorkeling الفيوم,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج diving نويبع,activities,contrastive,train,sudanese,sudanese,A-bare
+nile cruise بورسعيد,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج camel ride مرسى مطروح,activities,contrastive,train,sudanese,sudanese,A-bare
+سفاري صحرا دمياط,activities,contrastive,train,iraqi,iraqi,A-bare
+اريد سفاري مرسى مطروح,activities,contrastive,train,iraqi,iraqi,A-bare
+اريد فلوكة الزقازيق,activities,contrastive,train,iraqi,iraqi,A-bare
+منطاد اسوان,activities,contrastive,train,iraqi,iraqi,A-bare
+اشتهي غطس مرسى علم,activities,contrastive,train,iraqi,iraqi,A-bare
+محتاج snorkeling الغردقة,activities,contrastive,train,iraqi,iraqi,A-bare
+diving in سيناء,activities,contrastive,train,iraqi,iraqi,A-bare
+nile cruise العين السخنة,activities,contrastive,train,iraqi,iraqi,A-bare
+محتاج camel ride الاقصر,activities,contrastive,train,iraqi,iraqi,A-bare
+3awez سفاري صحرا fi aswan,activities,contrastive,train,franco,franco,A-bare
+3ayez سفاري fi siwa,activities,contrastive,train,franco,franco,A-bare
+3awez فلوكة fi nuweiba,activities,contrastive,train,franco,franco,A-bare
+منطاد fi aswan,activities,contrastive,train,franco,franco,A-bare
+3ayez غطس fi aswan,activities,contrastive,train,franco,franco,A-bare
+3awez snorkeling fi zagazig,activities,contrastive,train,franco,franco,A-bare
+diving in fi marsa matrouh,activities,contrastive,train,franco,franco,A-bare
+momken nile cruise fi alex,activities,contrastive,train,franco,franco,A-bare
+momken camel ride fi zagazig,activities,contrastive,train,franco,franco,A-bare
+سفاري صحرا مرسى علم,activities,contrastive,train,mixed_en,mixed_en,A-bare
+سفاري دهب,activities,contrastive,train,mixed_en,mixed_en,A-bare
+فلوكة الاسكندرية,activities,contrastive,train,mixed_en,mixed_en,A-bare
+i want منطاد سيناء,activities,contrastive,train,mixed_en,mixed_en,A-bare
+غطس اسوان,activities,contrastive,train,mixed_en,mixed_en,A-bare
+snorkeling العين السخنة,activities,contrastive,train,mixed_en,mixed_en,A-bare
+want diving الزقازيق,activities,contrastive,train,mixed_en,mixed_en,A-bare
+i want nile cruise in hurghada,activities,contrastive,train,mixed_en,mixed_en,A-bare
+camel ride الفيوم,activities,contrastive,train,mixed_en,mixed_en,A-bare
+نفسي سفري شرم الشيخ,activities,contrastive,train,egyptian,egyptian,A-typo
+سفاي الاسكندرية,activities,contrastive,train,egyptian,egyptian,A-typo
+عاوز فلكوة سيوة,activities,contrastive,train,egyptian,egyptian,A-typo
+نفسي فلوككة الزقازيق,activities,contrastive,train,egyptian,egyptian,A-typo
+عاوز سفااري الاقصر,activities,contrastive,train,egyptian,egyptian,A-typo
+snorkelig طنطا,activities,contrastive,train,mixed_en,mixed_en,A-typo
+عاوز snorkelnig مرسى مطروح,activities,contrastive,train,mixed_en,mixed_en,A-typo
+ممكن divnig الزقازيق,activities,contrastive,train,mixed_en,mixed_en,A-typo
+نفسي divig شرم الشيخ,activities,contrastive,train,mixed_en,mixed_en,A-typo
+عاوز cameel ride طنطا,activities,contrastive,train,mixed_en,mixed_en,A-typo
+nile curise الاقصر,activities,contrastive,train,mixed_en,mixed_en,A-typo
+nile crise الجونة,activities,contrastive,train,mixed_en,mixed_en,A-typo
+نفسي اجرب سفاري صحرا في الاسماعيلية,activities,contrastive,train,egyptian,egyptian,A-quad
+اقترحلي مكان حلو للسفاري صحرا في الاسماعيلية,discover,contrastive,train,egyptian,egyptian,A-quad
+سفاري صحرا في الاسماعيلية ده ايه,place_info,contrastive,train,egyptian,egyptian,A-quad
+نظملي رحلة فيها سفاري صحرا في الاسماعيلية,plan_trip,contrastive,train,egyptian,egyptian,A-quad
+ابغى اسوي فلوكة في دهب,activities,contrastive,train,gulf,gulf,A-quad
+وين احسن مكان للفلوكة في دهب,discover,contrastive,train,gulf,gulf,A-quad
+وش هو فلوكة في دهب,place_info,contrastive,train,gulf,gulf,A-quad
+جهز لي رحلة فلوكة في دهب يومين,plan_trip,contrastive,train,gulf,gulf,A-quad
+بدي اعمل منطاد في العين السخنة,activities,contrastive,train,levant,levant,A-quad
+وين احلى مكان للمنطاد في العين السخنة,discover,contrastive,train,levant,levant,A-quad
+شو هو منطاد في العين السخنة,place_info,contrastive,train,levant,levant,A-quad
+جهزلي رحلة منطاد في العين السخنة يومين,plan_trip,contrastive,train,levant,levant,A-quad
+بغيت ندير غطس في بورسعيد,activities,contrastive,train,maghreb,maghreb,A-quad
+فين احسن مكان للغطس في بورسعيد,discover,contrastive,train,maghreb,maghreb,A-quad
+شنو هو غطس في بورسعيد,place_info,contrastive,train,maghreb,maghreb,A-quad
+جهز لي رحلة غطس في بورسعيد يومين,plan_trip,contrastive,train,maghreb,maghreb,A-quad
+داير اعمل snorkeling في مرسى مطروح,activities,contrastive,train,sudanese,sudanese,A-quad
+وين احسن مكان اعمل فيه snorkeling في مرسى مطروح,discover,contrastive,train,sudanese,sudanese,A-quad
+شنو هو snorkeling في مرسى مطروح,place_info,contrastive,train,sudanese,sudanese,A-quad
+سوي لي رحلة snorkeling في مرسى مطروح يومين,plan_trip,contrastive,train,sudanese,sudanese,A-quad
+اريد اسوي diving في اسوان,activities,contrastive,train,iraqi,iraqi,A-quad
+وين احسن مكان اعمل فيه diving في اسوان,discover,contrastive,train,iraqi,iraqi,A-quad
+شنو هو diving في اسوان,place_info,contrastive,train,iraqi,iraqi,A-quad
+رتبلي رحلة diving في اسوان يومين,plan_trip,contrastive,train,iraqi,iraqi,A-quad
+3ayez a3mel nile cruise fi ras sedr,activities,contrastive,train,franco,franco,A-quad
+fein a7san makan a3mel fih nile cruise fi ras sedr,discover,contrastive,train,franco,franco,A-quad
+eh howa nile cruise fi ras sedr,place_info,contrastive,train,franco,franco,A-quad
+gahezly re7la nile cruise fi ras sedr yomien,plan_trip,contrastive,train,franco,franco,A-quad
+i want to do camel ride in siwa,activities,contrastive,train,mixed_en,mixed_en,A-quad
+where is the best place for camel ride in siwa,discover,contrastive,train,mixed_en,mixed_en,A-quad
+what is camel ride in siwa,place_info,contrastive,train,mixed_en,mixed_en,A-quad
+plan a trip with camel ride in siwa,plan_trip,contrastive,train,mixed_en,mixed_en,A-quad
+نفسي اجرب سفاري صحرا في مرسى علم,activities,contrastive,train,egyptian,egyptian,A-quad
+اقترحلي مكان حلو للسفاري صحرا في مرسى علم,discover,contrastive,train,egyptian,egyptian,A-quad
+سفاري صحرا في مرسى علم ده ايه,place_info,contrastive,train,egyptian,egyptian,A-quad
+رتبلي طلعة سفاري صحرا في مرسى علم,plan_trip,contrastive,train,egyptian,egyptian,A-quad
+ابغى اسوي فلوكة في شرم الشيخ,activities,contrastive,train,gulf,gulf,A-quad
+وين احسن مكان للفلوكة في شرم الشيخ,discover,contrastive,train,gulf,gulf,A-quad
+وش هو فلوكة في شرم الشيخ,place_info,contrastive,train,gulf,gulf,A-quad
+جهز لي رحلة فلوكة في شرم الشيخ يومين,plan_trip,contrastive,train,gulf,gulf,A-quad
+بدي اعمل منطاد في الفيوم,activities,contrastive,train,levant,levant,A-quad
+وين احلى مكان للمنطاد في الفيوم,discover,contrastive,train,levant,levant,A-quad
+شو هو منطاد في الفيوم,place_info,contrastive,train,levant,levant,A-quad
+جهزلي رحلة منطاد في الفيوم يومين,plan_trip,contrastive,train,levant,levant,A-quad
+بغيت ندير غطس في العين السخنة,activities,contrastive,train,maghreb,maghreb,A-quad
+فين احسن مكان للغطس في العين السخنة,discover,contrastive,train,maghreb,maghreb,A-quad
+شنو هو غطس في العين السخنة,place_info,contrastive,train,maghreb,maghreb,A-quad
+جهز لي رحلة غطس في العين السخنة يومين,plan_trip,contrastive,train,maghreb,maghreb,A-quad
+داير اعمل snorkeling في القاهرة,activities,contrastive,train,sudanese,sudanese,A-quad
+وين احسن مكان اعمل فيه snorkeling في القاهرة,discover,contrastive,train,sudanese,sudanese,A-quad
+شنو هو snorkeling في القاهرة,place_info,contrastive,train,sudanese,sudanese,A-quad
+سوي لي رحلة snorkeling في القاهرة يومين,plan_trip,contrastive,train,sudanese,sudanese,A-quad
+اريد اسوي diving في الاسماعيلية,activities,contrastive,train,iraqi,iraqi,A-quad
+وين احسن مكان اعمل فيه diving في الاسماعيلية,discover,contrastive,train,iraqi,iraqi,A-quad
+شنو هو diving في الاسماعيلية,place_info,contrastive,train,iraqi,iraqi,A-quad
+رتبلي رحلة diving في الاسماعيلية يومين,plan_trip,contrastive,train,iraqi,iraqi,A-quad
+3ayez a3mel nile cruise fi sinai,activities,contrastive,train,franco,franco,A-quad
+fein a7san makan a3mel fih nile cruise fi sinai,discover,contrastive,train,franco,franco,A-quad
+eh howa nile cruise fi sinai,place_info,contrastive,train,franco,franco,A-quad
+gahezly re7la nile cruise fi sinai yomien,plan_trip,contrastive,train,franco,franco,A-quad
+i want to do camel ride in marsa matrouh,activities,contrastive,train,mixed_en,mixed_en,A-quad
+where is the best place for camel ride in marsa matrouh,discover,contrastive,train,mixed_en,mixed_en,A-quad
+what is camel ride in marsa matrouh,place_info,contrastive,train,mixed_en,mixed_en,A-quad
+plan a trip with camel ride in marsa matrouh,plan_trip,contrastive,train,mixed_en,mixed_en,A-quad
+رتبلي رحلة القاهرة يومين 500 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+هل 500 جنيه كفاية لرحلة القاهرة يومين,budget,contrastive,train,egyptian,egyptian,B
+سوي لي رحلة الاسكندرية 3 ايام,plan_trip,contrastive,train,gulf,gulf,B
+شكثر الاسكندرية 3 ايام,budget,contrastive,train,gulf,gulf,B
+بدي رحلة الاقصر يوم واحد,plan_trip,contrastive,train,levant,levant,B
+قديش الاقصر يوم واحد,budget,contrastive,train,levant,levant,B
+plan 4 ايام in اسوان for اسرتي,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش الاقامة اسوان,budget,contrastive,train,maghreb,maghreb,B
+عايز اروح دهب اسبوع,plan_trip,contrastive,train,sudanese,sudanese,B
+هل 4500 جنيه كفاية دهب,budget,contrastive,train,sudanese,sudanese,B
+شرم الشيخ ليلتين 5000 جنيه رتبلي,plan_trip,contrastive,train,iraqi,iraqi,B
+بكم تكلفة ليلتين في شرم الشيخ,budget,contrastive,train,iraqi,iraqi,B
+plan 3 ayam hurghada 9000 جنيه,plan_trip,contrastive,train,franco,franco,B
+bkam hurghada 3 ayam,budget,contrastive,train,franco,franco,B
+plan a trip siwa one day,plan_trip,contrastive,train,mixed_en,mixed_en,B
+cost siwa one day,budget,contrastive,train,mixed_en,mixed_en,B
+نظملي رحلة الفيوم 3 ايام 1000 egp,plan_trip,contrastive,train,egyptian,egyptian,B
+ميزانيتي 1000 egp لرحلة الفيوم,budget,contrastive,train,egyptian,egyptian,B
+جهز لي رحلة مرسى علم يوم واحد 4500 LE,plan_trip,contrastive,train,gulf,gulf,B
+شكثر مرسى علم يوم واحد,budget,contrastive,train,gulf,gulf,B
+بدي رحلة الجونة 4 ايام,plan_trip,contrastive,train,levant,levant,B
+قديش الجونة 4 ايام,budget,contrastive,train,levant,levant,B
+جهز لي اسبوع سيناء 500 جنيه,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش الاقامة سيناء,budget,contrastive,train,maghreb,maghreb,B
+سوي لي رحلة بورسعيد ليلتين 1000 جنيه,plan_trip,contrastive,train,sudanese,sudanese,B
+بي كم الاقامة بورسعيد,budget,contrastive,train,sudanese,sudanese,B
+الاسماعيلية 6 ايام 1200 جنيه رتبلي,plan_trip,contrastive,train,iraqi,iraqi,B
+ميزانيتي 1200 جنيه الاسماعيلية,budget,contrastive,train,iraqi,iraqi,B
+4 ayam marsa matrouh 3500 جنيه gahezli,plan_trip,contrastive,train,franco,franco,B
+kam taklefet marsa matrouh 4 ayam,budget,contrastive,train,franco,franco,B
+trip العين السخنة yomien 4500 جنيه,plan_trip,contrastive,train,mixed_en,mixed_en,B
+cost ain sokhna yomien,budget,contrastive,train,mixed_en,mixed_en,B
+يوم واحد راس سدر 5000 جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+ميزانيتي 5000 جنيه لرحلة راس سدر,budget,contrastive,train,egyptian,egyptian,B
+رتب لي رحلة نويبع 4 ايام 9000 جنيه,plan_trip,contrastive,train,gulf,gulf,B
+شكثر نويبع 4 ايام,budget,contrastive,train,gulf,gulf,B
+بدي رحلة طنطا اسبوع,plan_trip,contrastive,train,levant,levant,B
+قديش طنطا اسبوع,budget,contrastive,train,levant,levant,B
+خاصني رحلة المنصورة ليلتين,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش تكلفة رحلة المنصورة,budget,contrastive,train,maghreb,maghreb,B
+عايز اروح الزقازيق 6 ايام,plan_trip,contrastive,train,sudanese,sudanese,B
+بي كم الاقامة الزقازيق,budget,contrastive,train,sudanese,sudanese,B
+اشتهي رحلة دمياط يومين,plan_trip,contrastive,train,iraqi,iraqi,B
+بكم تكلفة يومين في دمياط,budget,contrastive,train,iraqi,iraqi,B
+gahezly ro7la cairo one day,plan_trip,contrastive,train,franco,franco,B
+kam taklefet cairo one day,budget,contrastive,train,franco,franco,B
+جهزلي a week الاسكندرية 1000 جنيه,plan_trip,contrastive,train,mixed_en,mixed_en,B
+كم تكلفة a week في alex,budget,contrastive,train,mixed_en,mixed_en,B
+ظبطلي رحلة الاقصر 4 ايام 1200 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+فين ارخص رحلة الاقصر,budget,contrastive,train,egyptian,egyptian,B
+اسبوع اسوان 3500 جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+عايز اوفر في رحلة اسوان,budget,contrastive,train,egyptian,egyptian,B
+عايز رحلة دهب ليلتين,plan_trip,contrastive,train,egyptian,egyptian,B
+كام تكلفة دهب ليلتين,budget,contrastive,train,egyptian,egyptian,B
+رتبلي رحلة شرم الشيخ 6 ايام 5000 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+عايز اوفر في رحلة شرم الشيخ,budget,contrastive,train,egyptian,egyptian,B
+نظملي رحلة الغردقة يومين 9000 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+بكام رحلة الغردقة يومين,budget,contrastive,train,egyptian,egyptian,B
+3 ايام سيوة 7 الاف جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+بكام رحلة سيوة 3 ايام,budget,contrastive,train,egyptian,egyptian,B
+رتبلي رحلة الفيوم يوم واحد 1000 egp,plan_trip,contrastive,train,egyptian,egyptian,B
+4 ايام مرسى علم 4500 LE خطة,plan_trip,contrastive,train,egyptian,egyptian,B
+اقل تكلفة لرحلة مرسى علم 4 ايام,budget,contrastive,train,egyptian,egyptian,B

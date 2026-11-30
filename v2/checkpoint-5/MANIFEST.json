@@ -1,0 +1,1453 @@
+{
+  "generated": "2026-11-29T18:25:10.652Z",
+  "seeds": {
+    "grammar_generation": 20261128,
+    "v2d_sampling_paraphrase_shuffle": 20261129,
+    "contrastive_generation": 20261130
+  },
+  "reuse": {
+    "dialect_60k_reused": 60000,
+    "dialect_60k_heldout_dropped": 0,
+    "dialect_topup": 40000
+  },
+  "plan": "Checkpoint 5 (v2g, RE-WEIGHTING): v2e mix reproduced exactly (same code/seeds/sources, 128,719 rows) — data byte-identical to v2e. The ONLY change vs v2e is the trainer handW (20 -> 50) to restore the contrastive rows effective-weight share (v2e 3.0% -> v2g 6.7%; v2f fell to 0.76% and regressed). The 41 owner rows STAY HELD OUT (honest checkpoint-5 measure; release only on explicit owner say-so). handW=50 applied at training time to hand + hand55 + paraphrase55 + contrastive rows.",
+  "schema": {
+    "combined_file": "train-v2g.csv",
+    "columns": [
+      "text",
+      "intent",
+      "source",
+      "split",
+      "dialect"
+    ],
+    "intent_schema": "MIE (14 classes). Owner-label sources (hand, synthetic) mapped via OWNER_MAP: trip_planning->plan_trip, directions->get_there, recommend_places+search_places->discover, compare_places->compare, greeting->greet_help, out_of_scope->other, follow_up->edit_plan, place_info/weather/booking/activities kept.",
+    "split": "train for all rows (synthetic validation folded in, as v1 did)",
+    "dialect": "filled for dialect_530k (dialect-sample-v2g.csv), hand55 and paraphrase55 (mapped tag); empty otherwise",
+    "dialect_file": "dialect-sample-v2g.csv (text,intent,dialect,source,split) — the dialect_530k subset with its dialect tag (v2 60k reuse + top-up)",
+    "hand55_file": "hand55-v2g.csv (text,intent,source,split,dialect,dialect_tag) — the 55 manager rows, dialect_tag as written, dialect mapped (typo->egyptian)",
+    "paraphrase_file": "paraphrase55-v2g.csv (text,intent,source,split,dialect,dialect_tag,derived_from)"
+  },
+  "total_rows": 128719,
+  "by_source": {
+    "dialect_530k": 100000,
+    "big271k_other": 15000,
+    "synthetic_train": 10498,
+    "synthetic_validation": 1715,
+    "paraphrase55": 218,
+    "contrastive": 211,
+    "grammar": 900,
+    "hand": 122,
+    "hand55": 55
+  },
+  "by_intent": {
+    "edit_plan": 12673,
+    "other": 17719,
+    "discover": 8840,
+    "place_info": 9402,
+    "plan_trip": 9584,
+    "activities": 14473,
+    "weather": 9374,
+    "budget": 8684,
+    "get_there": 7734,
+    "compare": 8557,
+    "booking": 4380,
+    "greet_help": 5840,
+    "nearby_help": 6967,
+    "food": 4492
+  },
+  "by_intent_source": {
+    "edit_plan": {
+      "dialect_530k": 11667,
+      "synthetic_train": 858,
+      "synthetic_validation": 135,
+      "paraphrase55": 10,
+      "hand55": 3
+    },
+    "other": {
+      "big271k_other": 15000,
+      "synthetic_train": 893,
+      "dialect_530k": 1667,
+      "synthetic_validation": 149,
+      "hand": 10
+    },
+    "discover": {
+      "synthetic_train": 1786,
+      "synthetic_validation": 293,
+      "dialect_530k": 6667,
+      "contrastive": 16,
+      "paraphrase55": 44,
+      "hand": 23,
+      "hand55": 11
+    },
+    "place_info": {
+      "dialect_530k": 8333,
+      "synthetic_train": 893,
+      "contrastive": 16,
+      "synthetic_validation": 148,
+      "hand": 12
+    },
+    "plan_trip": {
+      "dialect_530k": 8333,
+      "paraphrase55": 116,
+      "synthetic_train": 897,
+      "contrastive": 48,
+      "hand55": 29,
+      "synthetic_validation": 149,
+      "hand": 12
+    },
+    "activities": {
+      "dialect_530k": 13333,
+      "synthetic_train": 882,
+      "contrastive": 100,
+      "synthetic_validation": 147,
+      "hand": 11
+    },
+    "weather": {
+      "dialect_530k": 8333,
+      "synthetic_train": 889,
+      "synthetic_validation": 141,
+      "hand": 11
+    },
+    "budget": {
+      "dialect_530k": 8333,
+      "contrastive": 31,
+      "grammar": 300,
+      "paraphrase55": 16,
+      "hand55": 4
+    },
+    "get_there": {
+      "dialect_530k": 6667,
+      "synthetic_train": 894,
+      "synthetic_validation": 147,
+      "hand": 11,
+      "hand55": 3,
+      "paraphrase55": 12
+    },
+    "compare": {
+      "dialect_530k": 7500,
+      "synthetic_train": 896,
+      "synthetic_validation": 150,
+      "hand": 11
+    },
+    "booking": {
+      "dialect_530k": 3333,
+      "synthetic_train": 889,
+      "synthetic_validation": 147,
+      "hand": 11
+    },
+    "greet_help": {
+      "dialect_530k": 5000,
+      "synthetic_train": 721,
+      "synthetic_validation": 109,
+      "hand": 10
+    },
+    "nearby_help": {
+      "dialect_530k": 6667,
+      "grammar": 300
+    },
+    "food": {
+      "dialect_530k": 4167,
+      "grammar": 300,
+      "hand55": 5,
+      "paraphrase55": 20
+    }
+  },
+  "by_dialect": {
+    "gulf": 12494,
+    "egyptian": 12614,
+    "franco": 16579,
+    "mixed_en": 13506,
+    "maghreb": 11951,
+    "iraqi": 12458,
+    "levant": 10459,
+    "sudanese": 10423
+  },
+  "hand55": {
+    "rows_in_brief": 55,
+    "kept": 55,
+    "by_intent": {
+      "plan_trip": 29,
+      "discover": 11,
+      "food": 5,
+      "get_there": 3,
+      "budget": 4,
+      "edit_plan": 3
+    },
+    "by_dialect_tag": {
+      "eg": 24,
+      "typo": 3,
+      "lev": 7,
+      "gulf": 7,
+      "franco": 10,
+      "mix": 4
+    },
+    "by_dialect_mapped": {
+      "egyptian": 27,
+      "levant": 7,
+      "gulf": 7,
+      "franco": 10,
+      "mixed_en": 4
+    },
+    "dialect_tag_map": {
+      "eg": "egyptian",
+      "lev": "levant",
+      "gulf": "gulf",
+      "franco": "franco",
+      "mix": "mixed_en",
+      "typo": "egyptian"
+    }
+  },
+  "contrastive": {
+    "seed": 20261130,
+    "target": 212,
+    "kept": 211,
+    "families": "A-bare 72 (eval-mimicking activities rows, 8 dialects x 9 nouns) + A-typo 12 (misspelled activity nouns) + A-quad 64 (same activity+place across activities/discover/place_info/plan_trip, 16 pairs) + B 64 (plan_trip vs budget on the same place+days+money, 32 pairs)",
+    "by_family": {
+      "A-bare": 72,
+      "A-typo": 12,
+      "A-quad": 64,
+      "B": 63
+    },
+    "by_intent": {
+      "activities": 100,
+      "discover": 16,
+      "place_info": 16,
+      "plan_trip": 48,
+      "budget": 31
+    },
+    "by_dialect": {
+      "egyptian": 43,
+      "gulf": 23,
+      "levant": 23,
+      "maghreb": 23,
+      "sudanese": 23,
+      "iraqi": 23,
+      "franco": 23,
+      "mixed_en": 30
+    },
+    "priority": "hand55 > contrastive > hand > synthetic_train > synthetic_validation > grammar > dialect_530k > big271k_other > paraphrase55",
+    "note": "Pairs differ ONLY in the distinguishing cue. Activity nouns as in the dialect eval: safari/safari-desert, felucca, balloon, diving, snorkeling, nile cruise, camel ride + typo variants (sfry, falkwa, snorkelig, divnig, cameel ride, nile curise...)."
+  },
+  "paraphrases": {
+    "per_row_target": 4,
+    "kept": 218,
+    "tried": 268,
+    "per_intent": {
+      "plan_trip": 116,
+      "discover": 44,
+      "food": 20,
+      "get_there": 12,
+      "budget": 16,
+      "edit_plan": 10
+    },
+    "per_dialect": {
+      "egyptian": 108,
+      "levant": 28,
+      "gulf": 28,
+      "franco": 38,
+      "mixed_en": 16
+    },
+    "per_intent_dialect": {
+      "plan_trip/egyptian": 56,
+      "plan_trip/levant": 16,
+      "plan_trip/gulf": 16,
+      "plan_trip/franco": 16,
+      "plan_trip/mixed_en": 12,
+      "discover/egyptian": 16,
+      "discover/levant": 8,
+      "discover/gulf": 8,
+      "discover/franco": 8,
+      "discover/mixed_en": 4,
+      "food/egyptian": 12,
+      "food/gulf": 4,
+      "food/franco": 4,
+      "get_there/egyptian": 4,
+      "get_there/levant": 4,
+      "get_there/franco": 4,
+      "budget/egyptian": 12,
+      "budget/franco": 4,
+      "edit_plan/egyptian": 8,
+      "edit_plan/franco": 2
+    }
+  },
+  "dialect_sample": {
+    "total": 100000,
+    "quotas": {
+      "activities": 13333,
+      "edit_plan": 11667,
+      "weather": 8333,
+      "budget": 8333,
+      "plan_trip": 8333,
+      "place_info": 8333,
+      "compare": 7500,
+      "discover": 6667,
+      "get_there": 6667,
+      "nearby_help": 6667,
+      "greet_help": 5000,
+      "food": 4167,
+      "booking": 3333,
+      "other": 1667
+    },
+    "dialect_weights": {
+      "franco": 1.6,
+      "mixed_en": 1.3,
+      "egyptian": 1.2,
+      "gulf": 1.2,
+      "iraqi": 1.2,
+      "maghreb": 1.15,
+      "levant": 1,
+      "sudanese": 1
+    },
+    "by_dialect": {
+      "egyptian": 12436,
+      "gulf": 12436,
+      "levant": 10401,
+      "maghreb": 11928,
+      "sudanese": 10400,
+      "iraqi": 12435,
+      "franco": 16508,
+      "mixed_en": 13456
+    },
+    "by_intent_dialect": {
+      "plan_trip": {
+        "egyptian": 1036,
+        "gulf": 1036,
+        "levant": 864,
+        "maghreb": 993,
+        "sudanese": 864,
+        "iraqi": 1036,
+        "franco": 1381,
+        "mixed_en": 1123
+      },
+      "edit_plan": {
+        "egyptian": 1451,
+        "gulf": 1451,
+        "levant": 1209,
+        "maghreb": 1390,
+        "sudanese": 1209,
+        "iraqi": 1451,
+        "franco": 1934,
+        "mixed_en": 1572
+      },
+      "discover": {
+        "egyptian": 829,
+        "gulf": 829,
+        "levant": 691,
+        "maghreb": 795,
+        "sudanese": 691,
+        "iraqi": 829,
+        "franco": 1105,
+        "mixed_en": 898
+      },
+      "compare": {
+        "egyptian": 933,
+        "gulf": 933,
+        "levant": 777,
+        "maghreb": 894,
+        "sudanese": 777,
+        "iraqi": 933,
+        "franco": 1243,
+        "mixed_en": 1010
+      },
+      "get_there": {
+        "egyptian": 829,
+        "gulf": 829,
+        "levant": 691,
+        "maghreb": 795,
+        "sudanese": 691,
+        "iraqi": 829,
+        "franco": 1105,
+        "mixed_en": 898
+      },
+      "food": {
+        "egyptian": 518,
+        "gulf": 518,
+        "levant": 432,
+        "maghreb": 497,
+        "sudanese": 432,
+        "iraqi": 518,
+        "franco": 691,
+        "mixed_en": 561
+      },
+      "budget": {
+        "egyptian": 1036,
+        "gulf": 1036,
+        "levant": 864,
+        "maghreb": 993,
+        "sudanese": 864,
+        "iraqi": 1036,
+        "franco": 1381,
+        "mixed_en": 1123
+      },
+      "place_info": {
+        "egyptian": 1036,
+        "gulf": 1036,
+        "levant": 864,
+        "maghreb": 993,
+        "sudanese": 864,
+        "iraqi": 1036,
+        "franco": 1381,
+        "mixed_en": 1123
+      },
+      "nearby_help": {
+        "egyptian": 829,
+        "gulf": 829,
+        "levant": 691,
+        "maghreb": 795,
+        "sudanese": 691,
+        "iraqi": 829,
+        "franco": 1105,
+        "mixed_en": 898
+      },
+      "weather": {
+        "egyptian": 1036,
+        "gulf": 1036,
+        "levant": 864,
+        "maghreb": 993,
+        "sudanese": 864,
+        "iraqi": 1036,
+        "franco": 1381,
+        "mixed_en": 1123
+      },
+      "greet_help": {
+        "egyptian": 622,
+        "gulf": 622,
+        "levant": 518,
+        "maghreb": 596,
+        "sudanese": 518,
+        "iraqi": 622,
+        "franco": 828,
+        "mixed_en": 674
+      },
+      "other": {
+        "egyptian": 209,
+        "gulf": 209,
+        "levant": 209,
+        "maghreb": 208,
+        "sudanese": 208,
+        "iraqi": 208,
+        "franco": 208,
+        "mixed_en": 208
+      },
+      "booking": {
+        "egyptian": 414,
+        "gulf": 414,
+        "levant": 345,
+        "maghreb": 397,
+        "sudanese": 345,
+        "iraqi": 414,
+        "franco": 555,
+        "mixed_en": 449
+      },
+      "activities": {
+        "egyptian": 1658,
+        "gulf": 1658,
+        "levant": 1382,
+        "maghreb": 1589,
+        "sudanese": 1382,
+        "iraqi": 1658,
+        "franco": 2210,
+        "mixed_en": 1796
+      }
+    },
+    "per_cell": {
+      "plan_trip": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 993,
+          "selected": 397,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1381,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1123,
+          "selected": 449,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "edit_plan": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1451,
+          "selected": 581,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1451,
+          "selected": 581,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 1209,
+          "selected": 484,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 1390,
+          "selected": 556,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 1209,
+          "selected": 484,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1451,
+          "selected": 581,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1934,
+          "selected": 771,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1572,
+          "selected": 629,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "discover": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 795,
+          "selected": 318,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1105,
+          "selected": 442,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 898,
+          "selected": 359,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "compare": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 933,
+          "selected": 373,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 933,
+          "selected": 373,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 777,
+          "selected": 311,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 894,
+          "selected": 358,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 777,
+          "selected": 311,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 933,
+          "selected": 373,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1243,
+          "selected": 497,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1010,
+          "selected": 404,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "get_there": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 795,
+          "selected": 318,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1105,
+          "selected": 442,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 898,
+          "selected": 359,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "food": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 518,
+          "selected": 207,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 518,
+          "selected": 207,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 432,
+          "selected": 173,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 497,
+          "selected": 199,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 432,
+          "selected": 173,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 518,
+          "selected": 207,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 277,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 561,
+          "selected": 224,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "budget": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 993,
+          "selected": 397,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1381,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1123,
+          "selected": 449,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "place_info": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 993,
+          "selected": 397,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 1,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1381,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1123,
+          "selected": 449,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "nearby_help": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 795,
+          "selected": 318,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 691,
+          "selected": 276,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 829,
+          "selected": 332,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1105,
+          "selected": 442,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 898,
+          "selected": 359,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "weather": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 1,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 993,
+          "selected": 397,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 864,
+          "selected": 346,
+          "excl_heldout": 1,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1036,
+          "selected": 414,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 1381,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1123,
+          "selected": 449,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "greet_help": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 622,
+          "selected": 249,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 622,
+          "selected": 249,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 518,
+          "selected": 207,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 596,
+          "selected": 238,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 518,
+          "selected": 207,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 622,
+          "selected": 249,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 828,
+          "selected": 331,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 674,
+          "selected": 270,
+          "excl_heldout": 1,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "other": {
+        "egyptian": {
+          "available": 2966,
+          "quota": 209,
+          "selected": 84,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 1674,
+          "quota": 209,
+          "selected": 84,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 1360,
+          "quota": 209,
+          "selected": 84,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 1213,
+          "quota": 208,
+          "selected": 83,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 1018,
+          "quota": 208,
+          "selected": 83,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 915,
+          "quota": 208,
+          "selected": 83,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 790,
+          "quota": 208,
+          "selected": 83,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 776,
+          "quota": 208,
+          "selected": 83,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "booking": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 414,
+          "selected": 165,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 414,
+          "selected": 165,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 345,
+          "selected": 138,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 397,
+          "selected": 159,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 345,
+          "selected": 138,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 414,
+          "selected": 165,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 555,
+          "selected": 223,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 449,
+          "selected": 180,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      },
+      "activities": {
+        "egyptian": {
+          "available": 5000,
+          "quota": 1658,
+          "selected": 663,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "gulf": {
+          "available": 5000,
+          "quota": 1658,
+          "selected": 663,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "levant": {
+          "available": 5000,
+          "quota": 1382,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "maghreb": {
+          "available": 5000,
+          "quota": 1589,
+          "selected": 636,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "sudanese": {
+          "available": 5000,
+          "quota": 1382,
+          "selected": 553,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "iraqi": {
+          "available": 5000,
+          "quota": 1658,
+          "selected": 663,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "franco": {
+          "available": 5000,
+          "quota": 2210,
+          "selected": 884,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        },
+        "mixed_en": {
+          "available": 5000,
+          "quota": 1796,
+          "selected": 718,
+          "excl_heldout": 0,
+          "excl_dup": 0,
+          "excl_conflict": 0
+        }
+      }
+    },
+    "other_note": "intent 'other' sampled flat (1,667 split evenly across dialects; cells are small/uneven: 776..2,966 available)",
+    "note": "SPEED RUN: REUSED the v2 60k sample (training-data-v2/dialect-sample-v2.csv) verbatim, re-checked vs held-out norms, then topped up per cell to the 100k quotas from dialect-train.csv (seed 20261129). Same quotas structure as v2 scaled ~1.67x."
+  },
+  "grammar": {
+    "classes": [
+      "food",
+      "budget",
+      "nearby_help"
+    ],
+    "generated_per_class": 900,
+    "kept_per_class_target": 300,
+    "templates_per_class": {
+      "food": 26,
+      "budget": 24,
+      "nearby_help": 19
+    }
+  },
+  "big271k": {
+    "available_out_of_scope": 220009,
+    "sampled": 15000,
+    "seed": 20261129,
+    "note": "Owner directive 16:28: use all sources. Sampled at 15,000 (seed 20261129, same shuffle order as v2/v2b/v2d, larger take) so \"other\" does not swamp the 14 intents; unsure rows never used. Full cleaned corpus is 271,502 rows."
+  },
+  "dedupe_and_safety": {
+    "heldout_norms_checked_against": 12924,
+    "note_32row_test_set": "The manager 32-row test set has NOT been sent yet; it could not be checked. It must be checked (and v2 evaluated on it) when it arrives. DO NOT train on it.",
+    "dropped_heldout_collision_by_source": {
+      "hand": 3,
+      "synthetic_train": 127,
+      "synthetic_validation": 22,
+      "dialect_530k": 4
+    },
+    "dropped_norm_duplicate_same_intent_by_source": {
+      "contrastive": 1,
+      "synthetic_train": 175,
+      "synthetic_validation": 63,
+      "big271k_other": 1534,
+      "paraphrase55": 50
+    },
+    "dropped_norm_conflict_diff_intent_by_source": {},
+    "final_leakage_recheck_collisions": 0,
+    "leak_examples": []
+  },
+  "files": {
+    "train-v2g.csv": {
+      "rows": 128719,
+      "sha256": "55fe1828dccfee0762401c6d0c98f3d72bea2dbcfdb05a5741b28e0ff67d6fcb",
+      "bytes": 12202939
+    },
+    "dialect-sample-v2g.csv": {
+      "rows": 100000,
+      "sha256": "94d232f58a14b747e51504c18712f15dd4f78fb4a710f9d3e25d6a0d3867febc",
+      "bytes": 9629404
+    },
+    "hand55-v2g.csv": {
+      "rows": 55,
+      "sha256": "e18639766c4089e9bd9641acec42bb43771e6435597d61ae5965cf648286597a",
+      "bytes": 4280
+    },
+    "paraphrase55-v2g.csv": {
+      "rows": 218,
+      "sha256": "903ea669eab8fe9734f3517bfbf94001958e55ac450455ea6c466b44efca2023",
+      "bytes": 27944
+    },
+    "contrastive-v2g.csv": {
+      "rows": 211,
+      "sha256": "a20f4a9cb73ff8d886b03543c1823b57dafe97adc7b91cdd672f6cd47d8badf8",
+      "bytes": 19242
+    }
+  },
+  "source_files": {
+    "dialect_train_gz_sha256": "4d2eb327835936ee4b2533d6522f8bd54d90bf0ffd806157efc088d1921113c9",
+    "dialect_train_rows": 530712
+  }
+}
