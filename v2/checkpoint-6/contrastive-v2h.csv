@@ -1,0 +1,471 @@
+text,intent,source,split,dialect,dialect_tag,family
+فيه سفاري صحرا في الجونة,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي سفاري الفيوم,activities,contrastive,train,egyptian,egyptian,A-bare
+عاوز فلوكة الجونة,activities,contrastive,train,egyptian,egyptian,A-bare
+ممكن منطاد سيوة,activities,contrastive,train,egyptian,egyptian,A-bare
+محتاج غطس شرم الشيخ,activities,contrastive,train,egyptian,egyptian,A-bare
+عايز snorkeling نويبع,activities,contrastive,train,egyptian,egyptian,A-bare
+ممكن diving راس سدر,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي nile cruise مرسى علم,activities,contrastive,train,egyptian,egyptian,A-bare
+نفسي camel ride راس سدر,activities,contrastive,train,egyptian,egyptian,A-bare
+سفاري صحرا راس سدر,activities,contrastive,train,gulf,gulf,A-bare
+ابغى سفاري في القاهرة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى فلوكة الاقصر,activities,contrastive,train,gulf,gulf,A-bare
+نبي منطاد راس سدر,activities,contrastive,train,gulf,gulf,A-bare
+ابغى غطس في الغردقة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى snorkeling في سيوة,activities,contrastive,train,gulf,gulf,A-bare
+نبي diving الاسماعيلية,activities,contrastive,train,gulf,gulf,A-bare
+نبي nile cruise القاهرة,activities,contrastive,train,gulf,gulf,A-bare
+ابغى camel ride في الجونة,activities,contrastive,train,gulf,gulf,A-bare
+بدي سفاري صحرا الاقصر,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب سفاري الاسكندرية,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب فلوكة سيوة,activities,contrastive,train,levant,levant,A-bare
+منطاد الفيوم,activities,contrastive,train,levant,levant,A-bare
+غطس راس سدر,activities,contrastive,train,levant,levant,A-bare
+بدي snorkeling بورسعيد,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب diving طنطا,activities,contrastive,train,levant,levant,A-bare
+بدي اجرب nile cruise دمياط,activities,contrastive,train,levant,levant,A-bare
+camel ride المنصورة,activities,contrastive,train,levant,levant,A-bare
+خاصني سفاري صحرا مرسى مطروح,activities,contrastive,train,maghreb,maghreb,A-bare
+سفاري الاسكندرية,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن فلوكة العين السخنة,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن منطاد دمياط,activities,contrastive,train,maghreb,maghreb,A-bare
+خاصني غطس نويبع,activities,contrastive,train,maghreb,maghreb,A-bare
+بغيت snorkeling مرسى علم,activities,contrastive,train,maghreb,maghreb,A-bare
+ممكن diving الزقازيق,activities,contrastive,train,maghreb,maghreb,A-bare
+بغيت nile cruise المنصورة,activities,contrastive,train,maghreb,maghreb,A-bare
+camel ride مرسى علم,activities,contrastive,train,maghreb,maghreb,A-bare
+داير سفاري صحرا الاسماعيلية,activities,contrastive,train,sudanese,sudanese,A-bare
+سفاري الفيوم,activities,contrastive,train,sudanese,sudanese,A-bare
+فلوكة سيوة,activities,contrastive,train,sudanese,sudanese,A-bare
+عايز منطاد الاسماعيلية,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج غطس الاقصر,activities,contrastive,train,sudanese,sudanese,A-bare
+عايز snorkeling الفيوم,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج diving نويبع,activities,contrastive,train,sudanese,sudanese,A-bare
+nile cruise بورسعيد,activities,contrastive,train,sudanese,sudanese,A-bare
+محتاج camel ride مرسى مطروح,activities,contrastive,train,sudanese,sudanese,A-bare
+سفاري صحرا دمياط,activities,contrastive,train,iraqi,iraqi,A-bare
+اريد سفاري مرسى مطروح,activities,contrastive,train,iraqi,iraqi,A-bare
+اريد فلوكة الزقازيق,activities,contrastive,train,iraqi,iraqi,A-bare
+منطاد اسوان,activities,contrastive,train,iraqi,iraqi,A-bare
+اشتهي غطس مرسى علم,activities,contrastive,train,iraqi,iraqi,A-bare
+محتاج snorkeling الغردقة,activities,contrastive,train,iraqi,iraqi,A-bare
+diving in سيناء,activities,contrastive,train,iraqi,iraqi,A-bare
+nile cruise العين السخنة,activities,contrastive,train,iraqi,iraqi,A-bare
+محتاج camel ride الاقصر,activities,contrastive,train,iraqi,iraqi,A-bare
+3awez سفاري صحرا fi aswan,activities,contrastive,train,franco,franco,A-bare
+3ayez سفاري fi siwa,activities,contrastive,train,franco,franco,A-bare
+3awez فلوكة fi nuweiba,activities,contrastive,train,franco,franco,A-bare
+منطاد fi aswan,activities,contrastive,train,franco,franco,A-bare
+3ayez غطس fi aswan,activities,contrastive,train,franco,franco,A-bare
+3awez snorkeling fi zagazig,activities,contrastive,train,franco,franco,A-bare
+diving in fi marsa matrouh,activities,contrastive,train,franco,franco,A-bare
+momken nile cruise fi alex,activities,contrastive,train,franco,franco,A-bare
+momken camel ride fi zagazig,activities,contrastive,train,franco,franco,A-bare
+سفاري صحرا مرسى علم,activities,contrastive,train,mixed_en,mixed_en,A-bare
+سفاري دهب,activities,contrastive,train,mixed_en,mixed_en,A-bare
+فلوكة الاسكندرية,activities,contrastive,train,mixed_en,mixed_en,A-bare
+i want منطاد سيناء,activities,contrastive,train,mixed_en,mixed_en,A-bare
+غطس اسوان,activities,contrastive,train,mixed_en,mixed_en,A-bare
+snorkeling العين السخنة,activities,contrastive,train,mixed_en,mixed_en,A-bare
+want diving الزقازيق,activities,contrastive,train,mixed_en,mixed_en,A-bare
+i want nile cruise in hurghada,activities,contrastive,train,mixed_en,mixed_en,A-bare
+camel ride الفيوم,activities,contrastive,train,mixed_en,mixed_en,A-bare
+نفسي سفري شرم الشيخ,activities,contrastive,train,egyptian,egyptian,A-typo
+سفاي الاسكندرية,activities,contrastive,train,egyptian,egyptian,A-typo
+عاوز فلكوة سيوة,activities,contrastive,train,egyptian,egyptian,A-typo
+نفسي فلوككة الزقازيق,activities,contrastive,train,egyptian,egyptian,A-typo
+عاوز سفااري الاقصر,activities,contrastive,train,egyptian,egyptian,A-typo
+snorkelig طنطا,activities,contrastive,train,mixed_en,mixed_en,A-typo
+عاوز snorkelnig مرسى مطروح,activities,contrastive,train,mixed_en,mixed_en,A-typo
+ممكن divnig الزقازيق,activities,contrastive,train,mixed_en,mixed_en,A-typo
+نفسي divig شرم الشيخ,activities,contrastive,train,mixed_en,mixed_en,A-typo
+عاوز cameel ride طنطا,activities,contrastive,train,mixed_en,mixed_en,A-typo
+nile curise الاقصر,activities,contrastive,train,mixed_en,mixed_en,A-typo
+nile crise الجونة,activities,contrastive,train,mixed_en,mixed_en,A-typo
+نفسي اجرب سفاري صحرا في الاسماعيلية,activities,contrastive,train,egyptian,egyptian,A-quad
+اقترحلي مكان حلو للسفاري صحرا في الاسماعيلية,discover,contrastive,train,egyptian,egyptian,A-quad
+سفاري صحرا في الاسماعيلية ده ايه,place_info,contrastive,train,egyptian,egyptian,A-quad
+نظملي رحلة فيها سفاري صحرا في الاسماعيلية,plan_trip,contrastive,train,egyptian,egyptian,A-quad
+ابغى اسوي فلوكة في دهب,activities,contrastive,train,gulf,gulf,A-quad
+وين احسن مكان للفلوكة في دهب,discover,contrastive,train,gulf,gulf,A-quad
+وش هو فلوكة في دهب,place_info,contrastive,train,gulf,gulf,A-quad
+جهز لي رحلة فلوكة في دهب يومين,plan_trip,contrastive,train,gulf,gulf,A-quad
+بدي اعمل منطاد في العين السخنة,activities,contrastive,train,levant,levant,A-quad
+وين احلى مكان للمنطاد في العين السخنة,discover,contrastive,train,levant,levant,A-quad
+شو هو منطاد في العين السخنة,place_info,contrastive,train,levant,levant,A-quad
+جهزلي رحلة منطاد في العين السخنة يومين,plan_trip,contrastive,train,levant,levant,A-quad
+بغيت ندير غطس في بورسعيد,activities,contrastive,train,maghreb,maghreb,A-quad
+فين احسن مكان للغطس في بورسعيد,discover,contrastive,train,maghreb,maghreb,A-quad
+شنو هو غطس في بورسعيد,place_info,contrastive,train,maghreb,maghreb,A-quad
+جهز لي رحلة غطس في بورسعيد يومين,plan_trip,contrastive,train,maghreb,maghreb,A-quad
+داير اعمل snorkeling في مرسى مطروح,activities,contrastive,train,sudanese,sudanese,A-quad
+وين احسن مكان اعمل فيه snorkeling في مرسى مطروح,discover,contrastive,train,sudanese,sudanese,A-quad
+شنو هو snorkeling في مرسى مطروح,place_info,contrastive,train,sudanese,sudanese,A-quad
+سوي لي رحلة snorkeling في مرسى مطروح يومين,plan_trip,contrastive,train,sudanese,sudanese,A-quad
+اريد اسوي diving في اسوان,activities,contrastive,train,iraqi,iraqi,A-quad
+وين احسن مكان اعمل فيه diving في اسوان,discover,contrastive,train,iraqi,iraqi,A-quad
+شنو هو diving في اسوان,place_info,contrastive,train,iraqi,iraqi,A-quad
+رتبلي رحلة diving في اسوان يومين,plan_trip,contrastive,train,iraqi,iraqi,A-quad
+3ayez a3mel nile cruise fi ras sedr,activities,contrastive,train,franco,franco,A-quad
+fein a7san makan a3mel fih nile cruise fi ras sedr,discover,contrastive,train,franco,franco,A-quad
+eh howa nile cruise fi ras sedr,place_info,contrastive,train,franco,franco,A-quad
+gahezly re7la nile cruise fi ras sedr yomien,plan_trip,contrastive,train,franco,franco,A-quad
+i want to do camel ride in siwa,activities,contrastive,train,mixed_en,mixed_en,A-quad
+where is the best place for camel ride in siwa,discover,contrastive,train,mixed_en,mixed_en,A-quad
+what is camel ride in siwa,place_info,contrastive,train,mixed_en,mixed_en,A-quad
+plan a trip with camel ride in siwa,plan_trip,contrastive,train,mixed_en,mixed_en,A-quad
+نفسي اجرب سفاري صحرا في مرسى علم,activities,contrastive,train,egyptian,egyptian,A-quad
+اقترحلي مكان حلو للسفاري صحرا في مرسى علم,discover,contrastive,train,egyptian,egyptian,A-quad
+سفاري صحرا في مرسى علم ده ايه,place_info,contrastive,train,egyptian,egyptian,A-quad
+رتبلي طلعة سفاري صحرا في مرسى علم,plan_trip,contrastive,train,egyptian,egyptian,A-quad
+ابغى اسوي فلوكة في شرم الشيخ,activities,contrastive,train,gulf,gulf,A-quad
+وين احسن مكان للفلوكة في شرم الشيخ,discover,contrastive,train,gulf,gulf,A-quad
+وش هو فلوكة في شرم الشيخ,place_info,contrastive,train,gulf,gulf,A-quad
+جهز لي رحلة فلوكة في شرم الشيخ يومين,plan_trip,contrastive,train,gulf,gulf,A-quad
+بدي اعمل منطاد في الفيوم,activities,contrastive,train,levant,levant,A-quad
+وين احلى مكان للمنطاد في الفيوم,discover,contrastive,train,levant,levant,A-quad
+شو هو منطاد في الفيوم,place_info,contrastive,train,levant,levant,A-quad
+جهزلي رحلة منطاد في الفيوم يومين,plan_trip,contrastive,train,levant,levant,A-quad
+بغيت ندير غطس في العين السخنة,activities,contrastive,train,maghreb,maghreb,A-quad
+فين احسن مكان للغطس في العين السخنة,discover,contrastive,train,maghreb,maghreb,A-quad
+شنو هو غطس في العين السخنة,place_info,contrastive,train,maghreb,maghreb,A-quad
+جهز لي رحلة غطس في العين السخنة يومين,plan_trip,contrastive,train,maghreb,maghreb,A-quad
+داير اعمل snorkeling في القاهرة,activities,contrastive,train,sudanese,sudanese,A-quad
+وين احسن مكان اعمل فيه snorkeling في القاهرة,discover,contrastive,train,sudanese,sudanese,A-quad
+شنو هو snorkeling في القاهرة,place_info,contrastive,train,sudanese,sudanese,A-quad
+سوي لي رحلة snorkeling في القاهرة يومين,plan_trip,contrastive,train,sudanese,sudanese,A-quad
+اريد اسوي diving في الاسماعيلية,activities,contrastive,train,iraqi,iraqi,A-quad
+وين احسن مكان اعمل فيه diving في الاسماعيلية,discover,contrastive,train,iraqi,iraqi,A-quad
+شنو هو diving في الاسماعيلية,place_info,contrastive,train,iraqi,iraqi,A-quad
+رتبلي رحلة diving في الاسماعيلية يومين,plan_trip,contrastive,train,iraqi,iraqi,A-quad
+3ayez a3mel nile cruise fi sinai,activities,contrastive,train,franco,franco,A-quad
+fein a7san makan a3mel fih nile cruise fi sinai,discover,contrastive,train,franco,franco,A-quad
+eh howa nile cruise fi sinai,place_info,contrastive,train,franco,franco,A-quad
+gahezly re7la nile cruise fi sinai yomien,plan_trip,contrastive,train,franco,franco,A-quad
+i want to do camel ride in marsa matrouh,activities,contrastive,train,mixed_en,mixed_en,A-quad
+where is the best place for camel ride in marsa matrouh,discover,contrastive,train,mixed_en,mixed_en,A-quad
+what is camel ride in marsa matrouh,place_info,contrastive,train,mixed_en,mixed_en,A-quad
+plan a trip with camel ride in marsa matrouh,plan_trip,contrastive,train,mixed_en,mixed_en,A-quad
+رتبلي رحلة القاهرة يومين 500 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+هل 500 جنيه كفاية لرحلة القاهرة يومين,budget,contrastive,train,egyptian,egyptian,B
+سوي لي رحلة الاسكندرية 3 ايام,plan_trip,contrastive,train,gulf,gulf,B
+شكثر الاسكندرية 3 ايام,budget,contrastive,train,gulf,gulf,B
+بدي رحلة الاقصر يوم واحد,plan_trip,contrastive,train,levant,levant,B
+قديش الاقصر يوم واحد,budget,contrastive,train,levant,levant,B
+plan 4 ايام in اسوان for اسرتي,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش الاقامة اسوان,budget,contrastive,train,maghreb,maghreb,B
+عايز اروح دهب اسبوع,plan_trip,contrastive,train,sudanese,sudanese,B
+هل 4500 جنيه كفاية دهب,budget,contrastive,train,sudanese,sudanese,B
+شرم الشيخ ليلتين 5000 جنيه رتبلي,plan_trip,contrastive,train,iraqi,iraqi,B
+بكم تكلفة ليلتين في شرم الشيخ,budget,contrastive,train,iraqi,iraqi,B
+plan 3 ayam hurghada 9000 جنيه,plan_trip,contrastive,train,franco,franco,B
+bkam hurghada 3 ayam,budget,contrastive,train,franco,franco,B
+plan a trip siwa one day,plan_trip,contrastive,train,mixed_en,mixed_en,B
+cost siwa one day,budget,contrastive,train,mixed_en,mixed_en,B
+نظملي رحلة الفيوم 3 ايام 1000 egp,plan_trip,contrastive,train,egyptian,egyptian,B
+ميزانيتي 1000 egp لرحلة الفيوم,budget,contrastive,train,egyptian,egyptian,B
+جهز لي رحلة مرسى علم يوم واحد 4500 LE,plan_trip,contrastive,train,gulf,gulf,B
+شكثر مرسى علم يوم واحد,budget,contrastive,train,gulf,gulf,B
+بدي رحلة الجونة 4 ايام,plan_trip,contrastive,train,levant,levant,B
+قديش الجونة 4 ايام,budget,contrastive,train,levant,levant,B
+جهز لي اسبوع سيناء 500 جنيه,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش الاقامة سيناء,budget,contrastive,train,maghreb,maghreb,B
+سوي لي رحلة بورسعيد ليلتين 1000 جنيه,plan_trip,contrastive,train,sudanese,sudanese,B
+بي كم الاقامة بورسعيد,budget,contrastive,train,sudanese,sudanese,B
+الاسماعيلية 6 ايام 1200 جنيه رتبلي,plan_trip,contrastive,train,iraqi,iraqi,B
+ميزانيتي 1200 جنيه الاسماعيلية,budget,contrastive,train,iraqi,iraqi,B
+4 ayam marsa matrouh 3500 جنيه gahezli,plan_trip,contrastive,train,franco,franco,B
+kam taklefet marsa matrouh 4 ayam,budget,contrastive,train,franco,franco,B
+trip العين السخنة yomien 4500 جنيه,plan_trip,contrastive,train,mixed_en,mixed_en,B
+cost ain sokhna yomien,budget,contrastive,train,mixed_en,mixed_en,B
+يوم واحد راس سدر 5000 جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+ميزانيتي 5000 جنيه لرحلة راس سدر,budget,contrastive,train,egyptian,egyptian,B
+رتب لي رحلة نويبع 4 ايام 9000 جنيه,plan_trip,contrastive,train,gulf,gulf,B
+شكثر نويبع 4 ايام,budget,contrastive,train,gulf,gulf,B
+بدي رحلة طنطا اسبوع,plan_trip,contrastive,train,levant,levant,B
+قديش طنطا اسبوع,budget,contrastive,train,levant,levant,B
+خاصني رحلة المنصورة ليلتين,plan_trip,contrastive,train,maghreb,maghreb,B
+قداش تكلفة رحلة المنصورة,budget,contrastive,train,maghreb,maghreb,B
+عايز اروح الزقازيق 6 ايام,plan_trip,contrastive,train,sudanese,sudanese,B
+بي كم الاقامة الزقازيق,budget,contrastive,train,sudanese,sudanese,B
+اشتهي رحلة دمياط يومين,plan_trip,contrastive,train,iraqi,iraqi,B
+بكم تكلفة يومين في دمياط,budget,contrastive,train,iraqi,iraqi,B
+gahezly ro7la cairo one day,plan_trip,contrastive,train,franco,franco,B
+kam taklefet cairo one day,budget,contrastive,train,franco,franco,B
+جهزلي a week الاسكندرية 1000 جنيه,plan_trip,contrastive,train,mixed_en,mixed_en,B
+كم تكلفة a week في alex,budget,contrastive,train,mixed_en,mixed_en,B
+ظبطلي رحلة الاقصر 4 ايام 1200 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+فين ارخص رحلة الاقصر,budget,contrastive,train,egyptian,egyptian,B
+اسبوع اسوان 3500 جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+عايز اوفر في رحلة اسوان,budget,contrastive,train,egyptian,egyptian,B
+عايز رحلة دهب ليلتين,plan_trip,contrastive,train,egyptian,egyptian,B
+كام تكلفة دهب ليلتين,budget,contrastive,train,egyptian,egyptian,B
+رتبلي رحلة شرم الشيخ 6 ايام 5000 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+عايز اوفر في رحلة شرم الشيخ,budget,contrastive,train,egyptian,egyptian,B
+نظملي رحلة الغردقة يومين 9000 جنيه,plan_trip,contrastive,train,egyptian,egyptian,B
+بكام رحلة الغردقة يومين,budget,contrastive,train,egyptian,egyptian,B
+3 ايام سيوة 7 الاف جنيه ظبطلي,plan_trip,contrastive,train,egyptian,egyptian,B
+بكام رحلة سيوة 3 ايام,budget,contrastive,train,egyptian,egyptian,B
+رتبلي رحلة الفيوم يوم واحد 1000 egp,plan_trip,contrastive,train,egyptian,egyptian,B
+4 ايام مرسى علم 4500 LE خطة,plan_trip,contrastive,train,egyptian,egyptian,B
+اقل تكلفة لرحلة مرسى علم 4 ايام,budget,contrastive,train,egyptian,egyptian,B
+thing to do in معبد منتو في الطود يا ريس,discover,contrastive,train,egyptian,egyptian,C1
+ممكن things to do in سيناء يا ريس,discover,contrastive,train,egyptian,egyptian,C1
+ممكن things to do in معبد الكرنك بسرعة,discover,contrastive,train,egyptian,egyptian,C1
+يا باشا what can I do in Sohag National Museum,discover,contrastive,train,egyptian,egyptian,C1
+اخوي things to do in Northern Palace (Amarna) بسرعة,discover,contrastive,train,egyptian,egyptian,C1
+hey what can i do in Baron Empain Palace,discover,contrastive,train,egyptian,egyptian,C1
+things to do in مسجد محمد علي من فضلك,discover,contrastive,train,egyptian,egyptian,C1
+hey what can i do in مسجد الرحمن الرحيم,discover,contrastive,train,egyptian,egyptian,C1
+طيب thing to do in Monastery of St Pachomius,discover,contrastive,train,gulf,gulf,C1
+things to do in City Stars Mall لو سمحت,discover,contrastive,train,gulf,gulf,C1
+يا باشا what to do in نويبع لو سمحت,discover,contrastive,train,gulf,gulf,C1
+يعني what to do in Nabi Daniel Mosque,discover,contrastive,train,gulf,gulf,C1
+يا باشا what can i do in متحف بني سويف,discover,contrastive,train,gulf,gulf,C1
+thing to do in متحف الطفل بالقاهرة بسرعة,discover,contrastive,train,gulf,gulf,C1
+طيب things to do in Wadi El Hitan لو سمحت,discover,contrastive,train,gulf,gulf,C1
+things to do in Taba Heights يا ريس,discover,contrastive,train,gulf,gulf,C1
+اخوي things to do Fraser Tombs please,discover,contrastive,train,levant,levant,C1
+hey things to do in Tell Kom El-Farag thanks,discover,contrastive,train,levant,levant,C1
+what can i do in San Stefano Grand Plaza بسرعة,discover,contrastive,train,levant,levant,C1
+يا غالي things to do متحف أسوان (جزيرة إلفنتين) لو سمحت,discover,contrastive,train,levant,levant,C1
+ممكن what to do in Sadd el-Kafara please,discover,contrastive,train,levant,levant,C1
+يا حبيبي what can I do in Andalus Garden من فضلك,discover,contrastive,train,levant,levant,C1
+things to do in مقابر كوم الشقافة thanks,discover,contrastive,train,levant,levant,C1
+يا باشا what to do in Zahran City Mall لو سمحت,discover,contrastive,train,levant,levant,C1
+what can i do in متحف العريش القومي يا ريس,discover,contrastive,train,maghreb,maghreb,C1
+please things to do in Cathedral of the Nativity of Christ لو سمحت,discover,contrastive,train,maghreb,maghreb,C1
+يا حبيبي what to do in كنيسة القديسين سرجيوس وباخوس (أبو سرجة),discover,contrastive,train,maghreb,maghreb,C1
+يا غالي what can I do in International Park يا ريس,discover,contrastive,train,maghreb,maghreb,C1
+لو سمحت what can i do in Basilica of Our Lady of Heliopolis please,discover,contrastive,train,maghreb,maghreb,C1
+يا حبيبي what can i do in مصطبة ميدوم 17 please,discover,contrastive,train,maghreb,maghreb,C1
+يا باشا thing to do in حديقة الأورمان,discover,contrastive,train,maghreb,maghreb,C1
+please things to do in Funerary Complex of Sultan Qaytbay لو سمحت,discover,contrastive,train,maghreb,maghreb,C1
+اخوي what can i do in جزر الأخوين,discover,contrastive,train,sudanese,sudanese,C1
+what to do in Pharaonic Village please,discover,contrastive,train,sudanese,sudanese,C1
+يا غالي thing to do in Mosque of Sultan al-Muayyad,discover,contrastive,train,sudanese,sudanese,C1
+طيب what to do in الجامع الأقمر لو سمحت,discover,contrastive,train,sudanese,sudanese,C1
+things to do Kafr El-Dawwar — 1882 Battle Town من فضلك,discover,contrastive,train,sudanese,sudanese,C1
+what can I do in متحف العلمين العسكري please,discover,contrastive,train,sudanese,sudanese,C1
+لو سمحت things to do in Ain Helwan Sulphur Springs,discover,contrastive,train,sudanese,sudanese,C1
+things to do معبد الرامسيوم يا ريس,discover,contrastive,train,sudanese,sudanese,C1
+things to do in مدينة ماضي الأثرية thanks,discover,contrastive,train,iraqi,iraqi,C1
+يا باشا what can I do in الجبانة الفاطمية بأسوان,discover,contrastive,train,iraqi,iraqi,C1
+يا غالي things to do in فايد والبحيرة المرة الكبرى لو سمحت,discover,contrastive,train,iraqi,iraqi,C1
+things to do Taba Heights,discover,contrastive,train,iraqi,iraqi,C1
+يا حبيبي what can I do in Temple of Horus at Edfu من فضلك,discover,contrastive,train,iraqi,iraqi,C1
+things to do جزيرة الزبرجد thanks,discover,contrastive,train,iraqi,iraqi,C1
+يا باشا what can i do in Cairo Tower لو سمحت,discover,contrastive,train,iraqi,iraqi,C1
+يا غالي thing to do in Hurghada — Red Sea Beaches لو سمحت,discover,contrastive,train,iraqi,iraqi,C1
+things to do رحلة فلوكة شراعية في النيل لو سمحت,discover,contrastive,train,franco,franco,C1
+thing to do in نقادة — موقع حضارة نقادة لو سمحت,discover,contrastive,train,franco,franco,C1
+يا حبيبي things to do in شاطئ كليوباترا,discover,contrastive,train,franco,franco,C1
+what can i do in أهرامات الجيزة وأبو الهول,discover,contrastive,train,franco,franco,C1
+يا غالي things to do مسجد الحبشي,discover,contrastive,train,franco,franco,C1
+things to do Nabq Protected Area please,discover,contrastive,train,franco,franco,C1
+things to do in فنار البرلس بسرعة,discover,contrastive,train,franco,franco,C1
+please things to do in متحف الطفل بسرعة,discover,contrastive,train,franco,franco,C1
+ممكن what to do in Sehel Island thanks,discover,contrastive,train,mixed_en,mixed_en,C1
+طيب things to do in Church of Saints Sergius and Bacchus (Abu Serga) لو سمحت,discover,contrastive,train,mixed_en,mixed_en,C1
+please things to do مونس كلوديانوس يا ريس,discover,contrastive,train,mixed_en,mixed_en,C1
+اخوي things to do in Al-Mutawalli Mosque (Al-Tarini Al-Kabir) — El-Mahalla El-Kubra,discover,contrastive,train,mixed_en,mixed_en,C1
+لو سمحت what can I do in الأشمونين (هرموبوليس) لو سمحت,discover,contrastive,train,mixed_en,mixed_en,C1
+يعني what can I do in عين حلوان الكبريتية please,discover,contrastive,train,mixed_en,mixed_en,C1
+يا غالي things to do Groppi — Talaat Harb Square يا ريس,discover,contrastive,train,mixed_en,mixed_en,C1
+ممكن thing to do in Gamal Abdel Nasser Mosque من فضلك,discover,contrastive,train,mixed_en,mixed_en,C1
+لو سمحت ايه الحاجات اللي ممكن اعملها في رأس نصراني,discover,contrastive,train,egyptian,egyptian,C2
+اخوي ايه الحاجات اللي ممكن اعملها في الزعفرانة لو سمحت,discover,contrastive,train,egyptian,egyptian,C2
+يا حبيبي ايه الحاجات اللي ممكن اعملها في Gabal Elba يا ريس,discover,contrastive,train,egyptian,egyptian,C2
+hey ودي حاجات اعملها في ساقية الصاوي بسرعة,discover,contrastive,train,egyptian,egyptian,C2
+يا باشا ودي حاجات اعملها في بورتو السخنة بسرعة,discover,contrastive,train,egyptian,egyptian,C2
+لو سمحت ايه اللي اعمله في شاطئ سيدي بشر بسرعة,discover,contrastive,train,egyptian,egyptian,C2
+يا باشا ناوي حاجات تتعمل في العين السخنة يا ريس,discover,contrastive,train,egyptian,egyptian,C2
+عايز حاجات اعملها في مسجد ومدرسة قايتباي (قلعة الكبش) please,discover,contrastive,train,egyptian,egyptian,C2
+نفسي حاجات اعملها في معبد حتحور في دندرة,discover,contrastive,train,egyptian,egyptian,C2
+ايه اللي اعمله في متحف الإسكندرية القومي thanks,discover,contrastive,train,egyptian,egyptian,C2
+ممكن حاجات اعملها في النصب التذكاري للجندي المجهول بمدينة نصر من فضلك,discover,contrastive,train,egyptian,egyptian,C2
+ايه الحاجات اللي ممكن اعملها في Bagawat Necropolis,discover,contrastive,train,egyptian,egyptian,C2
+يا باشا ايه الحاجات اللي ممكن اعملها في معبد منتو في مدامود,discover,contrastive,train,gulf,gulf,C2
+يا حبيبي أبي حاجات اعملها في مسجد سيدي عبد الرحيم القناوي من فضلك,discover,contrastive,train,gulf,gulf,C2
+hey ايه اللي اعمله في مسجد العطارين,discover,contrastive,train,gulf,gulf,C2
+لو سمحت ابي حاجات اعملها في معبد بيت الوالي لو سمحت,discover,contrastive,train,gulf,gulf,C2
+يا باشا ايه اللي اعمله في متحف الشمع في حلوان,discover,contrastive,train,gulf,gulf,C2
+يعني نبي حاجات اعملها في متحف دبابات أبو عطوة بسرعة,discover,contrastive,train,gulf,gulf,C2
+please أبغى حاجات تتعمل في حديقة فريال,discover,contrastive,train,gulf,gulf,C2
+يا حبيبي ابي حاجات تتعمل في مدينة فارسكور التاريخية thanks,discover,contrastive,train,gulf,gulf,C2
+نبي حاجات اعملها في حديقة الأسرة بسرعة,discover,contrastive,train,gulf,gulf,C2
+ايه الحاجات اللي ممكن اعملها في مرسى مبارك لو سمحت,discover,contrastive,train,gulf,gulf,C2
+يا غالي ايه الحاجات اللي ممكن اعملها في سفاجا — علاج الصدفية بسرعة,discover,contrastive,train,gulf,gulf,C2
+طيب ايه الحاجات اللي ممكن اعملها في مرسى مطروح لو سمحت,discover,contrastive,train,gulf,gulf,C2
+طيب بدي حاجات اعملها في أورانج باي,discover,contrastive,train,levant,levant,C2
+please ايه الحاجات اللي ممكن اعملها في كنيسة مار جرجس الروماني لو سمحت,discover,contrastive,train,levant,levant,C2
+ايه الحاجات اللي ممكن اعملها في تل كوم الفرج من فضلك,discover,contrastive,train,levant,levant,C2
+لو سمحت حابب حاجات تتعمل في Sadat Quraish Mosque من فضلك,discover,contrastive,train,levant,levant,C2
+لو سمحت ايه الحاجات اللي ممكن اعملها في كورنيش بنها على النيل please,discover,contrastive,train,levant,levant,C2
+hey بدي حاجات تتعمل في دير البرشا please,discover,contrastive,train,levant,levant,C2
+ممكن ايه اللي اعمله في ناوكراتيس يا ريس,discover,contrastive,train,levant,levant,C2
+please ايه الحاجات اللي ممكن اعملها في جبل كاترين من فضلك,discover,contrastive,train,levant,levant,C2
+بدي حاجات اعملها في طابا هايتس please,discover,contrastive,train,levant,levant,C2
+لو سمحت حابب حاجات اعملها في جزيرة الزبرجد,discover,contrastive,train,levant,levant,C2
+طيب ايه اللي اعمله في المتحف اليوناني الروماني please,discover,contrastive,train,levant,levant,C2
+hey ايه الحاجات اللي ممكن اعملها في بيت خلاف,discover,contrastive,train,levant,levant,C2
+يا غالي بغينا حاجات اعملها في مسجد أبو مندور لو سمحت,discover,contrastive,train,maghreb,maghreb,C2
+اخوي نحب حاجات اعملها في مصيف رأس البر thanks,discover,contrastive,train,maghreb,maghreb,C2
+يا غالي ايه اللي اعمله في قناطر زفتى (دهتورة) لو سمحت,discover,contrastive,train,maghreb,maghreb,C2
+يعني ايه اللي اعمله في قصر وحدائق المنتزه thanks,discover,contrastive,train,maghreb,maghreb,C2
+hey بغيت حاجات اعملها في جزيرة الزبرجد بسرعة,discover,contrastive,train,maghreb,maghreb,C2
+hey بغينا حاجات اعملها في متحف المجوهرات الملكية يا ريس,discover,contrastive,train,maghreb,maghreb,C2
+اخوي بغيت حاجات اعملها في بحيرة المنزلة,discover,contrastive,train,maghreb,maghreb,C2
+ايه الحاجات اللي ممكن اعملها في شاطئ بورسعيد,discover,contrastive,train,maghreb,maghreb,C2
+يا باشا بغينا حاجات تتعمل في معبد الكرنك thanks,discover,contrastive,train,maghreb,maghreb,C2
+لو سمحت ايه الحاجات اللي ممكن اعملها في مسجد الظاهر بيبرس — قليوب بسرعة,discover,contrastive,train,maghreb,maghreb,C2
+بغيت حاجات تتعمل في Sharm El Naga please,discover,contrastive,train,maghreb,maghreb,C2
+لو سمحت ايه اللي اعمله في جرين بلازا مول يا ريس,discover,contrastive,train,maghreb,maghreb,C2
+hey عايز حاجات اعملها في ستاد بورسعيد (ستاد النادي المصري) please,discover,contrastive,train,sudanese,sudanese,C2
+اخوي ايه اللي اعمله في كنيس عدلي (شعار هشمايم) please,discover,contrastive,train,sudanese,sudanese,C2
+اخوي نحتاج حاجات اعملها في دير سانت كاترين,discover,contrastive,train,sudanese,sudanese,C2
+hey محتاج حاجات اعملها في جبل علبة,discover,contrastive,train,sudanese,sudanese,C2
+طيب نحتاج حاجات اعملها في بيت الأمة,discover,contrastive,train,sudanese,sudanese,C2
+طيب نحتاج حاجات اعملها في مسجد إبراهيم أغا مستحفظان بسرعة,discover,contrastive,train,sudanese,sudanese,C2
+محتاج حاجات اعملها في كنيسة مار جرجس الروماني,discover,contrastive,train,sudanese,sudanese,C2
+يا غالي ايه الحاجات اللي ممكن اعملها في مقبرة السويس الحربية يا ريس,discover,contrastive,train,sudanese,sudanese,C2
+نحتاج حاجات اعملها في شاطئ العريش,discover,contrastive,train,sudanese,sudanese,C2
+ممكن ايه الحاجات اللي ممكن اعملها في Mall of Arabia,discover,contrastive,train,sudanese,sudanese,C2
+يا حبيبي عايز حاجات اعملها في شاطئ سيدي بشر,discover,contrastive,train,sudanese,sudanese,C2
+اخوي محتاج حاجات تتعمل في تربة السلطانية يا ريس,discover,contrastive,train,sudanese,sudanese,C2
+يا غالي اريد حاجات اعملها في الاسماعيلية من فضلك,discover,contrastive,train,iraqi,iraqi,C2
+محتاج حاجات تتعمل في كنيسة السيدة العذراء مريم — سخا لو سمحت,discover,contrastive,train,iraqi,iraqi,C2
+hey ايه الحاجات اللي ممكن اعملها في Assiut Corniche من فضلك,discover,contrastive,train,iraqi,iraqi,C2
+محتاج حاجات تتعمل في أنصينا (أنتينوبوليس) thanks,discover,contrastive,train,iraqi,iraqi,C2
+يا باشا ايه الحاجات اللي ممكن اعملها في Groppi — Talaat Harb Square من فضلك,discover,contrastive,train,iraqi,iraqi,C2
+please ايه الحاجات اللي ممكن اعملها في متحف أحمد عرابي — ههيا please,discover,contrastive,train,iraqi,iraqi,C2
+ايه الحاجات اللي ممكن اعملها في منزل علوان please,discover,contrastive,train,iraqi,iraqi,C2
+ايه اللي اعمله في معبد الرامسيوم,discover,contrastive,train,iraqi,iraqi,C2
+يا حبيبي اشتهي حاجات اعملها في Saqqara — Step Pyramid of Djoser من فضلك,discover,contrastive,train,iraqi,iraqi,C2
+يا حبيبي اريد حاجات تتعمل في Hermopolis (Ashmunein) please,discover,contrastive,train,iraqi,iraqi,C2
+يا باشا اريد حاجات اعملها في الاسماعيلية,discover,contrastive,train,iraqi,iraqi,C2
+يعني اشتهي حاجات اعملها في ممشى أهل مصر من فضلك,discover,contrastive,train,iraqi,iraqi,C2
+eh el 7agat elly momken a3melha fi Quseir Fort لو سمحت,discover,contrastive,train,franco,franco,C2
+يعني eh el 7agat elly momken a3melha fi Badr Museum من فضلك,discover,contrastive,train,franco,franco,C2
+please 3ayez 7agat a3melha fi Qasr Qarun Temple thanks,discover,contrastive,train,franco,franco,C2
+يا باشا momken 7agat a3melha fi Sandboarding — Wadi El Rayan,discover,contrastive,train,franco,franco,C2
+hey eh el 7agat elly momken a3melha fi Grand Egyptian Museum (GEM) please,discover,contrastive,train,franco,franco,C2
+لو سمحت eh el 7agat elly momken a3melha fi Bibliotheca Alexandrina,discover,contrastive,train,franco,franco,C2
+اخوي eh el 7agat elly momken a3melha fi Museum of Islamic Art,discover,contrastive,train,franco,franco,C2
+يا حبيبي momken 7agat a3melha fi Eliyahu Hanavi Synagogue,discover,contrastive,train,franco,franco,C2
+يا غالي eh el 7agat elly momken a3melha fi Africa Safari Park لو سمحت,discover,contrastive,train,franco,franco,C2
+يعني 3awez 7agat a3melha fi Dahshur — Bent Pyramid and Red Pyramid thanks,discover,contrastive,train,franco,franco,C2
+اخوي 3ayez 7agat a3melha fi Temple of Nadura please,discover,contrastive,train,franco,franco,C2
+طيب 3ayez 7agat a3melha fi Mahmya Island please,discover,contrastive,train,franco,franco,C2
+ممكن 3ayez 7agat a3melha fi Beni Suef Museum thanks,discover,contrastive,train,mixed_en,mixed_en,C2
+يا باشا عايز 7agat a3melha fi Siwa Salt Lakes بسرعة,discover,contrastive,train,mixed_en,mixed_en,C2
+يا حبيبي I want 7agat a3melha fi Mohamed Mahmoud Khalil Museum يا ريس,discover,contrastive,train,mixed_en,mixed_en,C2
+يعني 3ayez 7agat a3melha fi Shunet el-Zebib من فضلك,discover,contrastive,train,mixed_en,mixed_en,C2
+اخوي 3ayez 7agat a3melha fi Museum of Tell Basta Antiquities,discover,contrastive,train,mixed_en,mixed_en,C2
+nefsi 7agat a3melha fi Suez Stadium,discover,contrastive,train,mixed_en,mixed_en,C2
+عايز 7agat a3melha fi Lake El Rayan لو سمحت,discover,contrastive,train,mixed_en,mixed_en,C2
+hey eh el 7agat elly momken a3melha fi Mosque of Amir al-Maridani,discover,contrastive,train,mixed_en,mixed_en,C2
+طيب eh el 7agat elly momken a3melha fi Sand City — Sand Sculpture Museum لو سمحت,discover,contrastive,train,mixed_en,mixed_en,C2
+يعني 3ayez 7agat a3melha fi Deir Rifa بسرعة,discover,contrastive,train,mixed_en,mixed_en,C2
+يا حبيبي عايز 7agat a3melha fi Al-Habashi Mosque thanks,discover,contrastive,train,mixed_en,mixed_en,C2
+3ayez 7agat a3melha fi Church of the Virgin Mary and Saint Abanob — Samanoud يا ريس,discover,contrastive,train,mixed_en,mixed_en,C2
+فيه سفاري صحرا في Mall of Arabia يا ريس,activities,contrastive,train,egyptian,egyptian,D-act
+في سفاري في شاطئ دمياط الجديدة,activities,contrastive,train,egyptian,egyptian,D-act
+please في سفاري في Al-Arish Beach please,activities,contrastive,train,egyptian,egyptian,D-act
+اخوي فيه سفاري في جبل الكريستال,activities,contrastive,train,egyptian,egyptian,D-act
+please فيه سفاري صحرا في حديقة الأسرة يا ريس,activities,contrastive,train,egyptian,egyptian,D-act
+فيه سفاري صحرا في دار الأوبرا المصرية يا ريس,activities,contrastive,train,egyptian,egyptian,D-act
+يا باشا فيه سفاري في Mosque and Mausoleum of Amir Ahmad al-Mihmandar لو سمحت,activities,contrastive,train,egyptian,egyptian,D-act
+لو سمحت فيه سفاري في Gayer-Anderson Museum,activities,contrastive,train,egyptian,egyptian,D-act
+hey في سفاري في Galleria 40,activities,contrastive,train,gulf,gulf,D-act
+يا حبيبي فيه سفاري في قلعة الجندي please,activities,contrastive,train,gulf,gulf,D-act
+يا غالي في سفاري في بحيرات وادي النطرون,activities,contrastive,train,gulf,gulf,D-act
+في سفاري في Attarine Mosque thanks,activities,contrastive,train,gulf,gulf,D-act
+hey فيه سفاري في مسجد السلام ببورسعيد لو سمحت,activities,contrastive,train,gulf,gulf,D-act
+يا حبيبي في سفاري في مدينة إدكو — بلدة الصيد التاريخية لو سمحت,activities,contrastive,train,gulf,gulf,D-act
+في سفاري في قصر خليل الجزار بسرعة,activities,contrastive,train,gulf,gulf,D-act
+في سفاري في متحف العريش القومي,activities,contrastive,train,gulf,gulf,D-act
+لو سمحت فيه سفاري في Al-Azhar Mosque من فضلك,activities,contrastive,train,levant,levant,D-act
+لو سمحت فيه سفاري في كنيسة السيدة العذراء مريم والشهيد أبانوب — سمنود من فضلك,activities,contrastive,train,levant,levant,D-act
+يا باشا في سفاري في تونة الجبل,activities,contrastive,train,levant,levant,D-act
+فيه سفاري في ديليس لو سمحت,activities,contrastive,train,levant,levant,D-act
+يا باشا فيه سفاري في شعاب صمداي يا ريس,activities,contrastive,train,levant,levant,D-act
+اخوي في سفاري في المسلة الناقصة لو سمحت,activities,contrastive,train,levant,levant,D-act
+hey فيه سفاري في الجبانة الفاطمية بأسوان please,activities,contrastive,train,levant,levant,D-act
+يا باشا في سفاري في القنطرة شرق من فضلك,activities,contrastive,train,levant,levant,D-act
+ممكن فيه سفاري في مدينة الفنون والثقافة,activities,contrastive,train,maghreb,maghreb,D-act
+ممكن فيه سفاري في كنيسة السيدة العذراء مريم — سخا thanks,activities,contrastive,train,maghreb,maghreb,D-act
+اخوي كاين سفاري في السوق القديم — شرم الشيخ,activities,contrastive,train,maghreb,maghreb,D-act
+ممكن فيه سفاري في مسجد الحبشي please,activities,contrastive,train,maghreb,maghreb,D-act
+طيب كاين سفاري في دير النقلون من فضلك,activities,contrastive,train,maghreb,maghreb,D-act
+فيه سفاري في خليج القرش بسرعة,activities,contrastive,train,maghreb,maghreb,D-act
+طيب فيه سفاري في معبد الوحي من فضلك,activities,contrastive,train,maghreb,maghreb,D-act
+لو سمحت فيه سفاري في وادي مُكَتَّب please,activities,contrastive,train,maghreb,maghreb,D-act
+please في سفاري في معبد الرامسيوم thanks,activities,contrastive,train,sudanese,sudanese,D-act
+please في سفاري في Sabil of Ali Bey Al-Kabir — Tanta,activities,contrastive,train,sudanese,sudanese,D-act
+اخوي فيه سفاري في Tell el-Balamun,activities,contrastive,train,sudanese,sudanese,D-act
+لو سمحت في سفاري في Abdeen Palace بسرعة,activities,contrastive,train,sudanese,sudanese,D-act
+ممكن في سفاري في القرية النوبية — غرب سهيل بسرعة,activities,contrastive,train,sudanese,sudanese,D-act
+لو سمحت فيه سفاري في أتريب (وانينا),activities,contrastive,train,sudanese,sudanese,D-act
+طيب في سفاري في الزعفرانة,activities,contrastive,train,sudanese,sudanese,D-act
+اخوي فيه سفاري في متحف آثار الوادي الجديد thanks,activities,contrastive,train,sudanese,sudanese,D-act
+hey اكو سفاري في قصر البارون إمبان,activities,contrastive,train,iraqi,iraqi,D-act
+يعني اكو سفاري في سيوة thanks,activities,contrastive,train,iraqi,iraqi,D-act
+اخوي فيه سفاري في الكانيون — دهب thanks,activities,contrastive,train,iraqi,iraqi,D-act
+اكو سفاري في zagazig,activities,contrastive,train,iraqi,iraqi,D-act
+يا باشا فيه سفاري في Montaza Palace and Gardens من فضلك,activities,contrastive,train,iraqi,iraqi,D-act
+يا باشا فيه سفاري في Temple of Isis — Behbeit el-Hagar,activities,contrastive,train,iraqi,iraqi,D-act
+لو سمحت فيه سفاري في شاطئ العريش thanks,activities,contrastive,train,iraqi,iraqi,D-act
+يا غالي فيه سفاري في متحف الفن الإسلامي thanks,activities,contrastive,train,iraqi,iraqi,D-act
+ممكن fi safari fi Qasr el-Sagha لو سمحت,activities,contrastive,train,franco,franco,D-act
+ممكن fe safari fi Nile City Mall,activities,contrastive,train,franco,franco,D-act
+fi safari fi Shagaret El-Dorr Garden — Mansoura thanks,activities,contrastive,train,franco,franco,D-act
+hey fe safari fi Marsa Alam,activities,contrastive,train,franco,franco,D-act
+fi safari fi Deir el-Gabrawi,activities,contrastive,train,franco,franco,D-act
+ممكن fi safari fi Edku Salt Pans,activities,contrastive,train,franco,franco,D-act
+ممكن fe safari fi White Monastery (Monastery of Saint Shenoute) من فضلك,activities,contrastive,train,franco,franco,D-act
+fe safari fi Beit Khallaf يا ريس,activities,contrastive,train,franco,franco,D-act
+يا غالي is there safari in Museum of Tell Basta Antiquities بسرعة,activities,contrastive,train,mixed_en,mixed_en,D-act
+يا غالي fi safari fi Bagawat Necropolis,activities,contrastive,train,mixed_en,mixed_en,D-act
+is there safari in Sayeda Aisha Mosque,activities,contrastive,train,mixed_en,mixed_en,D-act
+hey is there safari in Tuna el-Gebel please,activities,contrastive,train,mixed_en,mixed_en,D-act
+يا حبيبي fi safari fi Tell Kom Taqala بسرعة,activities,contrastive,train,mixed_en,mixed_en,D-act
+اخوي is there safari in Irrigation Models Museum — El-Qanater El-Khayriya يا ريس,activities,contrastive,train,mixed_en,mixed_en,D-act
+لو سمحت is there safari in Mosque of Sayyid Shibl al-Aswad thanks,activities,contrastive,train,mixed_en,mixed_en,D-act
+يا حبيبي is there safari in Tuna el-Gebel,activities,contrastive,train,mixed_en,mixed_en,D-act
+فيه سفري في هرم سيلا,activities,contrastive,train,egyptian,egyptian,D-act
+فيه سفاي في كورنيش بورتوفيق يا ريس,activities,contrastive,train,egyptian,egyptian,D-act
+ممكن fi safary fi كنيسة السيدة العذراء مريم والشهيد أبانوب — سمنود,activities,contrastive,train,egyptian,egyptian,D-act
+يعني فين اماكن سفاري في بورتو غالب لو سمحت,discover,contrastive,train,egyptian,egyptian,D-disc
+يا حبيبي اماكن السفاري في نويبع لو سمحت,discover,contrastive,train,egyptian,egyptian,D-disc
+ممكن فين احسن اماكن سفاري في دير البراموس thanks,discover,contrastive,train,egyptian,egyptian,D-disc
+لو سمحت فين اماكن سفاري في متحف جمال عبد الناصر,discover,contrastive,train,egyptian,egyptian,D-disc
+لو سمحت وين الاقي اماكن سفاري في مسجد الرحمن الرحيم بسرعة,discover,contrastive,train,gulf,gulf,D-disc
+يعني وين اماكن سفاري في مسجد العارف بالله إبراهيم الدسوقي لو سمحت,discover,contrastive,train,gulf,gulf,D-disc
+لو سمحت وين الاقي اماكن سفاري في مدينة إدكو — بلدة الصيد التاريخية من فضلك,discover,contrastive,train,gulf,gulf,D-disc
+يا حبيبي وين اماكن سفاري في دير السيدة العذراء بجبل الطير,discover,contrastive,train,gulf,gulf,D-disc
+يا حبيبي وين احلى اماكن سفاري في مسجد الصحابة,discover,contrastive,train,levant,levant,D-disc
+ممكن وين اماكن سفاري في محمية نبق لو سمحت,discover,contrastive,train,levant,levant,D-disc
+يعني وين احلى اماكن سفاري في عين كليوباترا,discover,contrastive,train,levant,levant,D-disc
+ممكن وين اماكن سفاري في بيت الدولفين — شعاب شعاب العرق,discover,contrastive,train,levant,levant,D-disc
+hey فين اماكن سفاري في حديقة حيوان الزقازيق please,discover,contrastive,train,maghreb,maghreb,D-disc
+hey فين اماكن سفاري في معبد منتو في أرمنت thanks,discover,contrastive,train,maghreb,maghreb,D-disc
+فين اماكن سفاري في جبانة البجوات,discover,contrastive,train,maghreb,maghreb,D-disc
+وين اماكن سفاري في تريانون لو سمحت,discover,contrastive,train,maghreb,maghreb,D-disc
+فين اماكن سفاري في مدينة دمياط للأثاث لو سمحت,discover,contrastive,train,sudanese,sudanese,D-disc
+hey وين اماكن سفاري في المضل الأثري thanks,discover,contrastive,train,sudanese,sudanese,D-disc
+يا باشا فين اماكن سفاري في كورنيش الإسكندرية يا ريس,discover,contrastive,train,sudanese,sudanese,D-disc
+وين اماكن سفاري في شاطئ العريش thanks,discover,contrastive,train,sudanese,sudanese,D-disc
+يعني فين اماكن سفاري في تل المسخوطة من فضلك,discover,contrastive,train,iraqi,iraqi,D-disc
+اخوي وين اماكن سفاري في متحف النيل من فضلك,discover,contrastive,train,iraqi,iraqi,D-disc
+طيب فين اماكن سفاري في مقياس النيل بالروضة من فضلك,discover,contrastive,train,iraqi,iraqi,D-disc
+وين اماكن سفاري في متحف الخزف الإسلامي thanks,discover,contrastive,train,iraqi,iraqi,D-disc
+يا غالي fein amaken safari fi Tuna el-Gebel يا ريس,discover,contrastive,train,franco,franco,D-disc
+لو سمحت fein amaken safari fi Arkan Plaza,discover,contrastive,train,franco,franco,D-disc
+لو سمحت fein a7san amaken safari fi Tiba Outlet Mall من فضلك,discover,contrastive,train,franco,franco,D-disc
+fein a7san amaken safari fi Tell El-Bandariya بسرعة,discover,contrastive,train,franco,franco,D-disc
+يا غالي where are safari places in City Stars Mall thanks,discover,contrastive,train,mixed_en,mixed_en,D-disc
+يعني show me اماكن سفاري في Nilometer on Rhoda Island,discover,contrastive,train,mixed_en,mixed_en,D-disc
+hey show me اماكن سفاري في Monastery of Saint Macarius thanks,discover,contrastive,train,mixed_en,mixed_en,D-disc
+طيب show me اماكن سفاري في aswan بسرعة,discover,contrastive,train,mixed_en,mixed_en,D-disc
